@@ -351,6 +351,8 @@ details .ans{padding:0 2px 22px;color:var(--ink-soft);max-width:68ch}
 .cl-remove{background:none;border:none;cursor:pointer;font-size:.78rem;color:var(--ink-soft);text-decoration:underline}
 .cl-price{font-weight:700;color:var(--teal);white-space:nowrap}
 .cart-foot{border-top:1px solid var(--line-soft);padding:18px 22px calc(18px + env(safe-area-inset-bottom,0px));background:var(--cream)}
+body.cart-open{overflow:hidden}
+body.cart-open .buybar{display:none!important}
 .cart-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
 .cart-sub b{font-family:var(--display);font-size:1.4rem;color:var(--teal)}
 .cart-note{font-size:.76rem;color:var(--ink-soft);margin-bottom:14px;line-height:1.45}
@@ -898,8 +900,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     if(cSub) cSub.textContent='$'+subtotal();
     if(cCount){cCount.textContent=cartQty;cCount.classList.toggle('on',cartQty>0);}
   }
-  function openCart(){overlay&&overlay.classList.add('on');drawer&&drawer.classList.add('on');drawer&&drawer.setAttribute('aria-hidden','false');}
-  function closeCart(){overlay&&overlay.classList.remove('on');drawer&&drawer.classList.remove('on');drawer&&drawer.setAttribute('aria-hidden','true');}
+  function openCart(){overlay&&overlay.classList.add('on');drawer&&drawer.classList.add('on');drawer&&drawer.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');}
+  function closeCart(){overlay&&overlay.classList.remove('on');drawer&&drawer.classList.remove('on');drawer&&drawer.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');}
   function addToCart(k){var q=parseInt(k,10);if(!q||q<0)return;cartQty+=q;renderCart();openCart();}
 
   cBody && cBody.addEventListener('click',function(e){
@@ -920,7 +922,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 
   var cco=document.getElementById('cartCheckout');
   cco && cco.addEventListener('click',function(){
-    var items=Object.keys(cart).filter(function(k){return cart[k]>0;}).map(function(k){return {key:k,quantity:cart[k]};});
+    var items=bestBreakdown(cartQty).lines;
     if(!items.length)return;
     if(window.TeelShop&&TeelShop.checkoutLines){TeelShop.checkoutLines(items);}
     else{location.hash='#waitlist';}

@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg">
 <title>teel. daily blend</title>
+<meta name="description" content="teel. is an 8g fiber, prebiotic &amp; probiotic drink mix in bright lemon ginger — one scoop a day. Founding-batch pre-order open.">
+<!-- Open Graph / social share (link previews, iMessage, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="teel.">
+<meta property="og:title" content="teel. — Lemon Ginger gut health drink mix">
+<meta property="og:description" content="8g fiber, prebiotic &amp; probiotic, in bright lemon ginger. One scoop a day. Founding-batch pre-order open.">
+<meta property="og:url" content="https://drinkteel.com/">
+<meta property="og:image" content="https://drinkteel.com/assets/social-share.jpg">
+<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="teel. Lemon Ginger gut health drink mix packaging">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="teel. — Lemon Ginger gut health drink mix">
+<meta name="twitter:description" content="8g fiber, prebiotic &amp; probiotic, in bright lemon ginger. One scoop a day.">
+<meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
 <meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix with 8g fiber, prebiotics and probiotics, and 5g cane sugar. A premium direct-to-consumer product page: floating nav, editorial hero, a pre-order module (quantity + pricing) wired to Shopify, an ingredient showcase with photos, a routine timeline, a 'replaces your stack' comparison, FAQ and a sticky buy bar. Modeled on a calm, premium DTC wellness site. Cream-and-teal brand world with a Young Serif wordmark and lemon-dot motif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,7 +138,7 @@ img,svg{max-width:100%;display:block}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-panel{order:-1;min-height:360px}}
 
 /* pouch */
-.pouch{position:relative;width:min(300px,78vw);background:var(--paper);border-radius:24px 24px 18px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);padding:30px 24px 0;overflow:hidden;border:1px solid var(--cream-2);z-index:2}
+.pouch{position:relative;width:min(300px,78vw);background:var(--cream);border-radius:24px 24px 18px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);padding:30px 24px 0;overflow:hidden;border:1px solid var(--cream-2);z-index:2}
 .pouch .seam{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:58%;height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--cream-2) 0 6px,transparent 6px 12px);opacity:.7}
 .pouch-logo{width:62%;margin:10px auto 18px;color:var(--teal)}
 .flavor-pill{display:block;width:fit-content;margin:0 auto;background:var(--lemon);color:var(--deep);font-weight:700;letter-spacing:.13em;font-size:.78rem;text-transform:uppercase;padding:.45em 1.1em;border-radius:999px}
@@ -307,6 +324,37 @@ details .ans{padding:0 2px 22px;color:var(--ink-soft);max-width:68ch}
 .buybar .btn{flex:0 0 auto}
 @media(max-width:560px){.buybar .bb-txt{display:none}.buybar .bb-price{margin-left:auto}}
 
+/* cart button + drawer */
+.cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:var(--teal);padding:8px}
+.cart-btn svg{width:22px;height:22px}
+.cart-count{position:absolute;top:-1px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--lemon);color:var(--deep-2);font-size:.64rem;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center}
+.cart-count.on{display:inline-flex}
+.cart-overlay{position:fixed;inset:0;background:rgba(23,58,76,.42);opacity:0;visibility:hidden;transition:opacity .25s ease;z-index:90}
+.cart-overlay.on{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:var(--paper);box-shadow:-20px 0 60px -30px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:95;display:flex;flex-direction:column}
+.cart-drawer.on{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line-soft)}
+.cart-head h3{font-family:var(--display);font-size:1.3rem;color:var(--teal)}
+.cart-close{background:none;border:none;cursor:pointer;font-size:1.7rem;line-height:1;color:var(--ink-soft);padding:0 6px}
+.cart-body{flex:1;overflow-y:auto;padding:6px 22px}
+.cart-empty{text-align:center;color:var(--ink-soft);padding:44px 10px;font-size:.95rem;line-height:1.6}
+.cart-line{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.cl-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:var(--cream)}
+.cl-thumb svg{width:24px;height:24px}
+.cl-main{flex:1;min-width:0}
+.cl-title{font-weight:700;font-size:.95rem}
+.cl-sub{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.cl-controls{display:flex;align-items:center;gap:12px;margin-top:9px}
+.cl-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.cl-step button{background:none;border:none;width:28px;height:28px;cursor:pointer;font-size:1rem;color:var(--teal)}
+.cl-step span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
+.cl-remove{background:none;border:none;cursor:pointer;font-size:.78rem;color:var(--ink-soft);text-decoration:underline}
+.cl-price{font-weight:700;color:var(--teal);white-space:nowrap}
+.cart-foot{border-top:1px solid var(--line-soft);padding:18px 22px;background:var(--cream)}
+.cart-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.cart-sub b{font-family:var(--display);font-size:1.4rem;color:var(--teal)}
+.cart-note{font-size:.76rem;color:var(--ink-soft);margin-bottom:14px;line-height:1.45}
+
 /* footer */
 footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6vw,74px) 0 32px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:40px;align-items:start}
@@ -359,6 +407,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     </div>
     <div class="nav-right">
       <a href="#reserve" class="btn btn-primary">Pre-order</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -756,6 +805,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   </div>
 </footer>
 
+<!-- cart drawer -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Your pre-order">
+  <div class="cart-head"><h3>Your pre-order</h3><button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
+    <p class="cart-note">Small deposit today &middot; fully refundable before launch. Shipping &amp; taxes calculated at checkout.</p>
+    <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
+  </div>
+</aside>
+
 <!-- sticky buy bar -->
 <div class="buybar" id="buybar">
   <div class="buybar-in">
@@ -790,9 +851,73 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   row && row.querySelectorAll('.opt').forEach(function(o){
     o.addEventListener('click',function(){select(o);currentPack=o.dataset.qty;});
   });
-  function preorder(){ if(window.TeelShop){TeelShop.checkout(currentPack);}else{location.hash='#waitlist';} }
+  /* ---------- on-site cart drawer ---------- */
+  var PACKS={};
+  row && row.querySelectorAll('.opt[data-qty]').forEach(function(o){
+    var q=+o.dataset.qty;
+    PACKS[o.dataset.qty]={label:q+' pouch'+(q>1?'es':''),serv:q*5,price:+o.dataset.price};
+  });
+  var cart={};
+  var overlay=document.getElementById('cartOverlay'),drawer=document.getElementById('cartDrawer'),
+      cBody=document.getElementById('cartBody'),cSub=document.getElementById('cartSubtotal'),
+      cCount=document.getElementById('cartCount'),cFoot=document.getElementById('cartFoot');
+  var pouchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v2h6V3"/></svg>';
+  function subtotal(){var s=0;for(var k in cart)s+=(PACKS[k]?PACKS[k].price:0)*cart[k];return s;}
+  function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
+  function renderCart(){
+    var keys=Object.keys(cart).filter(function(k){return cart[k]>0;}).sort();
+    if(!keys.length){
+      cBody.innerHTML='<p class="cart-empty">Your pre-order is empty.<br>Pick a pack to get started.</p>';
+      if(cFoot) cFoot.style.display='none';
+    }else{
+      if(cFoot) cFoot.style.display='';
+      cBody.innerHTML=keys.map(function(k){
+        var p=PACKS[k];
+        return '<div class="cart-line"><span class="cl-thumb">'+pouchIcon+'</span>'
+          +'<div class="cl-main"><div class="cl-title">'+p.label+'</div>'
+          +'<div class="cl-sub">'+p.serv+' servings &middot; $'+p.price+' each</div>'
+          +'<div class="cl-controls"><span class="cl-step" data-k="'+k+'">'
+          +'<button type="button" data-act="dec" aria-label="Decrease quantity">&minus;</button>'
+          +'<span>'+cart[k]+'</span>'
+          +'<button type="button" data-act="inc" aria-label="Increase quantity">+</button></span>'
+          +'<button type="button" class="cl-remove" data-rm="'+k+'">Remove</button></div></div>'
+          +'<span class="cl-price">$'+(p.price*cart[k])+'</span></div>';
+      }).join('');
+    }
+    if(cSub) cSub.textContent='$'+subtotal();
+    var n=count();
+    if(cCount){cCount.textContent=n;cCount.classList.toggle('on',n>0);}
+  }
+  function openCart(){overlay&&overlay.classList.add('on');drawer&&drawer.classList.add('on');drawer&&drawer.setAttribute('aria-hidden','false');}
+  function closeCart(){overlay&&overlay.classList.remove('on');drawer&&drawer.classList.remove('on');drawer&&drawer.setAttribute('aria-hidden','true');}
+  function addToCart(k){if(!PACKS[k])return;cart[k]=(cart[k]||0)+1;renderCart();openCart();}
+
+  cBody && cBody.addEventListener('click',function(e){
+    var rm=e.target.getAttribute('data-rm');
+    if(rm){delete cart[rm];renderCart();return;}
+    var step=e.target.closest('.cl-step');
+    if(step){var k=step.getAttribute('data-k'),act=e.target.getAttribute('data-act');if(!act)return;
+      if(act==='inc')cart[k]=(cart[k]||0)+1;
+      else{cart[k]=(cart[k]||0)-1;if(cart[k]<=0)delete cart[k];}
+      renderCart();}
+  });
+  var cartBtn=document.getElementById('cartBtn'); cartBtn&&cartBtn.addEventListener('click',openCart);
+  var cartClose=document.getElementById('cartClose'); cartClose&&cartClose.addEventListener('click',closeCart);
+  overlay && overlay.addEventListener('click',closeCart);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
+
+  function preorder(){ addToCart(currentPack); }
   var rbtn=document.getElementById('reserveBtn'); rbtn&&rbtn.addEventListener('click',preorder);
   var bbtn=document.getElementById('bbBtn'); bbtn&&bbtn.addEventListener('click',preorder);
+
+  var cco=document.getElementById('cartCheckout');
+  cco && cco.addEventListener('click',function(){
+    var items=Object.keys(cart).filter(function(k){return cart[k]>0;}).map(function(k){return {key:k,quantity:cart[k]};});
+    if(!items.length)return;
+    if(window.TeelShop&&TeelShop.checkoutLines){TeelShop.checkoutLines(items);}
+    else{location.hash='#waitlist';}
+  });
+  renderCart();
 
   /* sticky buy bar reveal after hero */
   var bar=document.getElementById('buybar'), hero=document.querySelector('.hero'), footer=document.querySelector('footer');

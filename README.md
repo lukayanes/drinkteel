@@ -2,15 +2,24 @@
 
 A headless storefront for **teel.** (Lemon Ginger gut-health drink mix). It's a static
 site — `index.html` + `assets/` — styled in the teel. brand world and modeled on the
-organised.co single-product layout. The **Pre-order** buttons create a Shopify cart via
-the Storefront API and send the customer to the real Shopify checkout.
+organised.co single-product layout.
 
-- **Domain:** drinkteel.com (registered on GoDaddy)
+Shopping happens entirely on the site: the **Pre-order** buttons add packs to an
+**on-site cart drawer** (adjust quantity, mix pack sizes, see the subtotal), and only the
+drawer's **Checkout securely** button hands off to Shopify's hosted checkout.
+
+- **Domain:** drinkteel.com (GoDaddy = registrar only)
+- **Hosting:** GitHub Pages
 - **Mode:** founding-batch **pre-order / deposit** (ships at launch)
 - **No build step.** Any static host works.
 
-Until you fill in `assets/config.js`, the Pre-order buttons fall back to the email list,
+Until `assets/config.js` is filled in, the Checkout button falls back to the email list,
 so the page previews cleanly before Shopify is connected.
+
+> **Why does checkout go to Shopify?** Shopify always hosts the final payment step — this
+> is true for every Shopify store, not just headless ones. There's no supported way to
+> collect card details on your own page. We keep the whole *shopping* experience on
+> drinkteel.com (cart drawer) and brand the Shopify checkout so the handoff feels seamless.
 
 ---
 
@@ -20,9 +29,9 @@ so the page previews cleanly before Shopify is connected.
 In Shopify admin → **Products**, create **teel. Lemon Ginger daily blend** with three
 variants (option name e.g. "Pack"):
 
-| Pack | Variant | Suggested price |
-|------|---------|-----------------|
-| 1 pouch  | 5 servings  | $18 |
+| Pack | Servings | Price |
+|------|----------|-------|
+| 1 pouch   | 5 servings  | $18 |
 | 2 pouches | 10 servings | $32 |
 | 3 pouches | 15 servings | $45 |
 
@@ -35,16 +44,13 @@ Pick one:
   Plan ID — put it in `config.js → sellingPlans` for that pack.
 
 ### c) Storefront API token (public)
-Easiest: add the **Headless** sales channel (or Hydrogen) → it issues a **public
-Storefront API token** with the right permissions. (Alternatively: Settings → Apps →
-Develop apps → create an app → enable Storefront API → install → copy the token.)
-This token is meant to live in the browser — safe to commit. **Never** put an Admin API
-token in `config.js`.
+Add the **Headless** sales channel → it issues a **public Storefront API token**. This
+token is meant to live in the browser — safe to commit. **Never** put an Admin API token
+in `config.js`.
 
-### d) Get the variant IDs (GID form)
-Open a variant in admin; the URL ends in a number, e.g.
-`.../variants/44111111111111`. The GID is
-`gid://shopify/ProductVariant/44111111111111`. Do this for each pack.
+### d) Variant IDs (GID form)
+Open a variant in admin; the URL ends in a number, e.g. `.../variants/44111111111111`.
+The GID is `gid://shopify/ProductVariant/44111111111111`. Do this for each pack.
 
 ### e) Fill in `assets/config.js`
 ```js
@@ -61,49 +67,88 @@ window.TEEL_SHOPIFY = {
 };
 ```
 
----
-
-## 2. Deploy to drinkteel.com (GoDaddy domain)
-
-The simplest, most reliable path is a static host + point GoDaddy's DNS at it.
-
-**Option A — Netlify / Vercel / Cloudflare Pages (recommended)**
-1. Create a site and upload this folder (Netlify lets you drag-and-drop it).
-2. Add `drinkteel.com` as a custom domain in the host's dashboard.
-3. In **GoDaddy → Domains → drinkteel.com → DNS**, add the records the host shows you —
-   usually a `CNAME` for `www` → the host, and either an `A` record for the root or
-   GoDaddy **Forwarding** from root to `www`. HTTPS is issued automatically.
-
-**Option B — GoDaddy Web Hosting (cPanel)**
-Upload `index.html` and `assets/` to the `public_html` folder via the cPanel File
-Manager or FTP. (GoDaddy's drag-and-drop *Website Builder* can't host custom HTML — you
-need the cPanel "Web Hosting" product.)
-
-**Email:** `hello@drinkteel.com` can be set up under GoDaddy email/Microsoft 365.
-
-> Note: Shopify checkout opens on your Shopify/checkout domain — that's expected and
-> normal for a headless storefront.
+> **Current status:** Shopify is connected and verified (store `whd8ic-a4`, all three
+> variants wired, a live cart test returned a valid checkout URL).
 
 ---
 
-## 3. Test
-Open the deployed site, pick a pack, hit **Pre-order**. You should land on Shopify
-checkout with the right pack (and deposit plan, if set). If a button instead jumps to the
-email section, `config.js` isn't filled in for that pack yet.
+## 2. Make the store live ("Opening soon" fix)
 
-## 4. At launch
-- Switch the product from pre-order to regular selling (remove the deposit plan / turn
-  off "continue selling when out of stock").
-- Update the pre-order wording in `index.html` (announcement bar, Pre-order box note,
-  the "How do pre-orders work?" FAQ) to normal buy copy.
+If clicking Checkout lands on a **"This store will be opening soon"** page, the storefront
+is still locked. The cart handoff is working — this is a Shopify store-status issue:
+
+1. **Select a plan** — *Settings → Plan*. Checkout stays disabled on the free trial until
+   a plan is active.
+2. **Turn off password protection** — *Online Store → Preferences → Password protection*
+   → uncheck "Restrict access to visitors with the password."
+3. **Turn on a payment provider** — *Settings → Payments* (use **test mode** / Bogus
+   Gateway to place test orders without charging real money).
+
+---
+
+## 3. Brand the Shopify checkout
+
+So the final payment page looks like teel.: *Settings → Checkout → Customize*.
+
+- **Logo:** upload the teel. wordmark.
+- **Colors:**
+  - Accent / primary: Teal `#1F6384`
+  - Buttons: Lemon `#F2D43D` with dark text
+  - Background: Cream `#F3EBD3` or white
+- **Corner radius:** rounded, to match the site's pill buttons.
+- **Fonts:** a serif for headings + a clean sans for body (Young Serif isn't in Shopify's
+  font list, so pick the closest serif).
+
+> The checkout page stays on your `*.myshopify.com` address because drinkteel.com serves
+> the GitHub Pages site. That's expected — branding it is what makes the handoff seamless.
+
+---
+
+## 4. Deploy to GitHub Pages + drinkteel.com
+
+1. **Create a repo** on GitHub (e.g. `teel-site`) and upload the contents of this folder
+   so `index.html` sits at the repo **root** (with `assets/` beside it). You can
+   drag-and-drop the files on github.com, or push with git.
+2. **Enable Pages** — repo **Settings → Pages** → *Build and deployment* → Source:
+   **Deploy from a branch** → Branch: `main`, folder: `/ (root)` → Save. Your site goes
+   live at `https://<username>.github.io/teel-site/`.
+3. **Custom domain** — in **Settings → Pages → Custom domain**, enter `drinkteel.com` and
+   Save. (This adds a `CNAME` file to the repo — keep it.)
+4. **Point GoDaddy DNS** — in *GoDaddy → Domains → drinkteel.com → DNS*:
+   - Four **A** records for the root `@` → `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153`
+   - One **CNAME** record: `www` → `<username>.github.io`
+5. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate is issued
+   (can take a little while after DNS propagates).
+
+**Email:** `hello@drinkteel.com` can be set up under GoDaddy email / Microsoft 365.
+
+---
+
+## 5. Test
+Open the deployed site, pick a pack, hit **Pre-order** → it drops into the cart drawer.
+Adjust quantities, then **Checkout securely** → you should land on Shopify checkout with
+the right packs. If it jumps to the email section instead, `config.js` isn't filled in; if
+it shows "opening soon," finish section 2.
+
+---
+
+## 6. At launch
+- Switch the product from pre-order to regular selling (remove the deposit plan / turn off
+  "continue selling when out of stock").
+- Update the pre-order wording in `index.html` (announcement bar, cart-drawer note, the
+  "How do pre-orders work?" FAQ) to normal buy copy.
 
 ---
 
 ## Files
-- `index.html` — the whole page (brand tokens, layout, copy, UI script).
+- `index.html` — the whole page (brand tokens, layout, copy, cart drawer + UI script).
 - `assets/config.js` — **your Shopify keys** (edit this).
-- `assets/shopify.js` — Storefront API cart → checkout.
+- `assets/shopify.js` — Storefront API cart → checkout. `TeelShop.checkoutLines(items)`
+  builds a multi-line cart from the drawer and redirects; `TeelShop.checkout(pack)` is the
+  single-pack helper.
 - `assets/favicon.svg` — tab icon.
+- `assets/ingredients/*.png` — ingredient photos.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
 Fonts: Young Serif (display) + Montserrat (body).

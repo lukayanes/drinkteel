@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg">
-<title>teel. daily blend</title>
-<meta name="description" content="teel. is an 8g fiber, prebiotic &amp; probiotic drink mix in bright lemon ginger — one scoop a day. Founding-batch pre-order open.">
+<title>teel. Lemon Ginger gut health drink mix</title>
+<meta name="description" content="teel. is a lemon ginger drink mix with 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar. One scoop a day. Founding-batch pre-order open.">
 <!-- Open Graph / social share (link previews, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="teel.">
-<meta property="og:title" content="teel. — Lemon Ginger gut health drink mix">
-<meta property="og:description" content="8g fiber, prebiotic &amp; probiotic, in bright lemon ginger. One scoop a day. Founding-batch pre-order open.">
+<meta property="og:title" content="teel. Lemon Ginger gut health drink mix">
+<meta property="og:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop of lemon ginger a day. Founding-batch pre-order open.">
 <meta property="og:url" content="https://drinkteel.com/">
 <meta property="og:image" content="https://drinkteel.com/assets/social-share.jpg">
 <meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share.jpg">
@@ -19,19 +19,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="teel. Lemon Ginger gut health drink mix packaging">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="teel. — Lemon Ginger gut health drink mix">
-<meta name="twitter:description" content="8g fiber, prebiotic &amp; probiotic, in bright lemon ginger. One scoop a day.">
+<meta name="twitter:title" content="teel. Lemon Ginger gut health drink mix">
+<meta name="twitter:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop a day.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix with 8g fiber, prebiotics and probiotics, and 5g cane sugar. A premium direct-to-consumer product page: floating nav, editorial hero, a pre-order module (quantity + pricing) wired to Shopify, an ingredient showcase with photos, a routine timeline, a 'replaces your stack' comparison, FAQ and a sticky buy bar. Modeled on a calm, premium DTC wellness site. Cream-and-teal brand world with a Young Serif wordmark and lemon-dot motif.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: hero with the real pouch render, pouch-facts band, product and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it steps, FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* teel. — single-product DTC landing page.
-   Brand world: cream field, teal ink, lemon accent, deep-teal shadows.
-   Layout echoes a premium single-product page: announce bar, floating nav pill, editorial hero,
-   claims marquee, product + reserve module, ingredients, routine timeline, stack comparison,
-   ways to enjoy, benefit grid, ask/faq, sticky buy bar, footer. */
+/* teel. — single-product page, built to the teel. brand guide (Dec 2026):
+   Montserrat for all type (the wordmark is the only serif), cream field + teal band like the pouch,
+   lemon reserved for the logo period and the bullets between facts, small corners, no decorative effects. */
 :root{
   --teal:#1F6384;
   --deep:#2A5674;
@@ -39,315 +37,220 @@
   --cream:#F3EBD3;
   --lemon:#F2D43D;
   --ink:#173A4C;
-  --ink-soft:#5a7889;
-  --paper:#FBF6E8;
-  --cream-2:#ECE0C0;
-  --line:#ddd0a9;
-  --line-soft:#e7dcbd;
-  --hair-teal:rgba(243,235,211,.2);
-  --shadow:0 24px 60px -28px rgba(23,58,76,.5);
-  --shadow-sm:0 10px 28px -16px rgba(23,58,76,.42);
-  --r:20px;
-  --r-lg:28px;
-  --maxw:1160px;
-  --display:"Young Serif", Georgia, "Times New Roman", serif;
-  --body:"Montserrat", system-ui, -apple-system, Segoe UI, sans-serif;
+  --ink-soft:#4d6b7c;
+  --paper:#F8F2E1;
+  --line:#d3c49b;
+  --line-soft:#e3d6b2;
+  --hair-teal:rgba(243,235,211,.24);
+  --r:6px;
+  --maxw:1180px;
+  --body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--cream);color:var(--ink);
-  font-family:var(--body);font-size:16.5px;line-height:1.62;
+  font-family:var(--body);font-size:16.5px;line-height:1.62;font-weight:500;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;color:var(--teal);line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,h3,h4{font-family:var(--body);font-weight:800;color:var(--teal);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 img,svg{max-width:100%;display:block}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:inline-flex;align-items:center;gap:.6em}
-.eyebrow::before{content:"";width:20px;height:2px;background:var(--lemon);border-radius:2px}
-.center{text-align:center}
-.center .eyebrow{justify-content:center}
-
-/* logo symbol color — the wordmark inherits its text color everywhere it's used */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .mark{fill:currentColor}
+.caps{display:block;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--body);font-weight:700;font-size:.95rem;padding:.9em 1.6em;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
-.btn-primary{background:var(--lemon);color:var(--deep-2);box-shadow:var(--shadow-sm)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px -16px rgba(23,58,76,.5)}
-.btn-dark{background:var(--teal);color:var(--cream)}
-.btn-dark:hover{transform:translateY(-2px);background:var(--deep)}
-.btn-ghost{background:transparent;color:var(--teal);border-color:rgba(31,99,132,.4)}
-.btn-ghost:hover{border-color:var(--teal);background:rgba(31,99,132,.06)}
-.btn-cream{background:var(--cream);color:var(--teal)}
-.btn-cream:hover{transform:translateY(-2px);box-shadow:0 16px 32px -16px rgba(0,0,0,.4)}
-.btn-block{width:100%;padding:1.05em}
-:focus-visible{outline:3px solid var(--lemon);outline-offset:3px;border-radius:8px}
+/* buttons + links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--body);font-weight:700;font-size:.95rem;letter-spacing:.01em;padding:1em 1.7em;border-radius:var(--r);border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s ease,color .15s ease}
+.btn-primary{background:var(--teal);color:var(--cream)}
+.btn-primary:hover{background:var(--deep-2)}
+.btn-block{width:100%}
+.link{font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:rgba(31,99,132,.35);transition:text-decoration-color .15s ease}
+.link:hover{text-decoration-color:var(--teal)}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
 
 /* announcement bar */
-.announce{background:var(--deep-2);color:var(--cream);text-align:center;font-size:.8rem;letter-spacing:.02em;padding:9px 16px}
-.announce b{color:var(--lemon);font-weight:700}
-.announce .sep{opacity:.4;margin:0 .5em}
+.announce{background:var(--deep-2);color:rgba(243,235,211,.85);text-align:center;font-size:.78rem;letter-spacing:.02em;padding:9px 16px}
+.announce b{color:var(--cream);font-weight:700}
+.announce .sep{opacity:.4;margin:0 .6em}
 @media(max-width:560px){.announce .hide-sm{display:none}}
 
-/* floating nav */
-.nav-shell{position:sticky;top:0;z-index:60;padding:14px 0}
-.nav{position:relative;max-width:var(--maxw);margin:0 auto;width:calc(100% - 28px);
-  background:rgba(251,246,232,.86);backdrop-filter:blur(12px);
-  border:1px solid var(--line-soft);border-radius:999px;box-shadow:var(--shadow-sm);
-  display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 22px}
+/* nav: plain bar, hairline under it */
+.nav-shell{position:sticky;top:0;z-index:60;background:rgba(243,235,211,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav{position:relative;max-width:var(--maxw);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between}
 .nav .logo{height:30px;width:auto;color:var(--teal)}
-.nav-links{display:flex;gap:28px}
-.nav-links a{font-weight:600;font-size:.92rem;text-decoration:none;opacity:.82}
-.nav-links a:hover{opacity:1;color:var(--teal)}
-.nav-right{display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-weight:600;font-size:.88rem;text-decoration:none;color:var(--ink)}
+.nav-links a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-right .btn{padding:.72em 1.25em;font-size:.86rem}
 .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.menu-btn span{display:block;width:22px;height:2px;background:var(--teal);margin:4px 0;border-radius:2px}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--teal);margin:4px 0}
 .mobile-only{display:none}
 @media(max-width:820px){
   .menu-btn{display:block}
-  .nav-links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line-soft);border-radius:18px;box-shadow:var(--shadow);padding:10px}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line-soft);padding:4px 24px 16px}
   .nav-links.open{display:flex}
-  .nav-links a{padding:12px 14px;border-radius:10px;font-size:1rem;opacity:.95}
-  .nav-links a:hover{background:rgba(31,99,132,.06);opacity:1}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:1rem}
+  .nav-links a:hover{text-decoration:none}
   .mobile-only{display:block}
 }
 @media(max-width:480px){.nav-right .btn{display:none}}
 
 /* hero */
-.hero{padding:clamp(34px,6vw,70px) 0 clamp(50px,7vw,86px)}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(3rem,6.6vw,5.3rem);letter-spacing:-.015em;margin:.28em 0 .4em}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,6.2vw,5.5rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em}
 .hero h1 .dot{color:var(--lemon)}
-.hero .lead{font-size:clamp(1.05rem,1.5vw,1.22rem);max-width:36ch;opacity:.92}
-.hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
-.hero-trust{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:.84rem;color:var(--ink-soft);font-weight:500}
-.hero-trust svg{flex:0 0 auto}
-.hero-panel{position:relative;background:
-   radial-gradient(120% 120% at 20% 10%, #2a6a8c 0%, var(--teal) 42%, var(--deep) 100%);
-  border-radius:var(--r-lg);padding:clamp(28px,4vw,48px);box-shadow:var(--shadow);
-  display:flex;justify-content:center;align-items:center;min-height:420px;overflow:hidden}
-.hero-panel .blob{position:absolute;border-radius:50%;filter:blur(2px)}
-.hero-panel .b1{width:220px;height:220px;top:-50px;right:-40px;background:radial-gradient(circle at 35% 35%,var(--lemon),#d8bb2b);opacity:.3}
-.hero-panel .b2{width:150px;height:150px;bottom:-40px;left:-30px;background:var(--cream);opacity:.08}
-.hero-ring{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--lemon);opacity:.9;top:12%;left:10%;box-shadow:0 0 0 3px var(--deep)}
+.hero .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:40ch}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:32px}
+.hero-note{margin-top:22px;font-size:.84rem;color:var(--ink-soft)}
+.hero-panel{display:flex;justify-content:center}
+.hero-panel img{width:min(430px,100%);height:auto}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-panel{display:none}}
 
-/* pouch */
-.pouch{position:relative;width:min(300px,78vw);background:var(--cream);border-radius:24px 24px 18px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);padding:30px 24px 0;overflow:hidden;border:1px solid var(--cream-2);z-index:2}
-.pouch .seam{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:58%;height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--cream-2) 0 6px,transparent 6px 12px);opacity:.7}
-.pouch-logo{width:62%;margin:10px auto 18px;color:var(--teal)}
-.flavor-pill{display:block;width:fit-content;margin:0 auto;background:var(--lemon);color:var(--deep);font-weight:700;letter-spacing:.13em;font-size:.78rem;text-transform:uppercase;padding:.45em 1.1em;border-radius:999px}
-.pouch-sub{text-align:center;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin:12px 0 18px}
-.pouch-band{background:var(--teal);color:var(--cream);margin:0 -24px;padding:16px 20px 20px;text-align:center}
-.pouch-claims{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.66rem;letter-spacing:.03em;font-weight:600;text-transform:uppercase}
-.pouch-net{margin-top:11px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.78;border-top:1px solid var(--hair-teal);padding-top:9px}
-
-/* claims marquee */
-.marquee{background:var(--deep-2);color:var(--cream);overflow:hidden;padding:14px 0}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 32s linear infinite}
-.marquee-track span{display:inline-flex;align-items:center;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
-.marquee-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--lemon);margin-left:26px}
-@keyframes scroll{to{transform:translateX(-50%)}}
+/* the band: same strip as the bottom of the pouch */
+.band{background:var(--teal);color:var(--cream)}
+.band-in{max-width:var(--maxw);margin:0 auto;padding:24px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 22px;font-weight:600;font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;text-align:center}
+.band-in i{width:7px;height:7px;border-radius:50%;background:var(--lemon);flex:0 0 auto}
+@media(max-width:560px){.band-in .hide-sm{display:none}}
 
 /* sections */
-section{padding:clamp(56px,8vw,100px) 0}
-.sec-head{max-width:620px;margin-bottom:46px}
-.sec-head.center{margin-inline:auto}
-.sec-head h2{font-size:clamp(2rem,4.2vw,3.1rem);margin:.38em 0 .36em}
-.sec-head p{color:var(--ink-soft);font-size:1.05rem}
+section{padding:clamp(64px,9vw,120px) 0}
+.head{max-width:640px;margin-bottom:clamp(32px,4vw,52px)}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.head .caps{margin-top:16px}
+.head p{margin-top:20px;color:var(--ink-soft);font-size:1.04rem;max-width:50ch}
 
-/* product module */
-.product{background:var(--paper);border-top:1px solid var(--cream-2);border-bottom:1px solid var(--cream-2)}
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
-.gallery{position:sticky;top:96px}
-.gallery-main{background:radial-gradient(120% 120% at 30% 15%,#2a6a8c,var(--teal) 55%,var(--deep));border-radius:var(--r-lg);padding:clamp(20px,6vw,46px);display:flex;justify-content:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.gallery-main .blob{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--lemon),#d8bb2b);opacity:.22;top:-40px;left:-30px}
-.thumbs{display:flex;gap:12px;margin-top:14px}
-.thumb{flex:1;aspect-ratio:1;border-radius:14px;border:1px solid var(--cream-2);background:var(--cream);display:grid;place-items:center;cursor:pointer;transition:border-color .15s ease}
-.thumb.sel{border-color:var(--teal);border-width:2px}
-.thumb svg{width:46%;color:var(--teal)}
-.thumb.teal{background:var(--teal)}.thumb.teal svg{color:var(--cream)}
-@media(max-width:860px){.prod-grid{grid-template-columns:1fr}.gallery{position:static}}
-@media(max-width:560px){.pouch{width:min(300px,68vw)}}
+/* product + pre-order */
+.product{background:var(--paper);border-bottom:1px solid var(--line-soft)}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.gallery{position:sticky;top:92px;background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--r);padding:clamp(28px,5vw,60px);display:flex;justify-content:center}
+.gallery img{width:min(380px,100%);height:auto}
+@media(max-width:860px){.prod-grid{grid-template-columns:1fr}.gallery{position:static}.gallery img{width:min(300px,72vw)}}
+.prod-info h2{font-size:clamp(2.2rem,4vw,3.2rem)}
+.prod-info > .caps{margin:14px 0 24px}
+.prod-desc{max-width:52ch;margin-bottom:28px}
+.facts{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.facts b{color:var(--teal);font-weight:700}
+.facts span{color:var(--ink-soft)}
+.facts em{font-style:italic}
+@media(max-width:480px){.facts li{grid-template-columns:1fr;gap:2px}}
 
-.prod-info h2{font-size:clamp(2rem,3.6vw,2.7rem);margin-bottom:.2em}
-.prod-flavor{color:var(--ink-soft);font-weight:600;margin-bottom:14px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.4em .9em;font-size:.78rem;font-weight:600;color:var(--teal)}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 2px var(--deep)}
-.prod-desc{color:var(--ink);opacity:.9;margin-bottom:22px}
-.feat{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:14px}
-.feat li{display:flex;gap:14px;align-items:flex-start}
-.feat .arr{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--lemon);display:grid;place-items:center;font-size:.9rem;font-weight:700;margin-top:1px}
-.feat b{color:var(--teal);font-weight:700}
-.feat span{color:var(--ink-soft);font-size:.95rem}
-
-/* reserve box */
-.reserve{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
-.res-label{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
-.opt-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.opt{flex:1;min-width:90px;border:2px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .15s ease,background .15s ease;position:relative}
+.reserve{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.res-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.opt-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.opt{flex:1;min-width:90px;border:1.5px solid var(--line);border-radius:var(--r);padding:13px 10px;text-align:center;cursor:pointer;background:var(--paper);font-weight:700;color:var(--ink);transition:border-color .15s ease,background .15s ease;position:relative}
 .opt:hover{border-color:var(--ink-soft)}
-.opt.sel{border-color:var(--teal);background:#fff}
-.opt b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--teal);line-height:1.1}
-.opt small{display:block;margin-top:3px;font-size:.72rem;color:var(--ink-soft);line-height:1.3}
-.opt.disabled{opacity:.5;cursor:not-allowed}
-.opt .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--lemon);color:var(--deep);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.price-row{display:flex;align-items:baseline;gap:12px;margin:4px 0 2px}
-.price-now{font-family:var(--display);font-size:2.3rem;color:var(--teal)}
-.price-was{font-size:1.1rem;color:var(--ink-soft);text-decoration:line-through}
-.price-save{background:var(--lemon);color:var(--deep);font-size:.72rem;font-weight:700;padding:.25em .7em;border-radius:999px;letter-spacing:.04em}
-.price-per{font-size:.82rem;color:var(--ink-soft);margin-bottom:16px}
-.gift{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:14px 0;font-size:.85rem}
-.gift .g-ic{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:var(--teal);color:var(--lemon);display:grid;place-items:center}
-.gift b{color:var(--teal)}
-.gift .free{margin-left:auto;color:var(--teal);font-weight:700;font-size:.8rem}
-.reassure{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:7px;font-size:.82rem;color:var(--ink-soft)}
-.reassure li{display:flex;gap:8px;align-items:center}
-.reassure li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--teal);color:var(--lemon);flex:0 0 auto;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D43D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>");background-size:11px;background-repeat:no-repeat;background-position:center}
-.proto-note{margin-top:16px;font-size:.78rem;color:var(--ink-soft);text-align:center;border-top:1px solid var(--line-soft);padding-top:14px}
-.proto-note b{color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
+.opt small{display:block;margin-top:3px;font-size:.72rem;font-weight:500;color:var(--ink-soft);line-height:1.3}
+.opt.disabled{opacity:.45;cursor:not-allowed}
+.opt .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--cream);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:2px 0 4px}
+.price-now{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
+.price-was{font-size:1.05rem;color:var(--ink-soft);text-decoration:line-through}
+.price-save{font-size:.82rem;font-weight:700;color:var(--teal)}
+.price-per{font-size:.84rem;color:var(--ink-soft);margin-bottom:18px}
+.reassure{list-style:none;padding:0;margin:18px 0 0;font-size:.84rem;color:var(--ink-soft)}
+.reassure li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.reassure li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
 
-/* ingredients */
-.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ing{background:var(--paper);border:1px solid var(--cream-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
-.ing .photo{aspect-ratio:1/1;background:var(--cream);overflow:hidden}
-.ing .photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.ing:hover .photo img{transform:scale(1.04)}
-.ing .ing-body{padding:22px 24px 26px}
-.ing h3{font-size:1.3rem;margin-bottom:.35em}
-.ing p{color:var(--ink-soft);font-size:.94rem}
-@media(max-width:820px){.ing-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.ing-grid{grid-template-columns:1fr}}
+/* ingredients: laid out like the back of the pouch */
+.ing-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.ing-grid .head{position:sticky;top:110px;margin:0}
+.label{background:var(--paper);border:2px solid var(--teal);border-radius:var(--r);padding:6px 28px 24px}
+.label-row{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.label-row h3{font-size:1.15rem;letter-spacing:-.015em}
+.label-row .amt{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.label-row .src{grid-column:1/-1;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-top:2px}
+.label-row .src em{text-transform:none;letter-spacing:.02em;font-size:.86rem;font-weight:600}
+.label-row p{grid-column:1/-1;color:var(--ink-soft);font-size:.95rem;max-width:58ch;margin-top:6px}
+.label-full{padding-top:20px;font-size:.8rem;line-height:1.6;color:var(--ink-soft)}
+.label-full b{color:var(--ink);font-weight:700}
+@media(max-width:860px){.ing-grid{grid-template-columns:1fr}.ing-grid .head{position:static}}
+@media(max-width:480px){.label{padding:4px 18px 20px}}
 
-/* timeline */
-.timeline{background:var(--paper);border-top:1px solid var(--cream-2);border-bottom:1px solid var(--cream-2)}
-.tl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.tl{padding:30px 24px;position:relative}
-.tl:not(:last-child){border-right:1px solid var(--line-soft)}
-.tl .when{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lemon);background:var(--teal);display:inline-block;padding:.3em .8em;border-radius:999px;margin-bottom:16px}
-.tl h3{font-size:1.25rem;margin-bottom:.4em}
-.tl p{color:var(--ink-soft);font-size:.92rem}
-@media(max-width:820px){.tl-grid{grid-template-columns:1fr 1fr}.tl:nth-child(2){border-right:none}.tl{border-bottom:1px solid var(--line-soft)}}
-@media(max-width:480px){.tl-grid{grid-template-columns:1fr}.tl{border-right:none!important}}
-
-/* stack comparison */
-.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-.stack-card{border-radius:var(--r);padding:30px 28px;box-shadow:var(--shadow-sm)}
-.stack-old{background:var(--paper);border:1px solid var(--cream-2)}
-.stack-new{background:var(--teal);color:var(--cream)}
-.stack-card h3{font-size:1.4rem;margin-bottom:4px}
-.stack-new h3{color:var(--cream)}
-.stack-card .cap{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:18px}
-.stack-old .cap{color:var(--ink-soft)}.stack-new .cap{color:rgba(243,235,211,.7)}
-.stack-list{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
-.stack-list li{display:flex;justify-content:space-between;font-size:.95rem;padding-bottom:9px;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
-.stack-new .stack-list li{border-color:var(--hair-teal)}
-.stack-sum{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-size:1.6rem;color:var(--teal)}
-.stack-new .stack-sum{color:var(--cream)}
-.stack-new .stack-sum b{color:var(--lemon)}
-.stack-note{font-size:.78rem;color:var(--ink-soft);margin-top:20px;text-align:center}
-@media(max-width:700px){.stack-grid{grid-template-columns:1fr}}
-
-/* enjoy */
-.enjoy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.enjoy{background:var(--paper);border:1px solid var(--cream-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
-.enjoy .top{background:radial-gradient(120% 120% at 30% 20%,#2a6a8c,var(--teal) 60%,var(--deep));height:130px;display:grid;place-items:center}
-.enjoy .top svg{width:56px;color:var(--lemon)}
-.enjoy .body{padding:22px 22px 26px}
-.enjoy h3{font-size:1.25rem;margin-bottom:.4em}
-.enjoy p{color:var(--ink-soft);font-size:.93rem}
-@media(max-width:820px){.enjoy-grid{grid-template-columns:1fr}}
-
-/* benefit grid */
-.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ben{background:var(--paper);border:1px solid var(--cream-2);border-radius:16px;padding:24px 22px;box-shadow:var(--shadow-sm)}
-.ben .ic{width:40px;height:40px;border-radius:50%;background:var(--teal);color:var(--lemon);display:grid;place-items:center;margin-bottom:14px}
-.ben h3{font-size:1.12rem;margin-bottom:.3em}
-.ben p{color:var(--ink-soft);font-size:.88rem}
-@media(max-width:820px){.ben-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:440px){.ben-grid{grid-template-columns:1fr}}
-
-/* ask / faq band */
-.ask{background:var(--teal);color:var(--cream);position:relative;overflow:hidden}
-.ask .blob{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--lemon),#d9bb2a);opacity:.12}
-.ask .b1{width:280px;height:280px;top:-90px;left:-70px}.ask .b2{width:220px;height:220px;bottom:-90px;right:-50px;opacity:.09}
-.ask .wrap{position:relative;z-index:2}
-.ask h2{color:var(--cream)}
-.ask .sec-head p{color:rgba(243,235,211,.78)}
-.ask .eyebrow{color:rgba(243,235,211,.72)}
-.ask details{border-bottom-color:var(--hair-teal)}
-.ask summary{color:var(--cream)}
-.ask summary .ic{border-color:var(--lemon)}
-.ask summary .ic::before,.ask summary .ic::after{background:var(--lemon)}
-.ask details .ans{color:rgba(243,235,211,.82)}
+/* how to take it */
+.howto{background:var(--teal);color:var(--cream)}
+.howto h2{color:var(--cream);font-size:clamp(2.4rem,5.6vw,4.6rem);letter-spacing:-.045em;line-height:1;max-width:15ch}
+.howto .caps{color:rgba(243,235,211,.72);margin-top:20px}
+.steps{list-style:none;margin:clamp(44px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps li{border-top:2px solid var(--hair-teal);padding-top:22px}
+.steps .n{display:block;font-size:.74rem;font-weight:700;letter-spacing:.18em;color:var(--lemon);margin-bottom:12px}
+.steps h3{color:var(--cream);font-size:1.3rem;margin-bottom:8px}
+.steps p{color:rgba(243,235,211,.82);font-size:.95rem}
+.howto-note{margin-top:48px;max-width:640px;padding-left:20px;border-left:2px solid var(--lemon);font-size:1rem;color:rgba(243,235,211,.9)}
+.howto-note b{color:var(--cream)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr;gap:22px}}
 
 /* faq */
-.faq-list{max-width:780px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 2px;font-family:var(--display);font-size:1.2rem;color:var(--teal)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+.faq-grid .head{position:sticky;top:110px;margin:0}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;color:var(--teal)}
 summary::-webkit-details-marker{display:none}
-summary .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--teal);position:relative;transition:transform .25s ease}
-summary .ic::before,summary .ic::after{content:"";position:absolute;background:var(--teal);border-radius:2px;top:50%;left:50%;transform:translate(-50%,-50%)}
-summary .ic::before{width:11px;height:2px}
-summary .ic::after{width:2px;height:11px;transition:transform .25s ease}
+summary .ic{flex:0 0 auto;width:14px;height:14px;position:relative}
+summary .ic::before,summary .ic::after{content:"";position:absolute;background:var(--teal);top:50%;left:50%;transform:translate(-50%,-50%)}
+summary .ic::before{width:14px;height:2px}
+summary .ic::after{width:2px;height:14px;transition:transform .2s ease}
 details[open] summary .ic::after{transform:translate(-50%,-50%) scaleY(0)}
-details[open] summary .ic{transform:rotate(90deg)}
-details .ans{padding:0 2px 22px;color:var(--ink-soft);max-width:68ch}
+details .ans{padding:0 0 24px;color:var(--ink-soft);max-width:62ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-grid .head{position:static}}
 
-/* final cta */
-.final{background:var(--paper);border-top:1px solid var(--cream-2)}
-.final-box{max-width:620px;margin:0 auto;text-align:center}
-.final-box h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:.4em}
-.final-box p{color:var(--ink-soft);margin-bottom:26px}
-.form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap}
-.form input{flex:1;min-width:220px;padding:.95em 1.2em;border-radius:999px;border:2px solid var(--line);background:var(--cream);font-family:var(--body);font-size:1rem;color:var(--ink)}
+/* launch list */
+.final{background:var(--paper);border-top:1px solid var(--line-soft)}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.final h2{font-size:clamp(2rem,4vw,3rem)}
+.final-grid p{margin-top:14px;color:var(--ink-soft);max-width:44ch}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+.form input{flex:1;min-width:220px;padding:1em 1.1em;border-radius:var(--r);border:1.5px solid var(--line);background:var(--cream);font-family:var(--body);font-size:1rem;font-weight:500;color:var(--ink)}
 .form input:focus{outline:none;border-color:var(--teal)}
-.form-note{font-size:.8rem;color:var(--ink-soft);margin-top:14px}
-.form-ok{display:none;margin-top:18px;font-weight:600;color:var(--teal);font-size:1.05rem}
-.form-ok.on{display:block;animation:rise .4s ease both}
+.form-note{font-size:.8rem;color:var(--ink-soft);margin-top:12px}
+.form-ok{display:none;font-weight:700;color:var(--teal);font-size:1.05rem}
+.form-ok.on{display:block}
+@media(max-width:760px){.final-grid{grid-template-columns:1fr;align-items:start}}
 
 /* sticky buy bar */
-.buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(251,246,232,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  transform:translateY(110%);transition:transform .3s ease;box-shadow:0 -14px 30px -24px rgba(23,58,76,.5)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(248,242,225,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  transform:translateY(110%);transition:transform .3s ease}
 .buybar.on{transform:translateY(0)}
-.buybar-in{max-width:var(--maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.buybar-in{max-width:var(--maxw);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
 .buybar .bb-logo{height:26px;color:var(--teal);flex:0 0 auto}
-.buybar .bb-txt{font-size:.9rem;line-height:1.2}
+.buybar .bb-txt{font-size:.88rem;line-height:1.25}
 .buybar .bb-txt b{color:var(--teal)}
-.buybar .bb-price{margin-left:auto;font-family:var(--display);font-size:1.3rem;color:var(--teal);white-space:nowrap}
-.buybar .btn{flex:0 0 auto}
-@media(max-width:560px){.buybar .bb-txt{display:none}.buybar .bb-price{margin-left:auto}}
+.buybar .bb-price{margin-left:auto;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--teal);white-space:nowrap}
+.buybar .btn{flex:0 0 auto;padding:.8em 1.4em}
+@media(max-width:560px){.buybar .bb-txt{display:none}}
 
 /* cart button + drawer */
 .cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:var(--teal);padding:8px}
 .cart-btn svg{width:22px;height:22px}
-.cart-count{position:absolute;top:-1px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--lemon);color:var(--deep-2);font-size:.64rem;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center}
+.cart-count{position:absolute;top:-1px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--teal);color:var(--cream);font-size:.62rem;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center}
 .cart-count.on{display:inline-flex}
 .cart-overlay{position:fixed;inset:0;background:rgba(23,58,76,.42);opacity:0;visibility:hidden;transition:opacity .25s ease;z-index:90}
 .cart-overlay.on{opacity:1;visibility:visible}
-.cart-drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(400px,92vw);background:var(--paper);box-shadow:-20px 0 60px -30px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:95;display:flex;flex-direction:column}
+.cart-drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(400px,92vw);background:var(--paper);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:95;display:flex;flex-direction:column}
 .cart-drawer.on{transform:translateX(0)}
 .cart-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line-soft)}
-.cart-head h3{font-family:var(--display);font-size:1.3rem;color:var(--teal)}
+.cart-head h3{font-size:1.15rem;letter-spacing:-.02em}
 .cart-close{background:none;border:none;cursor:pointer;font-size:1.7rem;line-height:1;color:var(--ink-soft);padding:0 6px}
 .cart-body{flex:1;overflow-y:auto;padding:6px 22px}
 .cart-empty{text-align:center;color:var(--ink-soft);padding:44px 10px;font-size:.95rem;line-height:1.6}
 .cart-line{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line-soft)}
-.cl-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:var(--cream)}
-.cl-thumb svg{width:24px;height:24px}
+.cl-thumb{flex:0 0 56px;width:56px;height:56px;border-radius:var(--r);background:var(--cream);border:1px solid var(--line-soft);display:grid;place-items:center}
+.cl-thumb img{width:36px;height:auto}
 .cl-main{flex:1;min-width:0}
 .cl-title{font-weight:700;font-size:.95rem}
 .cl-sub{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
 .cl-controls{display:flex;align-items:center;gap:12px;margin-top:9px}
-.cl-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
-.cl-step button{background:none;border:none;width:28px;height:28px;cursor:pointer;font-size:1rem;color:var(--teal)}
+.cl-step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r)}
+.cl-step button{background:none;border:none;width:30px;height:28px;cursor:pointer;font-size:1rem;color:var(--teal)}
 .cl-step span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
 .cl-remove{background:none;border:none;cursor:pointer;font-size:.78rem;color:var(--ink-soft);text-decoration:underline}
 .cl-price{font-weight:700;color:var(--teal);white-space:nowrap}
@@ -355,34 +258,32 @@ details .ans{padding:0 2px 22px;color:var(--ink-soft);max-width:68ch}
 body.cart-open{overflow:hidden}
 body.cart-open .buybar{display:none!important}
 .cart-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
-.cart-sub b{font-family:var(--display);font-size:1.4rem;color:var(--teal)}
+.cart-sub b{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--teal)}
 .cart-note{font-size:.76rem;color:var(--ink-soft);margin-bottom:14px;line-height:1.45}
 
 /* footer */
-footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6vw,74px) 0 32px}
+footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6vw,80px) 0 32px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:40px;align-items:start}
 .foot-logo{width:150px;color:var(--cream);margin-bottom:16px}
 .foot-blurb{font-size:.92rem;line-height:1.6;max-width:30ch}
-.foot-col h4{font-family:var(--body);font-weight:700;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lemon);margin:4px 0 16px}
-.foot-col a{color:rgba(243,235,211,.82);text-decoration:none;font-size:.95rem;margin-bottom:11px}
-.foot-col a:hover{color:var(--cream)}
+.foot-col h4{font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,235,211,.55);margin:4px 0 16px}
+.foot-col a{color:rgba(243,235,211,.85);text-decoration:none;font-size:.94rem;margin-bottom:11px}
+.foot-col a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:5px}
 .foot-social{display:flex;gap:12px;margin:2px 0 13px}
-.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;border-radius:50%;border:1px solid rgba(243,235,211,.28);color:rgba(243,235,211,.82);transition:color .18s,border-color .18s,background .18s}
-.foot-social a:hover{color:var(--deep-2);background:var(--lemon);border-color:var(--lemon)}
+.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;border-radius:50%;border:1px solid rgba(243,235,211,.28);color:rgba(243,235,211,.85);transition:color .15s,border-color .15s,background .15s}
+.foot-social a:hover{color:var(--deep-2);background:var(--cream);border-color:var(--cream);text-decoration:none}
 .foot-social svg{width:18px;height:18px;fill:currentColor;display:block}
-.seal{width:118px;height:118px}
+.seal{width:160px;height:160px}
 .seal text{font-family:var(--body);font-weight:700;font-size:7px;letter-spacing:.12em;fill:var(--cream)}
-.foot-bottom{margin-top:42px;padding-top:22px;border-top:1px solid rgba(243,235,211,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:rgba(243,235,211,.6)}
-@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}.seal{display:none}}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,235,211,.15);font-size:.82rem;color:rgba(243,235,211,.6)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}.seal{display:none}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 
-/* motion */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* motion: one quiet entrance on the hero, nothing else moves */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .reveal{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}
-.lemon-float{animation:bob 5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.marquee-track{animation:none}}
+.d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
@@ -397,7 +298,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 </svg>
 
 <div class="announce">
-  <b>Founding-batch pre-order open</b> <span class="sep">&middot;</span> ships at launch <span class="sep hide-sm">&middot;</span> <span class="hide-sm">fully refundable before launch</span>
+  <b>Founding-batch pre-order is open</b> <span class="sep">&middot;</span> ships at launch <span class="sep hide-sm">&middot;</span> <span class="hide-sm">refundable until it ships</span>
 </div>
 
 <div class="nav-shell">
@@ -405,8 +306,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     <a href="#top" aria-label="teel. home"><svg class="logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
     <div class="nav-links" id="navLinks">
       <a href="#product">The blend</a>
-      <a href="#inside">What's inside</a>
-      <a href="#routine">Your routine</a>
+      <a href="#inside">What's in it</a>
+      <a href="#routine">How to take it</a>
       <a href="#faq">FAQ</a>
       <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener">TikTok</a>
@@ -425,91 +326,49 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow reveal d1">Gut health drink mix</span>
-        <h1 class="reveal d2">a calmer gut,<br>every single day<span class="dot">.</span></h1>
-        <p class="lead reveal d3">teel. is an 8-gram fiber, prebiotic &amp; probiotic drink mix in bright lemon ginger &mdash; five grams of cane sugar, no chalk, one scoop a day.</p>
-        <div class="hero-cta reveal d4">
-          <a href="#reserve" class="btn btn-primary">Pre-order your first pouch</a>
-          <a href="#inside" class="btn btn-ghost">See what's inside</a>
+        <h1 class="reveal d1">A calmer gut, every single day<span class="dot">.</span></h1>
+        <p class="lead reveal d2">teel. is a lemon ginger drink mix with 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
+        <div class="hero-cta reveal d3">
+          <a href="#reserve" class="btn btn-primary">Pre-order the founding batch</a>
+          <a href="#inside" class="link">See what's in it</a>
         </div>
-        <div class="hero-trust reveal d4">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6384" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          Thoughtfully blended &middot; no artificial sweeteners &middot; no chalk
-        </div>
+        <p class="hero-note reveal d3">From $18 a pouch &middot; ships at launch &middot; refundable until it ships</p>
       </div>
-
-      <div class="hero-panel reveal d3">
-        <span class="blob b1"></span><span class="blob b2"></span>
-        <span class="hero-ring lemon-float"></span>
-        <div class="pouch">
-          <span class="seam"></span>
-          <svg class="pouch-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-          <span class="flavor-pill">Lemon Ginger</span>
-          <p class="pouch-sub">Gut Health Drink Mix</p>
-          <div class="pouch-band">
-            <div class="pouch-claims"><span>8g Fiber</span><span>&bull;</span><span>Prebiotic + Probiotic</span><span>&bull;</span><span>5g Cane Sugar</span></div>
-            <div class="pouch-net">5 Servings &nbsp;|&nbsp; Net Wt. 3.8 oz (107g)</div>
-          </div>
-        </div>
+      <div class="hero-panel reveal d2">
+        <img src="assets/pouch-front.png" alt="The teel. Lemon Ginger pouch: a cream pouch with a teal band reading 8g fiber, prebiotic plus probiotic, 5g cane sugar" width="837" height="1008" fetchpriority="high">
       </div>
     </div>
   </section>
 
-  <!-- CLAIMS MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>8g prebiotic fiber</span><span>Live probiotics</span><span>Real lemon &amp; ginger</span><span>No chalk</span><span>No artificial sweeteners</span><span>5g cane sugar</span><span>One scoop a day</span>
-      <span>8g prebiotic fiber</span><span>Live probiotics</span><span>Real lemon &amp; ginger</span><span>No chalk</span><span>No artificial sweeteners</span><span>5g cane sugar</span><span>One scoop a day</span>
-    </div>
+  <!-- POUCH BAND -->
+  <div class="band">
+    <div class="band-in"><span>8g fiber</span><i></i><span>Prebiotic + probiotic</span><i></i><span>5g cane sugar</span><i class="hide-sm"></i><span class="hide-sm">5 servings a pouch</span></div>
   </div>
 
-  <!-- PRODUCT + RESERVE -->
+  <!-- PRODUCT + PRE-ORDER -->
   <section class="product" id="product">
     <div class="wrap prod-grid">
-      <!-- gallery -->
       <div class="gallery">
-        <div class="gallery-main">
-          <span class="blob"></span>
-          <div class="pouch">
-            <span class="seam"></span>
-            <svg class="pouch-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-            <span class="flavor-pill">Lemon Ginger</span>
-            <p class="pouch-sub">Gut Health Drink Mix</p>
-            <div class="pouch-band">
-              <div class="pouch-claims"><span>8g Fiber</span><span>&bull;</span><span>Prebiotic + Probiotic</span><span>&bull;</span><span>5g Cane Sugar</span></div>
-              <div class="pouch-net">5 Servings &nbsp;|&nbsp; Net Wt. 3.8 oz (107g)</div>
-            </div>
-          </div>
-        </div>
-        <div class="thumbs">
-          <div class="thumb sel" title="Pouch front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v2h6V3"/></svg></div>
-          <div class="thumb teal" title="A scoop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="13" r="6"/><path d="M14 9 21 5"/></svg></div>
-          <div class="thumb" title="In the glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1 16a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 3Z"/><path d="M7.5 9h9"/></svg></div>
-        </div>
+        <img src="assets/pouch-front.png" alt="teel. Lemon Ginger gut health drink mix pouch, 5 servings, net weight 3.8 ounces" width="837" height="1008" loading="lazy">
       </div>
 
-      <!-- info -->
       <div class="prod-info">
-        <h2>Lemon Ginger daily blend</h2>
-        <p class="prod-flavor">The launch flavor &middot; one scoop, once a day</p>
-        <div class="badges">
-          <span class="badge"><span class="dot"></span>Founding-batch pilot</span>
-          <span class="badge"><span class="dot"></span>8g fiber per scoop</span>
-          <span class="badge"><span class="dot"></span>Pre + probiotic</span>
-        </div>
-        <p class="prod-desc">A daily drink mix that folds the gut essentials into one bright glass: prebiotic fiber to feed your good bacteria, live probiotics to add them back, and real lemon ginger so it tastes like something you'd actually order &mdash; not something you have to get through.</p>
-        <ul class="feat">
-          <li><span class="arr">&rarr;</span><div><b>8g of prebiotic fiber.</b> <span>The amount dietitians actually talk about, in a scoop that dissolves clear.</span></div></li>
-          <li><span class="arr">&rarr;</span><div><b>A real probiotic dose.</b> <span>Live cultures measured to matter, not sprinkled in for the label.</span></div></li>
-          <li><span class="arr">&rarr;</span><div><b>5g cane sugar, nothing fake.</b> <span>No sugar alcohols, no stevia aftertaste, no chalk at the bottom of the glass.</span></div></li>
+        <h2>Lemon Ginger</h2>
+        <span class="caps">Gut health drink mix &middot; 5 servings</span>
+        <p class="prod-desc">Our first flavor. It's lemon and ginger with a little cane sugar, made to taste like something you'd pour for yourself anyway. Every scoop has 8 grams of fiber and a probiotic in it.</p>
+        <ul class="facts">
+          <li><b>Fiber</b><span>8g per scoop, from guar gum, acacia and XOS</span></li>
+          <li><b>Probiotic</b><span><em>Bacillus coagulans</em> MTCC 5856</span></li>
+          <li><b>Sweetener</b><span>5g cane sugar. No stevia, no sugar alcohols</span></li>
+          <li><b>Serving</b><span>1 scoop (about 21g) in 14 oz of cold water</span></li>
+          <li><b>Pouch</b><span>5 servings, net wt. 3.8 oz (107g)</span></li>
         </ul>
 
-        <!-- reserve box -->
         <div class="reserve" id="reserve">
           <div class="res-label">Flavor</div>
           <div class="opt-row">
-            <div class="opt sel" data-static>Lemon Ginger<small>Bright citrus &amp; ginger</small></div>
-            <div class="opt disabled" data-static>More soon<small>In the lab</small></div>
+            <div class="opt sel" data-static>Lemon Ginger<small>The first flavor</small></div>
+            <div class="opt disabled" data-static>More soon<small>Still testing</small></div>
           </div>
 
           <div class="res-label">How many pouches?</div>
@@ -529,11 +388,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
           <button type="button" class="btn btn-primary btn-block" id="reserveBtn">Pre-order now</button>
 
           <ul class="reassure">
-            <li>Pay today, ships at launch &mdash; you're first in line</li>
-            <li>Fully refundable anytime before launch</li>
-            <li>Secure checkout powered by Shopify</li>
+            <li>You pay today and it ships at launch</li>
+            <li>Refundable anytime before it ships</li>
+            <li>Checkout is handled by Shopify</li>
           </ul>
-          <p class="proto-note"><b>Founding-batch pre-order.</b> You pay at checkout today, and your pouches ship as soon as the founding batch is ready.</p>
         </div>
       </div>
     </div>
@@ -541,219 +399,109 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 
   <!-- INGREDIENTS -->
   <section id="inside">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">What's inside</span>
-        <h2>A short, honest ingredient list.</h2>
-        <p>Built around what one scoop actually is &mdash; and what it isn't. No filler, no mystery blend hiding behind a flavor.</p>
+    <div class="wrap ing-grid">
+      <div class="head">
+        <h2>What's in it</h2>
+        <span class="caps">The full list, straight off the pouch</span>
+        <p>Every ingredient in a scoop of teel., grouped by what it's there to do. The exact wording from the back of the pouch is at the bottom.</p>
       </div>
-      <div class="ing-grid">
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/fiber.jpg" alt="Rolled oats, a source of prebiotic fiber" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>Prebiotic fiber</h3>
-            <p>8 grams per scoop to feed the good bacteria already in your gut &mdash; the part most of us miss every day.</p>
-          </div>
-        </article>
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/probiotics.jpg" alt="A bowl of yogurt with fresh berries" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>Live probiotics</h3>
-            <p>A measured probiotic blend adds helpful cultures back in, so your microbiome has both the food and the friends it needs.</p>
-          </div>
-        </article>
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/lemon.jpg" alt="A fresh halved lemon" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>Real lemon</h3>
-            <p>Bright citrus does the flavor work, so teel. reads like a fresh lemonade instead of a supplement you tolerate.</p>
-          </div>
-        </article>
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/ginger.jpg" alt="Fresh ginger root, whole and sliced" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>Ginger</h3>
-            <p>A warm ginger finish rounds out the citrus and gives the blend its signature, settled-stomach character.</p>
-          </div>
-        </article>
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/cane-sugar.jpg" alt="Golden raw cane sugar" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>A little cane sugar</h3>
-            <p>Just 5 grams for taste &mdash; no sugar alcohols, no stevia aftertaste. Flavor without the bloat or the fake-sweet edge.</p>
-          </div>
-        </article>
-        <article class="ing">
-          <div class="photo"><img src="assets/ingredients/sea-salt.jpg" alt="Sea salt in a wooden bowl" loading="lazy" width="600" height="600"></div>
-          <div class="ing-body">
-            <h3>Sea salt</h3>
-            <p>A pinch of sea salt for balance and everyday electrolytes &mdash; it's what keeps the glass tasting clean, not flat.</p>
-          </div>
-        </article>
+
+      <div class="label">
+        <div class="label-row">
+          <h3>Prebiotic fiber</h3><span class="amt">8g</span>
+          <span class="src">Guar gum (PHGG) &middot; acacia &middot; XOS</span>
+          <p>Three soluble fibers that feed the bacteria already living in your gut. Partially hydrolyzed guar gum does most of the work, and it mixes in thin instead of turning your water to gel the way psyllium does.</p>
+        </div>
+        <div class="label-row">
+          <h3>Probiotic</h3><span class="amt"></span>
+          <span class="src"><em>Bacillus coagulans</em> MTCC 5856</span>
+          <p>A spore-forming strain. The spore is its own protective shell, so it keeps on a shelf. No fridge, just keep the pouch sealed somewhere cool and dry.</p>
+        </div>
+        <div class="label-row">
+          <h3>Lemon and ginger</h3><span class="amt"></span>
+          <span class="src">Organic lemon juice powder &middot; lemon peel &middot; ginger</span>
+          <p>This is where the flavor comes from. A little citric acid keeps it bright.</p>
+        </div>
+        <div class="label-row">
+          <h3>Cane sugar</h3><span class="amt">5g</span>
+          <p>Enough to make it taste good. There's no stevia, no sugar alcohols and nothing artificial standing in for it.</p>
+        </div>
+        <div class="label-row">
+          <h3>Pink Himalayan salt</h3><span class="amt"></span>
+          <p>Just a pinch, so the lemon tastes like lemon instead of flat.</p>
+        </div>
+        <p class="label-full"><b>Ingredients:</b> Partially hydrolyzed guar gum, cane sugar, organic lemon juice powder, acacia fiber, xylooligosaccharides (XOS), citric acid, ginger, pink Himalayan salt, <em>Bacillus coagulans</em> MTCC 5856 (with microcrystalline cellulose, medium chain triglycerides), lemon peel.</p>
       </div>
     </div>
   </section>
 
-  <!-- ROUTINE TIMELINE -->
-  <section class="timeline" id="routine">
+  <!-- HOW TO TAKE IT -->
+  <section class="howto" id="routine">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Your routine</span>
-        <h2>The first few weeks.</h2>
-        <p>teel. is a daily habit, not a quick fix. Here's a realistic way to think about building it in &mdash; everyone's gut is different.</p>
-      </div>
-      <div class="tl-grid">
-        <div class="tl">
-          <span class="when">Day 1</span>
-          <h3>Scoop &amp; sip</h3>
-          <p>One level scoop in 8&ndash;12 oz of cold water, first thing or with lunch. Pick a time you'll actually keep.</p>
-        </div>
-        <div class="tl">
-          <span class="when">Week 1</span>
-          <h3>Let your gut adjust</h3>
-          <p>Adding daily fiber is new for most people. Start with one scoop and drink plenty of water alongside it.</p>
-        </div>
-        <div class="tl">
-          <span class="when">Weeks 2&ndash;4</span>
-          <h3>It becomes automatic</h3>
-          <p>By now the glass is part of your morning. Consistency is what the gut responds to &mdash; same time, every day.</p>
-        </div>
-        <div class="tl">
-          <span class="when">Ongoing</span>
-          <h3>Keep it simple</h3>
-          <p>One scoop, one glass, one habit &mdash; instead of a cabinet of pills and powders you forget to take.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STACK COMPARISON -->
-  <section>
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">One scoop, not a shelf</span>
-        <h2>teel. tidies the cabinet.</h2>
-        <p>The usual gut routine is three or four separate products. teel. folds the daily basics into a single glass.</p>
-      </div>
-      <div class="stack-grid">
-        <div class="stack-card stack-old">
-          <h3>The usual routine</h3>
-          <p class="cap">Three products, three habits</p>
-          <ul class="stack-list">
-            <li><span>Fiber supplement</span><span>$20</span></li>
-            <li><span>Probiotic capsules</span><span>$28</span></li>
-            <li><span>Lemon-ginger drink</span><span>$12</span></li>
-          </ul>
-          <div class="stack-sum"><span>Separately</span><span>~$60/mo</span></div>
-        </div>
-        <div class="stack-card stack-new">
-          <h3>teel. daily blend</h3>
-          <p class="cap">All of it in one scoop</p>
-          <ul class="stack-list">
-            <li><span>Prebiotic fiber</span><span>&#10003;</span></li>
-            <li><span>Live probiotics</span><span>&#10003;</span></li>
-            <li><span>Lemon ginger, no chalk</span><span>&#10003;</span></li>
-          </ul>
-          <div class="stack-sum"><span>From</span><b>$18/pouch</b></div>
-        </div>
-      </div>
-      <p class="stack-note">Comparison uses typical US prices for separate products. teel. pre-order pricing shown.</p>
-    </div>
-  </section>
-
-  <!-- WAYS TO ENJOY -->
-  <section class="timeline">
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">How to enjoy</span>
-        <h2>One scoop, your way.</h2>
-        <p>teel. dissolves clear, so it plays well with however you already drink your water.</p>
-      </div>
-      <div class="enjoy-grid">
-        <article class="enjoy">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1 16a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 3Z"/><path d="M7.4 8h9.2"/></svg></div>
-          <div class="body"><h3>In cold water</h3><p>The everyday way. One scoop in 8&ndash;12 oz of cold water, stirred or shaken until it's bright and clear.</p></div>
-        </article>
-        <article class="enjoy">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10l-1 15a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 4Z"/><circle cx="10" cy="9" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="11" cy="14" r="1"/></svg></div>
-          <div class="body"><h3>Over sparkling</h3><p>Pour it over sparkling water and ice for a bright, fizzy lemon-ginger soda that happens to be good for you.</p></div>
-        </article>
-        <article class="enjoy">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M9 8V5a3 3 0 0 1 6 0v3M9 12v4M15 12v4"/></svg></div>
-          <div class="body"><h3>Iced for the afternoon</h3><p>Make it tall over ice as a 3 p.m. reset &mdash; the lemon-ginger lift without the coffee jitters.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENEFIT GRID -->
-  <section>
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">Why people reach for it</span>
-        <h2>Small glass, daily payoff.</h2>
-      </div>
-      <div class="ben-grid">
-        <div class="ben"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></span><h3>Daily fiber</h3><p>8 grams toward the amount most of us never hit, without choking down a pill.</p></div>
-        <div class="ben"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="10" r="2"/><circle cx="15" cy="8" r="1.6"/><circle cx="13" cy="15" r="2.4"/></svg></span><h3>Gut support</h3><p>Prebiotics and probiotics working together, the way the gut actually likes them.</p></div>
-        <div class="ben"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="3.5"/></svg></span><h3>Feel-good taste</h3><p>Real lemon ginger, no chalk &mdash; the reason the habit actually sticks.</p></div>
-        <div class="ben"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><h3>One simple step</h3><p>One scoop replaces a shelf of separate supplements and the guilt of forgetting them.</p></div>
-      </div>
+      <h2>One scoop, 14&nbsp;ounces of cold water, once a&nbsp;day.</h2>
+      <span class="caps">How to take it</span>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. That's about 21 grams.</p></li>
+        <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
+        <li><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
+        <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. Morning or with lunch, whichever you'll stick to.</p></li>
+      </ol>
+      <p class="howto-note"><b>New to fiber?</b> Start with half a scoop for the first week and drink a bit more water than usual while your gut gets used to it.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="ask" id="faq">
-    <span class="blob b1"></span><span class="blob b2"></span>
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">Good questions</span>
-        <h2>Curious about teel.?</h2>
-        <p>The things people ask most, answered plainly.</p>
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <h2>Questions</h2>
+        <span class="caps">Before you order</span>
+        <p>Something we didn't cover? Email <a class="link" href="mailto:hello@drinkteel.com">hello@drinkteel.com</a> and a real person will write back.</p>
       </div>
       <div class="faq-list">
         <details open>
-          <summary>What's actually in it?<span class="ic"></span></summary>
-          <div class="ans">8 grams of prebiotic fiber, a measured probiotic blend, real lemon and ginger, 5 grams of cane sugar, and a pinch of sea salt. No artificial sweeteners, no sugar alcohols, no chalky filler.</div>
+          <summary>What kind of probiotic is it?<span class="ic"></span></summary>
+          <div class="ans"><em>Bacillus coagulans</em> MTCC 5856. It's a spore-forming strain, which means it carries its own protective coating. That's why it can live in a powder on your shelf instead of in the fridge.</div>
         </details>
         <details>
-          <summary>How do I take it?<span class="ic"></span></summary>
-          <div class="ans">One level scoop in 8&ndash;12 oz of cold water, once a day. Most people take it first thing in the morning or with lunch. The gut responds to consistency, so pick a slot and keep it.</div>
+          <summary>I'm new to fiber. Anything I should know?<span class="ic"></span></summary>
+          <div class="ans">Go slow. Start with half a scoop for the first week, drink extra water, then move up to a full scoop. Your gut needs a little time to adjust to more fiber, whatever the source.</div>
         </details>
         <details>
-          <summary>Will it taste like other fiber drinks?<span class="ic"></span></summary>
-          <div class="ans">No &mdash; that's the reason teel. exists. It mixes clear and bright with real lemon-ginger flavor and no grit settling at the bottom of the glass.</div>
+          <summary>Will it be thick or gritty?<span class="ic"></span></summary>
+          <div class="ans">No. Most of the fiber is partially hydrolyzed guar gum, which stays thin in water. Shake it, give it a minute, and it drinks like a lemonade.</div>
         </details>
         <details>
-          <summary>Is 5g of sugar a lot?<span class="ic"></span></summary>
-          <div class="ans">It's a little cane sugar for taste, not a sweetener load. There are no sugar alcohols or artificial sweeteners, so you get flavor without the aftertaste or the bloat.</div>
+          <summary>Why is there sugar in it?<span class="ic"></span></summary>
+          <div class="ans">Because we wanted it to taste good without stevia or sugar alcohols, which a lot of people find bitter or hard on the stomach. Five grams is a little more than a teaspoon.</div>
         </details>
         <details>
-          <summary>How many servings are in a pouch?<span class="ic"></span></summary>
-          <div class="ans">Five servings per pouch, net weight 3.8 oz (107g) &mdash; one level scoop per serving. For a daily habit, many people reserve two pouches a month.</div>
+          <summary>How long does a pouch last?<span class="ic"></span></summary>
+          <div class="ans">Five servings, so about five days if you take it daily. That's why the two- and three-pouch options exist.</div>
         </details>
         <details>
-          <summary>How do pre-orders work?<span class="ic"></span></summary>
-          <div class="ans">Pre-orders are open now. You pay for your pouches at checkout today, and they ship as soon as the founding batch is ready at launch. Checkout is handled securely by Shopify, and your order is fully refundable anytime before we ship.</div>
+          <summary>How does the pre-order work?<span class="ic"></span></summary>
+          <div class="ans">You pay at checkout today, and your pouches ship as soon as the founding batch is ready at launch. Checkout is handled by Shopify. If you change your mind before it ships, email us and we'll refund you in full.</div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA / WAITLIST -->
+  <!-- LAUNCH LIST -->
   <section class="final" id="waitlist">
-    <div class="wrap">
-      <div class="final-box">
-        <span class="eyebrow center">Not ready to pre-order?</span>
-        <h2>Join the launch list.</h2>
-        <p>Prefer to wait? Leave your email and we'll tell you the moment teel. ships &mdash; no payment, no commitment.</p>
+    <div class="wrap final-grid">
+      <div>
+        <h2>Not ready to order?</h2>
+        <p>Leave your email and we'll send one note when teel. ships. No payment, no newsletter.</p>
+      </div>
+      <div>
         <form class="form" id="waitForm" novalidate>
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
-          <button type="submit" class="btn btn-primary">Count me in</button>
+          <button type="submit" class="btn btn-primary">Tell me at launch</button>
         </form>
-        <p class="form-note">No spam, just launch news.</p>
-        <p class="form-ok" id="formOk">You're on the list &mdash; we'll email you at launch. &#127819;</p>
+        <p class="form-note">We'll only use it for the launch email.</p>
+        <p class="form-ok" id="formOk">You're on the list. We'll email you at launch.</p>
       </div>
     </div>
   </section>
@@ -764,18 +512,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     <div class="foot-grid">
       <div>
         <a href="#top" aria-label="teel. home"><svg class="foot-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
-        <p class="foot-blurb">Gut health that tastes like something you'd actually order. One scoop, lemon ginger, every day.</p>
+        <p class="foot-blurb">Lemon ginger gut health drink mix. One scoop, once a day.</p>
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Explore</h4>
         <a href="#product">The blend</a>
-        <a href="#inside">What's inside</a>
-        <a href="#routine">Your routine</a>
+        <a href="#inside">What's in it</a>
+        <a href="#routine">How to take it</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Connect</h4>
-        <a href="#reserve">Pre-order yours</a>
+        <a href="#reserve">Pre-order</a>
         <div class="foot-social">
           <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" aria-label="teel. on Instagram (@drinkteel)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.75-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg>
@@ -807,7 +555,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
-    <p class="cart-note">Ships at launch &middot; fully refundable before launch. Shipping &amp; taxes calculated at checkout.</p>
+    <p class="cart-note">Ships at launch. Refundable until it ships. Shipping and taxes are added at checkout.</p>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -816,7 +564,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 <div class="buybar" id="buybar">
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-    <div class="bb-txt"><b>Lemon Ginger daily blend</b><br>2 pouches &middot; 10 servings</div>
+    <div class="bb-txt"><b>Lemon Ginger</b><br>2 pouches &middot; 10 servings</div>
     <span class="bb-price" id="bbPrice">$32</span>
     <button type="button" class="btn btn-primary" id="bbBtn">Pre-order</button>
   </div>
@@ -842,7 +590,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     priceWas.style.display=priceSave.style.display=(was>price)?'':'none';
     pricePer.textContent=serv+' servings · $'+(price/serv).toFixed(2)+' / serving';
     bbPrice.textContent='$'+price;
-    bbTxt.innerHTML='<b>Lemon Ginger daily blend</b><br>'+qty+' pouch'+(qty>1?'es':'')+' &middot; '+serv+' servings';
+    bbTxt.innerHTML='<b>Lemon Ginger</b><br>'+qty+' pouch'+(qty>1?'es':'')+' &middot; '+serv+' servings';
   }
   row && row.querySelectorAll('.opt').forEach(function(o){
     o.addEventListener('click',function(){select(o);currentPack=o.dataset.qty;});
@@ -852,7 +600,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   var overlay=document.getElementById('cartOverlay'),drawer=document.getElementById('cartDrawer'),
       cBody=document.getElementById('cartBody'),cSub=document.getElementById('cartSubtotal'),
       cCount=document.getElementById('cartCount'),cFoot=document.getElementById('cartFoot');
-  var pouchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v2h6V3"/></svg>';
+  var pouchIcon='<img src="assets/pouch-front.png" alt="" width="36" height="43">';
   /* Price ANY number of pouches with the best bundle tiers so the cart always
      matches the pack picker: 2 pouches = $32 (not 2x$18), 3 = $45, then repeat.
      Packs as many 3-packs as possible, then a 2-pack or single for the remainder. */

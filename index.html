@@ -282,10 +282,11 @@ section{padding:clamp(56px,8vw,100px) 0}
 .ask h2{color:var(--cream)}
 .ask .sec-head p{color:rgba(243,235,211,.78)}
 .ask .eyebrow{color:rgba(243,235,211,.72)}
-.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:720px;margin:0 auto}
-.chip{background:rgba(243,235,211,.1);border:1px solid var(--hair-teal);color:var(--cream);border-radius:999px;padding:.7em 1.3em;font-size:.92rem;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s ease}
-.chip:hover{background:rgba(243,235,211,.18)}
-.chip .ar{color:var(--lemon);margin-left:8px}
+.ask details{border-bottom-color:var(--hair-teal)}
+.ask summary{color:var(--cream)}
+.ask summary .ic{border-color:var(--lemon)}
+.ask summary .ic::before,.ask summary .ic::after{background:var(--lemon)}
+.ask details .ans{color:rgba(243,235,211,.82)}
 
 /* faq */
 .faq-list{max-width:780px;margin:0 auto}
@@ -396,7 +397,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 </svg>
 
 <div class="announce">
-  <b>Founding-batch pre-order open</b> <span class="sep">&middot;</span> small deposit today, ships at launch <span class="sep hide-sm">&middot;</span> <span class="hide-sm">fully refundable before launch</span>
+  <b>Founding-batch pre-order open</b> <span class="sep">&middot;</span> ships at launch <span class="sep hide-sm">&middot;</span> <span class="hide-sm">fully refundable before launch</span>
 </div>
 
 <div class="nav-shell">
@@ -513,26 +514,26 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
 
           <div class="res-label">How many pouches?</div>
           <div class="opt-row" id="qtyRow">
-            <div class="opt" data-qty="1" data-price="18" data-was="24">1 pouch<small>5 servings</small></div>
-            <div class="opt sel" data-qty="2" data-price="32" data-was="48"><span class="tag">Most picked</span>2 pouches<small>10 servings</small></div>
-            <div class="opt" data-qty="3" data-price="45" data-was="72">3 pouches<small>15 servings</small></div>
+            <div class="opt" data-qty="1" data-price="18" data-was="18">1 pouch<small>5 servings</small></div>
+            <div class="opt sel" data-qty="2" data-price="32" data-was="36"><span class="tag">Most picked</span>2 pouches<small>10 servings</small></div>
+            <div class="opt" data-qty="3" data-price="45" data-was="54">3 pouches<small>15 servings</small></div>
           </div>
 
           <div class="price-row">
             <span class="price-now" id="priceNow">$32</span>
-            <span class="price-was" id="priceWas">$48</span>
-            <span class="price-save" id="priceSave">Save $16</span>
+            <span class="price-was" id="priceWas">$36</span>
+            <span class="price-save" id="priceSave">Save $4</span>
           </div>
-          <p class="price-per" id="pricePer">10 servings &middot; $3.20 / serving &middot; planned launch pricing</p>
+          <p class="price-per" id="pricePer">10 servings &middot; $3.20 / serving</p>
 
-          <button type="button" class="btn btn-primary btn-block" id="reserveBtn">Pre-order &mdash; deposit today</button>
+          <button type="button" class="btn btn-primary btn-block" id="reserveBtn">Pre-order now</button>
 
           <ul class="reassure">
-            <li>A small deposit today, balance when it ships</li>
-            <li>Ships at launch &mdash; you're first in line</li>
+            <li>Pay today, ships at launch &mdash; you're first in line</li>
             <li>Fully refundable anytime before launch</li>
+            <li>Secure checkout powered by Shopify</li>
           </ul>
-          <p class="proto-note"><b>Founding-batch pre-order.</b> Checkout is powered by Shopify &mdash; a small deposit now, the balance when your pouches ship at launch.</p>
+          <p class="proto-note"><b>Founding-batch pre-order.</b> You pay at checkout today, and your pouches ship as soon as the founding batch is ready.</p>
         </div>
       </div>
     </div>
@@ -656,7 +657,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
           <div class="stack-sum"><span>From</span><b>$18/pouch</b></div>
         </div>
       </div>
-      <p class="stack-note">Comparison uses typical US prices for separate products. teel. launch pricing shown; prototype, not yet for sale.</p>
+      <p class="stack-note">Comparison uses typical US prices for separate products. teel. pre-order pricing shown.</p>
     </div>
   </section>
 
@@ -701,31 +702,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     </div>
   </section>
 
-  <!-- ASK / QUESTIONS -->
-  <section class="ask">
+  <!-- FAQ -->
+  <section class="ask" id="faq">
     <span class="blob b1"></span><span class="blob b2"></span>
     <div class="wrap">
       <div class="sec-head center">
         <span class="eyebrow">Good questions</span>
         <h2>Curious about teel.?</h2>
-        <p>The things people ask most, answered plainly below.</p>
-      </div>
-      <div class="chips">
-        <a href="#faq" class="chip">What's actually in it?<span class="ar">&rarr;</span></a>
-        <a href="#faq" class="chip">How do I take it?<span class="ar">&rarr;</span></a>
-        <a href="#faq" class="chip">Will it taste chalky?<span class="ar">&rarr;</span></a>
-        <a href="#faq" class="chip">Is 5g of sugar a lot?<span class="ar">&rarr;</span></a>
-        <a href="#faq" class="chip">How do pre-orders work?<span class="ar">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">FAQ</span>
-        <h2>The things people ask.</h2>
+        <p>The things people ask most, answered plainly.</p>
       </div>
       <div class="faq-list">
         <details open>
@@ -750,7 +734,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
         </details>
         <details>
           <summary>How do pre-orders work?<span class="ic"></span></summary>
-          <div class="ans">Pre-orders are open now. You reserve the founding batch with a small deposit today and pay the balance when your pouches ship at launch. Checkout is handled securely by Shopify, and your deposit is fully refundable before we ship.</div>
+          <div class="ans">Pre-orders are open now. You pay for your pouches at checkout today, and they ship as soon as the founding batch is ready at launch. Checkout is handled securely by Shopify, and your order is fully refundable anytime before we ship.</div>
         </details>
       </div>
     </div>
@@ -762,13 +746,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
       <div class="final-box">
         <span class="eyebrow center">Not ready to pre-order?</span>
         <h2>Join the launch list.</h2>
-        <p>Prefer to wait? Leave your email and we'll tell you the moment teel. ships &mdash; no deposit, no commitment.</p>
+        <p>Prefer to wait? Leave your email and we'll tell you the moment teel. ships &mdash; no payment, no commitment.</p>
         <form class="form" id="waitForm" novalidate>
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
           <button type="submit" class="btn btn-primary">Count me in</button>
         </form>
-        <p class="form-note">No spam, just launch news. Prototype sample &middot; not for sale.</p>
+        <p class="form-note">No spam, just launch news.</p>
         <p class="form-ok" id="formOk">You're on the list &mdash; we'll email you at launch. &#127819;</p>
       </div>
     </div>
@@ -812,7 +796,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 teel. &mdash; HY Rich. All rights reserved.</span>
-      <span>Prototype sample &middot; not for sale.</span>
     </div>
   </div>
 </footer>
@@ -824,7 +807,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
-    <p class="cart-note">Small deposit today &middot; fully refundable before launch. Shipping &amp; taxes calculated at checkout.</p>
+    <p class="cart-note">Ships at launch &middot; fully refundable before launch. Shipping &amp; taxes calculated at checkout.</p>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -856,7 +839,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(48px,6v
     priceNow.textContent='$'+price;
     priceWas.textContent='$'+was;
     priceSave.textContent='Save $'+(was-price);
-    pricePer.textContent=serv+' servings · $'+(price/serv).toFixed(2)+' / serving · planned launch pricing';
+    priceWas.style.display=priceSave.style.display=(was>price)?'':'none';
+    pricePer.textContent=serv+' servings · $'+(price/serv).toFixed(2)+' / serving';
     bbPrice.textContent='$'+price;
     bbTxt.innerHTML='<b>Lemon Ginger daily blend</b><br>'+qty+' pouch'+(qty>1?'es':'')+' &middot; '+serv+' servings';
   }

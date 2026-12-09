@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg">
-<title>teel. Lemon Ginger gut health drink mix</title>
-<meta name="description" content="teel. is a lemon ginger drink mix with 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar. One scoop a day. Founding-batch pre-order open.">
+<title>teel. Gut health drink for men, Lemon Ginger</title>
+<meta name="description" content="teel. is a gut health drink mix made for men: 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar in one lemon ginger scoop a day. Founding-batch pre-order open.">
 <!-- Open Graph / social share (link previews, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="teel.">
-<meta property="og:title" content="teel. Lemon Ginger gut health drink mix">
-<meta property="og:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop of lemon ginger a day. Founding-batch pre-order open.">
+<meta property="og:title" content="teel. The gut health drink for men">
+<meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber, a probiotic and 5g of cane sugar in one lemon ginger scoop a day. Founding-batch pre-order open.">
 <meta property="og:url" content="https://drinkteel.com/">
 <meta property="og:image" content="https://drinkteel.com/assets/social-share.jpg">
 <meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share.jpg">
@@ -19,10 +19,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="teel. Lemon Ginger gut health drink mix packaging">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="teel. Lemon Ginger gut health drink mix">
-<meta name="twitter:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop a day.">
+<meta name="twitter:title" content="teel. The gut health drink for men">
+<meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@ img,svg{max-width:100%;display:block}
   radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
   linear-gradient(180deg,rgba(13,33,45,.40) 0%,rgba(13,33,45,.34) 55%,rgba(13,33,45,.55) 100%)}
 .hero-inner{display:flex;flex-direction:column;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.9rem,6.4vw,5.6rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em;max-width:13ch;text-shadow:0 2px 24px rgba(13,33,45,.25)}
+.hero h1{color:#fff;font-size:clamp(2.9rem,6.4vw,5.6rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em;max-width:15ch;text-shadow:0 2px 24px rgba(13,33,45,.25)}
 .hero h1 .dot{color:var(--lemon)}
 .hero .lead{color:rgba(255,255,255,.94);font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:44ch;text-shadow:0 1px 14px rgba(13,33,45,.35)}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:32px}
@@ -139,6 +139,20 @@ section{padding:clamp(64px,9vw,120px) 0}
 .head h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
 .head .caps{margin-top:16px}
 .head p{margin-top:20px;color:var(--ink-soft);font-size:1.04rem;max-width:50ch}
+
+/* why men: fiber-gap numbers + three reasons */
+.why .head{max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line)}
+.stat{padding-top:26px}
+.stat .num{display:block;font-weight:800;font-size:clamp(2.8rem,5.6vw,4.4rem);letter-spacing:-.045em;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
+.stat p{margin-top:12px;color:var(--ink-soft);max-width:30ch}
+.why-points{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(44px,6vw,72px)}
+.why-points > div{border-top:2px solid var(--teal);padding-top:20px}
+.why-points h3{font-size:1.2rem;margin-bottom:8px}
+.why-points p{color:var(--ink-soft);font-size:.96rem}
+.why-src{margin-top:40px;font-size:.74rem;color:var(--ink-soft)}
+@media(max-width:860px){.why-points{grid-template-columns:1fr;gap:26px}}
+@media(max-width:600px){.stats{grid-template-columns:1fr;gap:0}.stat{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.stat p{margin:0}.stat .num{font-size:2.6rem}}
 
 /* product + pre-order */
 .product{background:var(--paper);border-bottom:1px solid var(--line-soft)}
@@ -346,6 +360,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <nav class="nav">
     <a href="#top" aria-label="teel. home"><svg class="logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
     <div class="nav-links" id="navLinks">
+      <a href="#why">Why men</a>
       <a href="#product">The blend</a>
       <a href="#inside">What's in it</a>
       <a href="#routine">How to take it</a>
@@ -371,8 +386,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </video>
     <div class="hero-scrim"></div>
     <div class="wrap hero-inner">
-      <h1 class="reveal d1">A calmer gut, every single day<span class="dot">.</span></h1>
-      <p class="lead reveal d2">teel. is a lemon ginger drink mix with 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
+      <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
+      <p class="lead reveal d2">teel. is a lemon ginger drink mix made for men: 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
       <div class="hero-cta reveal d3">
         <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
         <a href="#inside" class="link">See what's in it</a>
@@ -386,6 +401,27 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="band-in"><span>8g fiber</span><i></i><span>Prebiotic + probiotic</span><i></i><span>5g cane sugar</span><i class="hide-sm"></i><span class="hide-sm">5 servings a pouch</span></div>
   </div>
 
+  <!-- WHY MEN -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="head">
+        <h2>Most men get about half the fiber they need.</h2>
+        <span class="caps">Why teel. is made for men</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num">38g</span><p>The daily fiber target for men under 50. After 50 it's 30g.</p></div>
+        <div class="stat"><span class="num">~18g</span><p>What the average American man actually eats in a day.</p></div>
+        <div class="stat"><span class="num">8g</span><p>In one scoop of teel. A real dent in the gap, in about thirty seconds.</p></div>
+      </div>
+      <div class="why-points">
+        <div><h3>Fits how you already eat</h3><p>Plenty of protein, not much fruit, vegetables or beans. That's how a lot of men eat. One scoop in a shaker bottle covers fiber you'd otherwise skip.</p></div>
+        <div><h3>Nothing to talk yourself into</h3><p>No pills, no green powder, no fridge. It tastes like lemonade with a bit of ginger and takes about thirty seconds.</p></div>
+        <div><h3>The stuff guys don't bring up</h3><p>Bloating, irregularity, feeling heavy after a meal. A lot of men deal with it and few talk about it. Fiber and a probiotic are the basics most of us skip.</p></div>
+      </div>
+      <p class="why-src">Fiber targets: National Academies, Dietary Reference Intakes. Average intake: USDA, What We Eat in America (NHANES).</p>
+    </div>
+  </section>
+
   <!-- PRODUCT + PRE-ORDER -->
   <section class="product" id="product">
     <div class="wrap prod-grid">
@@ -397,8 +433,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
-        <span class="caps">Gut health drink mix &middot; 5 servings</span>
-        <p class="prod-desc">Our first flavor. It's lemon and ginger with a little cane sugar, made to taste like something you'd pour for yourself anyway. Every scoop has 8 grams of fiber and a probiotic in it.</p>
+        <span class="caps">Gut health drink mix for men &middot; 5 servings</span>
+        <p class="prod-desc">Our first flavor. Lemon and ginger with a little cane sugar, made to taste like a drink and not a supplement. Every scoop has 8 grams of fiber and a probiotic in it.</p>
         <ul class="facts">
           <li><b>Fiber</b><span>8g per scoop, from guar gum, acacia and XOS</span></li>
           <li><b>Probiotic</b><span><em>Bacillus coagulans</em> MTCC 5856</span></li>
@@ -497,7 +533,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. That's about 21 grams.</p></li>
         <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
         <li><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
-        <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. Morning or with lunch, whichever you'll stick to.</p></li>
+        <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. First thing in the morning or after the gym, whichever you'll stick to.</p></li>
       </ol>
       <p class="howto-note"><b>New to fiber?</b> Start with half a scoop for the first week and drink a bit more water than usual while your gut gets used to it.</p>
     </div>
@@ -532,6 +568,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="faq-list">
         <details open>
+          <summary>Is teel. only for men?<span class="ic"></span></summary>
+          <div class="ans">We built it around men: how much fiber we're missing, how we eat and what we'll actually stick with. There's nothing in the formula that only works for men, so anyone can drink it.</div>
+        </details>
+        <details>
           <summary>What kind of probiotic is it?<span class="ic"></span></summary>
           <div class="ans"><em>Bacillus coagulans</em> MTCC 5856. It's a spore-forming strain, which means it carries its own protective coating. That's why it can live in a powder on your shelf instead of in the fridge.</div>
         </details>
@@ -546,6 +586,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <details>
           <summary>Why is there sugar in it?<span class="ic"></span></summary>
           <div class="ans">Because we wanted it to taste good without stevia or sugar alcohols, which a lot of people find bitter or hard on the stomach. Five grams is a little more than a teaspoon.</div>
+        </details>
+        <details>
+          <summary>When should I take it?<span class="ic"></span></summary>
+          <div class="ans">Whenever you'll remember. Pair it with something you already do every day: first thing in the morning, with lunch or after the gym. The fiber does its job either way.</div>
         </details>
         <details>
           <summary>How long does a pouch last?<span class="ic"></span></summary>
@@ -584,10 +628,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="foot-grid">
       <div>
         <a href="#top" aria-label="teel. home"><svg class="foot-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
-        <p class="foot-blurb">Lemon ginger gut health drink mix. One scoop, once a day.</p>
+        <p class="foot-blurb">Lemon ginger gut health drink mix for men. One scoop, once a day.</p>
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Explore</h4>
+        <a href="#why">Why men</a>
         <a href="#product">The blend</a>
         <a href="#inside">What's in it</a>
         <a href="#routine">How to take it</a>

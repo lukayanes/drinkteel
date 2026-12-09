@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. Lemon Ginger gut health drink mix">
 <meta name="twitter:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop a day.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, product gallery and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@ img,svg{max-width:100%;display:block}
    The poster frame sits underneath as a background so there is never an empty box,
    and reduced-motion visitors only ever see the still. */
 .hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(540px,78vh,760px);padding:clamp(72px,9vw,120px) 0;
-  background:var(--deep-2) url("assets/video/hero-poster.jpg") center/cover no-repeat;text-align:center;color:#fff}
+  background:var(--deep-2) url("assets/video/hero-poster-2.jpg") center/cover no-repeat;text-align:center;color:#fff}
 .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
@@ -124,7 +124,7 @@ img,svg{max-width:100%;display:block}
 .hero .link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
 .hero .link:hover{text-decoration-color:#fff}
 .hero-note{margin-top:22px;font-size:.84rem;color:rgba(255,255,255,.86)}
-@media(max-width:700px){.hero{min-height:0;background-image:url("assets/video/hero-poster-mobile.jpg")}}
+@media(max-width:700px){.hero{min-height:0;background-image:url("assets/video/hero-poster-mobile-2.jpg")}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
 /* the band: same strip as the bottom of the pouch */
@@ -144,15 +144,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .product{background:var(--paper);border-bottom:1px solid var(--line-soft)}
 .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
 .gallery{position:sticky;top:92px}
-.g-main{aspect-ratio:1/1;background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
+.g-main{aspect-ratio:1000/1094;background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
 .g-main img{display:block;width:100%;height:100%;object-fit:cover}
-.g-main img.cutout{object-fit:contain;padding:clamp(28px,5vw,56px)}
-.g-thumbs{display:flex;gap:10px;margin-top:12px}
-.g-thumb{width:68px;height:68px;padding:0;border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;background:var(--cream);cursor:pointer}
-.g-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.g-thumb img.cutout{object-fit:contain;padding:5px}
-.g-thumb[aria-selected="true"]{border:2px solid var(--teal)}
-.g-thumb:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media(max-width:860px){.prod-grid{grid-template-columns:1fr}.gallery{position:static}}
 .prod-info h2{font-size:clamp(2.2rem,4vw,3.2rem)}
 .prod-info > .caps{margin:14px 0 24px}
@@ -373,8 +366,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <!-- HERO -->
   <section class="hero">
     <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-      <source src="assets/video/hero.mp4" type="video/mp4" media="(min-width: 701px)">
-      <source src="assets/video/hero-mobile.mp4" type="video/mp4">
+      <source src="assets/video/hero-2.mp4" type="video/mp4" media="(min-width: 701px)">
+      <source src="assets/video/hero-mobile-2.mp4" type="video/mp4">
     </video>
     <div class="hero-scrim"></div>
     <div class="wrap hero-inner">
@@ -398,13 +391,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap prod-grid">
       <div class="gallery">
         <div class="g-main">
-          <img id="gMain" class="cutout" src="assets/pouch-front.png" alt="teel. Lemon Ginger gut health drink mix pouch, 5 servings, net weight 3.8 ounces" width="837" height="1008" loading="lazy">
-        </div>
-        <div class="g-thumbs" role="tablist" aria-label="Product photos">
-          <button type="button" class="g-thumb" role="tab" aria-selected="true" data-src="assets/pouch-front.png" data-cutout data-alt="teel. Lemon Ginger gut health drink mix pouch, 5 servings, net weight 3.8 ounces"><img class="cutout" src="assets/pouch-front.png" alt="Pouch, front" loading="lazy"></button>
-          <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/pouch-counter.jpg" data-alt="The teel. pouch on a stone counter with half a lemon, fresh ginger and a glass of the drink"><img src="assets/photos/t-counter.jpg" alt="Pouch on the counter" loading="lazy"></button>
-          <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/pouch-stone.jpg" data-alt="The teel. pouch outdoors on a stone ledge with a lemon and ginger root"><img src="assets/photos/t-stone.jpg" alt="Pouch outdoors" loading="lazy"></button>
-          <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/hero-topdown.jpg" data-alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger"><img src="assets/photos/t-topdown.jpg" alt="Pouch from above" loading="lazy"></button>
+          <img src="assets/photos/hero-topdown.jpg" alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger" width="1000" height="1094" loading="lazy">
         </div>
       </div>
 
@@ -659,16 +646,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <script src="assets/shopify.js"></script>
 <script>
 (function(){
-  /* product gallery: thumbnails swap the main image */
-  var gMain=document.getElementById('gMain');
-  document.querySelectorAll('.g-thumb').forEach(function(t){
-    t.addEventListener('click',function(){
-      document.querySelectorAll('.g-thumb').forEach(function(o){o.setAttribute('aria-selected','false')});
-      t.setAttribute('aria-selected','true');
-      gMain.src=t.dataset.src; gMain.alt=t.dataset.alt;
-      gMain.classList.toggle('cutout',t.hasAttribute('data-cutout'));
-    });
-  });
   /* hero video: never animate for reduced-motion visitors */
   var hv=document.querySelector('.hero-video');
   if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay');hv.remove();}

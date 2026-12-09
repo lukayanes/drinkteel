@@ -155,9 +155,13 @@ The "Why we made teel." section is live with placeholder copy. To finish it:
   builds a multi-line cart from the drawer and redirects; `TeelShop.checkout(pack)` is the
   single-pack helper.
 - `assets/favicon.svg` — tab icon.
-- `assets/pouch-front.png` — pouch cutout (from the brand guide).
-- `assets/photos/` — product and lifestyle photos from the launch collection (hero,
-  gallery, how-to). The pouch's "Prototype sample · not for sale" line was edited out of each.
+- `assets/pouch-front.png` — pouch cutout (from the brand guide), used for the small cart thumbnail.
+- `assets/photos/` — launch-collection photos: `hero-topdown.jpg` (the ordering section) and
+  `scoop.jpg` / `pour.jpg` (how to take it). The pouch's "Prototype sample · not for sale" line
+  was edited out of each.
+- `assets/video/` — the hero loop (`hero-2.mp4` desktop, `hero-mobile-2.mp4` phone crop) and
+  its poster stills. Bump the number in the file name when replacing them so browsers don't
+  keep a cached copy.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
 Fonts: Montserrat for everything; the wordmark is the only serif (Young Serif).

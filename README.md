@@ -139,13 +139,12 @@ it shows "opening soon," finish section 2.
 - Update the pre-order wording in `index.html` (announcement bar, cart-drawer note, the
   "How do pre-orders work?" FAQ) to normal buy copy.
 
-## 7. Turn on the founder section
-The "Why we made teel." section is built but hidden on the live site until it has real
-content. Preview it any time at `https://drinkteel.com/?founders`. To publish it:
+## 7. Finish the founder section
+The "Why we made teel." section is live with placeholder copy. To finish it:
 1. Save a photo of the three founders as `assets/founders.jpg` (landscape, about 1200×900).
+   The dashed placeholder box disappears on its own once the file exists.
 2. In `index.html`, find `id="founders"` and replace the three bracketed paragraphs and
    `[Name], [Name] and [Name]` with the real text. Remove `class="todo"` from each paragraph.
-3. Delete the word `hidden` from `<section class="founders" id="founders" hidden>` and push.
 
 ---
 

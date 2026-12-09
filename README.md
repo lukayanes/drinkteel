@@ -139,6 +139,14 @@ it shows "opening soon," finish section 2.
 - Update the pre-order wording in `index.html` (announcement bar, cart-drawer note, the
   "How do pre-orders work?" FAQ) to normal buy copy.
 
+## 7. Turn on the founder section
+The "Why we made teel." section is built but hidden on the live site until it has real
+content. Preview it any time at `https://drinkteel.com/?founders`. To publish it:
+1. Save a photo of the three founders as `assets/founders.jpg` (landscape, about 1200×900).
+2. In `index.html`, find `id="founders"` and replace the three bracketed paragraphs and
+   `[Name], [Name] and [Name]` with the real text. Remove `class="todo"` from each paragraph.
+3. Delete the word `hidden` from `<section class="founders" id="founders" hidden>` and push.
+
 ---
 
 ## Files
@@ -148,7 +156,9 @@ it shows "opening soon," finish section 2.
   builds a multi-line cart from the drawer and redirects; `TeelShop.checkout(pack)` is the
   single-pack helper.
 - `assets/favicon.svg` — tab icon.
-- `assets/ingredients/*.png` — ingredient photos.
+- `assets/pouch-front.png` — pouch cutout (from the brand guide).
+- `assets/photos/` — product and lifestyle photos from the launch collection (hero,
+  gallery, how-to). The pouch's "Prototype sample · not for sale" line was edited out of each.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
-Fonts: Young Serif (display) + Montserrat (body).
+Fonts: Montserrat for everything; the wordmark is the only serif (Young Serif).

@@ -67,9 +67,11 @@ img,svg{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--body);font-weight:700;font-size:.95rem;letter-spacing:.01em;padding:1em 1.7em;border-radius:var(--r);border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s ease,color .15s ease}
 .btn-primary{background:var(--teal);color:var(--cream)}
 .btn-primary:hover{background:var(--deep-2)}
-/* pre-order CTAs: lemon so they pop (client call, Dec 9 2026) */
-.btn-lemon{background:var(--lemon);color:var(--deep-2);border-color:#E2C11C}
-.btn-lemon:hover{background:#E9C925;color:var(--deep-2)}
+/* pre-order CTAs: styled exactly like the LEMON GINGER badge on the pouch (client call, Dec 9 2026):
+   lemon pill, teal Montserrat ExtraBold in caps, slight tracking, no border */
+.btn-lemon{background:var(--lemon);color:var(--teal);border-color:transparent;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.045em;padding:1em 2em}
+.btn-lemon:hover{background:#EACB2B;color:var(--teal)}
+@media(max-width:480px){.btn-lemon{white-space:nowrap;letter-spacing:.03em;font-size:min(.84rem,3.55vw);padding:1.05em 1.4em}.hero-cta .btn-lemon{width:100%}}
 .btn-block{width:100%}
 .link{font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:rgba(31,99,132,.35);transition:text-decoration-color .15s ease}
 .link:hover{text-decoration-color:var(--teal)}
@@ -90,6 +92,7 @@ img,svg{max-width:100%;display:block}
 .nav-links a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-right .btn{padding:.72em 1.25em;font-size:.86rem}
+.nav-right .btn-lemon{padding:.74em 1.6em;font-size:.8rem}
 .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
 .menu-btn span{display:block;width:22px;height:2px;background:var(--teal);margin:4px 0}
 .mobile-only{display:none}
@@ -261,6 +264,7 @@ details .ans{padding:0 0 24px;color:var(--ink-soft);max-width:62ch}
 .buybar .bb-txt b{color:var(--teal)}
 .buybar .bb-price{margin-left:auto;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--teal);white-space:nowrap}
 .buybar .btn{flex:0 0 auto;padding:.8em 1.4em}
+.buybar .btn-lemon{padding:.85em 1.7em;font-size:.88rem}
 @media(max-width:560px){.buybar .bb-txt{display:none}}
 
 /* cart button + drawer */

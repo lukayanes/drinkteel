@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. Lemon Ginger gut health drink mix">
 <meta name="twitter:description" content="8g fiber, prebiotic and probiotic, 5g cane sugar. One scoop a day.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: hero with a product photo (hidden on mobile), pouch-facts band, product gallery and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, product gallery and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder section with placeholder copy until the real story is in, FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -107,16 +107,25 @@ img,svg{max-width:100%;display:block}
 @media(max-width:480px){.nav-right .btn{display:none}}
 
 /* hero */
-.hero{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,72px)}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(2.9rem,6.2vw,5.5rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em}
+/* hero: full-bleed looping video behind centered type (like organised.co's top band).
+   The poster frame sits underneath as a background so there is never an empty box,
+   and reduced-motion visitors only ever see the still. */
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(540px,78vh,760px);padding:clamp(72px,9vw,120px) 0;
+  background:var(--deep-2) url("assets/video/hero-poster.jpg") center/cover no-repeat;text-align:center;color:#fff}
+.hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-scrim{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
+  linear-gradient(180deg,rgba(13,33,45,.40) 0%,rgba(13,33,45,.34) 55%,rgba(13,33,45,.55) 100%)}
+.hero-inner{display:flex;flex-direction:column;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.9rem,6.4vw,5.6rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em;max-width:13ch;text-shadow:0 2px 24px rgba(13,33,45,.25)}
 .hero h1 .dot{color:var(--lemon)}
-.hero .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:40ch}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:32px}
-.hero-note{margin-top:22px;font-size:.84rem;color:var(--ink-soft)}
-.hero-panel{display:flex;justify-content:flex-end}
-.hero-panel img{display:block;width:min(500px,100%);height:auto;aspect-ratio:1000/1094;object-fit:cover;border-radius:var(--r)}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-panel{display:none}}
+.hero .lead{color:rgba(255,255,255,.94);font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:44ch;text-shadow:0 1px 14px rgba(13,33,45,.35)}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:32px}
+.hero .link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+.hero .link:hover{text-decoration-color:#fff}
+.hero-note{margin-top:22px;font-size:.84rem;color:rgba(255,255,255,.86)}
+@media(max-width:700px){.hero{min-height:0;background-image:url("assets/video/hero-poster-mobile.jpg")}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
 /* the band: same strip as the bottom of the pouch */
 .band{background:var(--teal);color:var(--cream)}
@@ -363,19 +372,19 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <main>
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="reveal d1">A calmer gut, every single day<span class="dot">.</span></h1>
-        <p class="lead reveal d2">teel. is a lemon ginger drink mix with 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
-        <div class="hero-cta reveal d3">
-          <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
-          <a href="#inside" class="link">See what's in it</a>
-        </div>
-        <p class="hero-note reveal d3">From $18 a pouch &middot; ships at launch &middot; refundable until it ships</p>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="assets/video/hero.mp4" type="video/mp4" media="(min-width: 701px)">
+      <source src="assets/video/hero-mobile.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-inner">
+      <h1 class="reveal d1">A calmer gut, every single day<span class="dot">.</span></h1>
+      <p class="lead reveal d2">teel. is a lemon ginger drink mix with 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
+        <a href="#inside" class="link">See what's in it</a>
       </div>
-      <div class="hero-panel reveal d2">
-        <img src="assets/photos/hero-topdown.jpg" alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger" width="1000" height="1094" fetchpriority="high">
-      </div>
+      <p class="hero-note reveal d3">From $18 a pouch &middot; ships at launch &middot; refundable until it ships</p>
     </div>
   </section>
 
@@ -395,6 +404,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <button type="button" class="g-thumb" role="tab" aria-selected="true" data-src="assets/pouch-front.png" data-cutout data-alt="teel. Lemon Ginger gut health drink mix pouch, 5 servings, net weight 3.8 ounces"><img class="cutout" src="assets/pouch-front.png" alt="Pouch, front" loading="lazy"></button>
           <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/pouch-counter.jpg" data-alt="The teel. pouch on a stone counter with half a lemon, fresh ginger and a glass of the drink"><img src="assets/photos/t-counter.jpg" alt="Pouch on the counter" loading="lazy"></button>
           <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/pouch-stone.jpg" data-alt="The teel. pouch outdoors on a stone ledge with a lemon and ginger root"><img src="assets/photos/t-stone.jpg" alt="Pouch outdoors" loading="lazy"></button>
+          <button type="button" class="g-thumb" role="tab" aria-selected="false" data-src="assets/photos/hero-topdown.jpg" data-alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger"><img src="assets/photos/t-topdown.jpg" alt="Pouch from above" loading="lazy"></button>
         </div>
       </div>
 
@@ -659,6 +669,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       gMain.classList.toggle('cutout',t.hasAttribute('data-cutout'));
     });
   });
+  /* hero video: never animate for reduced-motion visitors */
+  var hv=document.querySelector('.hero-video');
+  if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay');hv.remove();}
   /* founders section stays hidden until it has real content; drinkteel.com/?founders previews it */
   if(/[?&]founders\b/.test(location.search)){var fs=document.getElementById('founders');if(fs)fs.hidden=false;}
 })();

@@ -67,6 +67,9 @@ img,svg{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--body);font-weight:700;font-size:.95rem;letter-spacing:.01em;padding:1em 1.7em;border-radius:var(--r);border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s ease,color .15s ease}
 .btn-primary{background:var(--teal);color:var(--cream)}
 .btn-primary:hover{background:var(--deep-2)}
+/* pre-order CTAs: lemon so they pop (client call, Dec 9 2026) */
+.btn-lemon{background:var(--lemon);color:var(--deep-2);border-color:#E2C11C}
+.btn-lemon:hover{background:#E9C925;color:var(--deep-2)}
 .btn-block{width:100%}
 .link{font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:rgba(31,99,132,.35);transition:text-decoration-color .15s ease}
 .link:hover{text-decoration-color:var(--teal)}
@@ -346,7 +349,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <a href="#reserve" class="mobile-only">Pre-order</a>
     </div>
     <div class="nav-right">
-      <a href="#reserve" class="btn btn-primary">Pre-order</a>
+      <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -361,7 +364,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <h1 class="reveal d1">A calmer gut, every single day<span class="dot">.</span></h1>
         <p class="lead reveal d2">teel. is a lemon ginger drink mix with 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
         <div class="hero-cta reveal d3">
-          <a href="#reserve" class="btn btn-primary">Pre-order the founding batch</a>
+          <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
           <a href="#inside" class="link">See what's in it</a>
         </div>
         <p class="hero-note reveal d3">From $18 a pouch &middot; ships at launch &middot; refundable until it ships</p>
@@ -424,7 +427,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           </div>
           <p class="price-per" id="pricePer">10 servings &middot; $3.20 / serving</p>
 
-          <button type="button" class="btn btn-primary btn-block" id="reserveBtn">Pre-order now</button>
+          <button type="button" class="btn btn-primary btn-lemon btn-block" id="reserveBtn">Pre-order now</button>
 
           <ul class="reassure">
             <li>You pay today and it ships at launch</li>
@@ -635,7 +638,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Lemon Ginger</b><br>2 pouches &middot; 10 servings</div>
     <span class="bb-price" id="bbPrice">$32</span>
-    <button type="button" class="btn btn-primary" id="bbBtn">Pre-order</button>
+    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn">Pre-order</button>
   </div>
 </div>
 

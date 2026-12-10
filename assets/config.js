@@ -41,5 +41,5 @@ window.TEEL_SHOPIFY = {
    but nothing is saved.
    ============================================================ */
 window.TEEL_WAITLIST = {
-  url: "https://script.google.com/macros/s/AKfycbykwGO45dXngkHBFetc6lljPcqEmSY8I5rL7G9NlFJeuWn7eHqTBnkhT3e7OjFbh_6Odg/exec"
+  url: "https://script.google.com/macros/s/AKfycbyMbuECz91il7F2crropvBFEXz_IXOo-e7U0dcEZqv1c1EZxVu2wb3wKIGggQsAxFHvgA/exec"
 };

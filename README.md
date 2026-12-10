@@ -153,8 +153,10 @@ The "Why we made teel." section is live with the founders' story and group photo
   single-pack helper.
 - `assets/favicon.svg` — tab icon.
 - `assets/pouch-front.png` — pouch cutout (from the brand guide), used for the small cart thumbnail.
-- `assets/photos/` — `pouch-topdown-30.jpg` (the product photo right under the video),
-  `scoop-30.jpg` and `pour.jpg` (how to take it; `pour.jpg` still shows the old 5-serving label).
+- `assets/photos/` — `pouch-topdown-30.jpg` (the product photo right under the video);
+  `ritual-scoop.jpg`, `ritual-pour.jpg`, `ritual-glass.jpg` (the three how-to cards) and
+  `ing-lemon-ginger.jpg` (ingredient tile), all square crops of `scoop-30.jpg`, `pour.jpg` and
+  the top-down photo. `pour.jpg` still shows the old 5-serving label.
 - `assets/founders.jpg` — the founders' group photo.
 - `assets/video/` — the hero loop (`hero-3.mp4` desktop, `hero-mobile-3.mp4` phone crop) and
   its poster stills (`hero-poster-3.jpg`, `hero-poster-mobile-3.jpg`). Bump the number in the
@@ -162,9 +164,10 @@ The "Why we made teel." section is live with the founders' story and group photo
 
 Page order (modeled on organised.co): floating nav card over the hero video → scrolling
 benefits strip (`.marquee`; edit both `<ul class="mq-list">` copies, they must match) →
-product + pre-order module (`#product`) → why men → what's in the scoop → how to take it →
-founders → FAQ → launch list. Pouch prices live in the `data-price` / `data-was` attributes of
+product + pre-order module (`#product`) → why men → what's in the scoop (tile grid) → how to
+take it (dark section, three photo cards) → your first month → founders → FAQ → launch list.
+Type: Young Serif (the brand's display face) for headings, Montserrat for everything else. Pouch prices live in the `data-price` / `data-was` attributes of
 the pouch pills and in `PACK` in the script; both must match Shopify.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
-Fonts: Montserrat for everything; the wordmark is the only serif (Young Serif).
+Fonts: Young Serif for headings (and the wordmark), Montserrat for body copy and buttons.

@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. The gut health drink for men">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify (30-serving pouch; founders pricing $30/$56/$81 vs regular $45 a pouch; subscribe & save marked coming soon), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -184,7 +184,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .price-now{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
 .price-was{font-size:1.05rem;color:var(--ink-soft);text-decoration:line-through}
 .price-save{font-size:.82rem;font-weight:700;color:var(--teal)}
-.price-per{font-size:.84rem;color:var(--ink-soft);margin-bottom:18px}
+.price-per{font-size:.84rem;color:var(--ink-soft);margin-bottom:4px}
+.price-note{font-size:.78rem;font-weight:600;color:var(--teal);margin-bottom:18px}
 .reassure{list-style:none;padding:0;margin:18px 0 0;font-size:.84rem;color:var(--ink-soft)}
 .reassure li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
 .reassure li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
@@ -418,13 +419,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
         <a href="#inside" class="link">See what's in it</a>
       </div>
-      <p class="hero-note reveal d3">From $18 a pouch &middot; ships at launch</p>
+      <p class="hero-note reveal d3">Founders price $30 a pouch (regular $45) &middot; 30 servings &middot; ships at launch</p>
     </div>
   </section>
 
   <!-- POUCH BAND -->
   <div class="band">
-    <div class="band-in"><span>8g fiber</span><i></i><span>Prebiotic + probiotic</span><i></i><span>5g cane sugar</span><i class="hide-sm"></i><span class="hide-sm">5 servings a pouch</span></div>
+    <div class="band-in"><span>8g fiber</span><i></i><span>Prebiotic + probiotic</span><i></i><span>5g cane sugar</span><i class="hide-sm"></i><span class="hide-sm">30 servings a pouch</span></div>
   </div>
 
   <!-- WHY MEN -->
@@ -459,14 +460,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
-        <span class="caps">Gut health drink mix for men &middot; 5 servings</span>
+        <span class="caps">Gut health drink mix for men &middot; 30 servings</span>
         <p class="prod-desc">Our first flavor. Lemon and ginger with a little cane sugar, made to taste like a drink and not a supplement. Every scoop has 8 grams of fiber and a probiotic in it.</p>
         <ul class="facts">
           <li><b>Fiber</b><span>8g per scoop, from guar gum, acacia and XOS</span></li>
           <li><b>Probiotic</b><span><em>Bacillus coagulans</em> MTCC 5856</span></li>
           <li><b>Sweetener</b><span>5g cane sugar. No stevia, no sugar alcohols</span></li>
-          <li><b>Serving</b><span>1 scoop (about 21g) in 14 oz of cold water</span></li>
-          <li><b>Pouch</b><span>5 servings, net wt. 3.8 oz (107g)</span></li>
+          <li><b>Serving</b><span>1 scoop in 14 oz of cold water, once a day</span></li>
+          <li><b>Pouch</b><span>30 servings, net wt. 18 oz (510g)</span></li>
         </ul>
 
         <div class="reserve" id="reserve">
@@ -476,19 +477,26 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <div class="opt disabled" data-static>More soon<small>Still testing</small></div>
           </div>
 
+          <div class="res-label">How do you want it?</div>
+          <div class="opt-row">
+            <div class="opt sel" data-static>One-time order<small>Founders price</small></div>
+            <div class="opt disabled" data-static>Subscribe &amp; save<small>Coming soon</small></div>
+          </div>
+
           <div class="res-label">How many pouches?</div>
           <div class="opt-row" id="qtyRow">
-            <div class="opt" data-qty="1" data-price="18" data-was="18">1 pouch<small>5 servings</small></div>
-            <div class="opt sel" data-qty="2" data-price="32" data-was="36"><span class="tag">Most picked</span>2 pouches<small>10 servings</small></div>
-            <div class="opt" data-qty="3" data-price="45" data-was="54">3 pouches<small>15 servings</small></div>
+            <div class="opt" data-qty="1" data-price="30" data-was="45">1 pouch<small>30 servings</small></div>
+            <div class="opt sel" data-qty="2" data-price="56" data-was="90"><span class="tag">Most picked</span>2 pouches<small>60 servings</small></div>
+            <div class="opt" data-qty="3" data-price="81" data-was="135">3 pouches<small>90 servings</small></div>
           </div>
 
           <div class="price-row">
-            <span class="price-now" id="priceNow">$32</span>
-            <span class="price-was" id="priceWas">$36</span>
-            <span class="price-save" id="priceSave">Save $4</span>
+            <span class="price-now" id="priceNow">$56</span>
+            <span class="price-was" id="priceWas">$90</span>
+            <span class="price-save" id="priceSave">Save $34</span>
           </div>
-          <p class="price-per" id="pricePer">10 servings &middot; $3.20 / serving</p>
+          <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
+          <p class="price-note">Founders pricing for now. The regular price is $45 a pouch.</p>
 
           <button type="button" class="btn btn-primary btn-lemon btn-block" id="reserveBtn">Pre-order now</button>
 
@@ -507,7 +515,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="ing-head">
         <div>
           <h2>What's in the scoop<span class="dot">.</span></h2>
-          <span class="caps">Per scoop &middot; about 21g</span>
+          <span class="caps">Per scoop &middot; 30 scoops a pouch</span>
         </div>
         <p>A short list where every ingredient has a job. Two of them do the heavy lifting for your gut. The rest make it taste like something you'd want to drink every day.</p>
       </div>
@@ -563,7 +571,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <div class="pair">
           <figure><img src="assets/photos/scoop.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="1200" height="800" loading="lazy"></figure>
           <ol class="steps">
-            <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. That's about 21 grams.</p></li>
+            <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. A pouch holds 30, so it lasts a month.</p></li>
             <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
           </ol>
         </div>
@@ -661,7 +669,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </details>
         <details>
           <summary>How long does a pouch last?<span class="ic"></span></summary>
-          <div class="ans">Five servings, so about five days if you take it daily. That's why the two- and three-pouch options exist.</div>
+          <div class="ans">Thirty servings, so about a month if you take it daily. Two or three pouches covers two or three months, at a lower price per pouch. Subscriptions are coming soon.</div>
         </details>
         <details>
           <summary>How does the pre-order work?<span class="ic"></span></summary>
@@ -749,8 +757,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <div class="buybar" id="buybar">
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-    <div class="bb-txt"><b>Lemon Ginger</b><br>2 pouches &middot; 10 servings</div>
-    <span class="bb-price" id="bbPrice">$32</span>
+    <div class="bb-txt"><b>Lemon Ginger</b><br>2 pouches &middot; 60 servings</div>
+    <span class="bb-price" id="bbPrice">$56</span>
     <button type="button" class="btn btn-primary btn-lemon" id="bbBtn">Pre-order</button>
   </div>
 </div>
@@ -767,6 +775,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 })();
 (function(){
   var currentPack='2';
+  /* pricing: must match the Shopify variant prices (founders pricing; regular is $45 a pouch) */
+  var PACK={'1':30,'2':56,'3':81}, REGULAR=45, SERVINGS=30;
   /* quantity + price */
   var row=document.getElementById('qtyRow');
   var priceNow=document.getElementById('priceNow'),priceWas=document.getElementById('priceWas'),
@@ -775,7 +785,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   function select(opt){
     row.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});
     opt.classList.add('sel');
-    var qty=+opt.dataset.qty, price=+opt.dataset.price, was=+opt.dataset.was, serv=qty*5;
+    var qty=+opt.dataset.qty, price=+opt.dataset.price, was=+opt.dataset.was, serv=qty*SERVINGS;
     priceNow.textContent='$'+price;
     priceWas.textContent='$'+was;
     priceSave.textContent='Save $'+(was-price);
@@ -794,13 +804,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       cCount=document.getElementById('cartCount'),cFoot=document.getElementById('cartFoot');
   var pouchIcon='<img src="assets/pouch-front.png" alt="" width="36" height="43">';
   /* Price ANY number of pouches with the best bundle tiers so the cart always
-     matches the pack picker: 2 pouches = $32 (not 2x$18), 3 = $45, then repeat.
+     matches the pack picker: 1 = $30, 2 = $56, 3 = $81 (founders pricing), then repeat.
      Packs as many 3-packs as possible, then a 2-pack or single for the remainder. */
   function bestBreakdown(n){
     var lines=[],price=0,threes=Math.floor(n/3),rem=n%3;
-    if(threes){lines.push({key:'3',quantity:threes});price+=threes*45;}
-    if(rem===2){lines.push({key:'2',quantity:1});price+=32;}
-    else if(rem===1){lines.push({key:'1',quantity:1});price+=18;}
+    if(threes){lines.push({key:'3',quantity:threes});price+=threes*PACK['3'];}
+    if(rem===2){lines.push({key:'2',quantity:1});price+=PACK['2'];}
+    else if(rem===1){lines.push({key:'1',quantity:1});price+=PACK['1'];}
     return {price:price,lines:lines};
   }
   function subtotal(){return bestBreakdown(cartQty).price;}
@@ -810,7 +820,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       if(cFoot) cFoot.style.display='none';
     }else{
       if(cFoot) cFoot.style.display='';
-      var price=bestBreakdown(cartQty).price, serv=cartQty*5, save=(cartQty*18)-price;
+      var price=bestBreakdown(cartQty).price, serv=cartQty*SERVINGS, save=(cartQty*REGULAR)-price;
       cBody.innerHTML='<div class="cart-line"><span class="cl-thumb">'+pouchIcon+'</span>'
         +'<div class="cl-main"><div class="cl-title">'+cartQty+' pouch'+(cartQty>1?'es':'')+'</div>'
         +'<div class="cl-sub">'+serv+' servings'+(save>0?' &middot; you save $'+save:'')+'</div>'

@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. The gut health drink for men">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify (30-serving pouch; founders pricing $30/$56/$81 vs regular $45 a pouch; subscribe & save marked coming soon), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: floating nav card over a full-width looping hero video (scoop into water) with a centered headline and one CTA, a right-to-left scrolling benefits strip, then straight into the product module modeled on organised.co (photo + per-scoop and label tiles; flavor and pouch pills, plan cards, CTA, detail accordions) wired to Shopify (30-serving pouch; founders pricing $30/$56/$81 vs regular $45 a pouch; subscribe & save marked coming soon), a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ img,svg{max-width:100%;display:block}
    lemon pill, teal Montserrat ExtraBold in caps, slight tracking, no border */
 .btn-lemon{background:var(--lemon);color:var(--teal);border-color:transparent;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.045em;padding:1em 2em}
 .btn-lemon:hover{background:#EACB2B;color:var(--teal)}
-@media(max-width:480px){.btn-lemon{white-space:nowrap;letter-spacing:.03em;font-size:min(.84rem,3.55vw);padding:1.05em 1.4em}.hero-cta .btn-lemon{width:100%}}
+@media(max-width:480px){.btn-lemon{white-space:nowrap;letter-spacing:.03em;font-size:min(.84rem,3.55vw);padding:1.05em 1.4em}}
 .btn-block{width:100%}
 .link{font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:rgba(31,99,132,.35);transition:text-decoration-color .15s ease}
 .link:hover{text-decoration-color:var(--teal)}
@@ -83,9 +83,12 @@ img,svg{max-width:100%;display:block}
 .announce .sep{opacity:.4;margin:0 .6em}
 @media(max-width:560px){.announce .hide-sm{display:none}}
 
-/* nav: plain bar, hairline under it */
-.nav-shell{position:sticky;top:0;z-index:60;background:rgba(243,235,211,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.nav{position:relative;max-width:var(--maxw);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between}
+/* nav: a floating card over the top of the video (organised.co style). The shell has no height,
+   so the hero starts right under the announcement bar and the card rides on top of it. */
+.nav-shell{position:sticky;top:0;z-index:60;height:0;padding:0 16px}
+.nav{position:relative;top:12px;max-width:calc(var(--maxw) - 48px);margin:0 auto;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(248,242,225,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;box-shadow:0 1px 2px rgba(13,33,45,.06),0 6px 22px rgba(13,33,45,.10)}
+section,#reserve{scroll-margin-top:88px}
 .nav .logo{height:30px;width:auto;color:var(--teal)}
 .nav-links{display:flex;gap:30px}
 .nav-links a{font-weight:600;font-size:.88rem;text-decoration:none;color:var(--ink)}
@@ -98,7 +101,9 @@ img,svg{max-width:100%;display:block}
 .mobile-only{display:none}
 @media(max-width:820px){
   .menu-btn{display:block}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line-soft);padding:4px 24px 16px}
+  .nav{padding:8px 8px 8px 18px}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-radius:14px;box-shadow:0 6px 22px rgba(13,33,45,.14);padding:4px 22px 12px}
+  .nav-links a:last-child{border-bottom:none}
   .nav-links.open{display:flex}
   .nav-links a{padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:1rem}
   .nav-links a:hover{text-decoration:none}
@@ -110,28 +115,32 @@ img,svg{max-width:100%;display:block}
 /* hero: full-bleed looping video behind centered type (like organised.co's top band).
    The poster frame sits underneath as a background so there is never an empty box,
    and reduced-motion visitors only ever see the still. */
-.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(540px,78vh,760px);padding:clamp(72px,9vw,120px) 0;
+/* shorter than a full screen on purpose: the product shows up above the fold, right under the video */
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(430px,60vh,600px);padding:104px 0 64px;
   background:var(--deep-2) url("assets/video/hero-poster-3.jpg") center/cover no-repeat;text-align:center;color:#fff}
 .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
   linear-gradient(180deg,rgba(13,33,45,.40) 0%,rgba(13,33,45,.34) 55%,rgba(13,33,45,.55) 100%)}
 .hero-inner{display:flex;flex-direction:column;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.9rem,6.4vw,5.6rem);letter-spacing:-.045em;line-height:.98;margin:0 0 .38em;max-width:15ch;text-shadow:0 2px 24px rgba(13,33,45,.25)}
+.hero h1{color:#fff;font-size:clamp(2.7rem,6vw,5.2rem);letter-spacing:-.045em;line-height:.98;margin:0;max-width:15ch;text-shadow:0 2px 24px rgba(13,33,45,.25)}
 .hero h1 .dot{color:var(--lemon)}
-.hero .lead{color:rgba(255,255,255,.94);font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:44ch;text-shadow:0 1px 14px rgba(13,33,45,.35)}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:32px}
-.hero .link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
-.hero .link:hover{text-decoration-color:#fff}
-.hero-note{margin-top:22px;font-size:.84rem;color:rgba(255,255,255,.86)}
-@media(max-width:700px){.hero{min-height:0;background-image:url("assets/video/hero-poster-mobile-3.jpg")}}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:30px}
+.btn .arr{width:1.15em;height:1.15em;flex:0 0 auto}
+@media(max-width:700px){.hero{min-height:clamp(380px,54vh,460px);padding:92px 0 52px;background-image:url("assets/video/hero-poster-mobile-3.jpg")}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
-/* the band: same strip as the bottom of the pouch */
-.band{background:var(--teal);color:var(--cream)}
-.band-in{max-width:var(--maxw);margin:0 auto;padding:24px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 22px;font-weight:600;font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;text-align:center}
-.band-in i{width:7px;height:7px;border-radius:50%;background:var(--lemon);flex:0 0 auto}
-@media(max-width:560px){.band-in .hide-sm{display:none}}
+/* benefits marquee: the teal band from the bottom of the pouch, scrolling right to left
+   (organised.co runs its press logos here). Two identical lists, the track slides by exactly one. */
+.marquee{background:var(--teal);color:var(--cream);overflow:hidden;position:relative}
+.mq-track{display:flex;width:max-content;animation:mq 46s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-list{display:flex;align-items:center;flex:0 0 auto;margin:0;padding:0;list-style:none}
+.mq-list li{display:flex;align-items:center;gap:28px;padding:19px 0 19px 28px;white-space:nowrap;font-weight:700;font-size:.9rem;letter-spacing:.15em;text-transform:uppercase}
+.mq-list li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lemon);flex:0 0 auto}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:560px){.mq-list li{font-size:.8rem;gap:22px;padding:15px 0 15px 22px}.mq-track{animation-duration:36s}}
+@media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mq-list[aria-hidden]{display:none}}
 
 /* sections */
 section{padding:clamp(64px,9vw,120px) 0}
@@ -154,41 +163,96 @@ section{padding:clamp(64px,9vw,120px) 0}
 @media(max-width:860px){.why-points{grid-template-columns:1fr;gap:26px}}
 @media(max-width:600px){.stats{grid-template-columns:1fr;gap:0}.stat{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.stat p{margin:0}.stat .num{font-size:2.6rem}}
 
-/* product + pre-order */
-.product{background:var(--paper);border-bottom:1px solid var(--line-soft)}
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
-.gallery{position:sticky;top:92px}
-.g-main{aspect-ratio:1000/1094;background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden}
+/* product + pre-order: the first thing under the video, laid out like organised.co's product block:
+   photo + two info tiles on the left, title / pills / plan cards / CTA / accordions on the right */
+.product{--card:#FFFBF1;background:var(--paper);border-bottom:1px solid var(--line-soft);padding:clamp(28px,4vw,52px) 0 clamp(64px,8vw,104px)}
+.prod-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,4.4vw,64px);align-items:start}
+.g-main{position:relative;aspect-ratio:1000/1094;background:var(--cream);border-radius:16px;overflow:hidden}
 .g-main img{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.prod-grid{grid-template-columns:1fr}.gallery{position:static}}
-.prod-info h2{font-size:clamp(2.2rem,4vw,3.2rem)}
-.prod-info > .caps{margin:14px 0 24px}
-.prod-desc{max-width:52ch;margin-bottom:28px}
-.facts{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
-.facts li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.94rem}
-.facts b{color:var(--teal);font-weight:700}
-.facts span{color:var(--ink-soft)}
-.facts em{font-style:italic}
-@media(max-width:480px){.facts li{grid-template-columns:1fr;gap:2px}}
+.g-chip{position:absolute;left:14px;bottom:14px;background:rgba(255,251,241,.94);color:var(--ink);font-size:.8rem;font-weight:600;padding:7px 13px;border-radius:999px}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.g-card{border-radius:16px;padding:clamp(18px,2.2vw,26px);min-height:100%}
+.g-card .k{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.g-card ul{list-style:none;margin:0;padding:0}
+.g-teal{background:var(--teal);color:var(--cream)}
+.g-teal .k{color:rgba(243,235,211,.7)}
+.g-teal li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--hair-teal);font-size:.9rem;line-height:1.3}
+.g-teal li b{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:var(--cream);min-width:2.6em}
+.g-label{background:var(--cream);color:var(--ink)}
+.g-label .k{color:var(--teal)}
+.g-label li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:.8rem;line-height:1.3}
+.g-label li span{color:var(--ink-soft);white-space:nowrap}
+.g-label p{margin-top:10px;font-size:.72rem;color:var(--ink-soft);line-height:1.45}
 
-.reserve{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.res-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
-.opt-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.opt{flex:1;min-width:90px;border:1.5px solid var(--line);border-radius:var(--r);padding:13px 10px;text-align:center;cursor:pointer;background:var(--paper);font-weight:700;color:var(--ink);transition:border-color .15s ease,background .15s ease;position:relative}
-.opt:hover{border-color:var(--ink-soft)}
-.opt.sel{border-color:var(--teal);background:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
-.opt small{display:block;margin-top:3px;font-size:.72rem;font-weight:500;color:var(--ink-soft);line-height:1.3}
-.opt.disabled{opacity:.45;cursor:not-allowed}
-.opt .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--cream);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap}
-.price-row{display:flex;align-items:baseline;gap:12px;margin:2px 0 4px}
-.price-now{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
-.price-was{font-size:1.05rem;color:var(--ink-soft);text-decoration:line-through}
-.price-save{font-size:.82rem;font-weight:700;color:var(--teal)}
-.price-per{font-size:.84rem;color:var(--ink-soft);margin-bottom:4px}
-.price-note{font-size:.78rem;font-weight:600;color:var(--teal);margin-bottom:18px}
-.reassure{list-style:none;padding:0;margin:18px 0 0;font-size:.84rem;color:var(--ink-soft)}
-.reassure li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
-.reassure li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
+.pi-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.prod-info h2{font-size:clamp(2.1rem,3.4vw,2.8rem)}
+.pi-proof{margin-top:10px;font-size:.88rem;font-weight:600;color:var(--teal)}
+.prod-desc{max-width:52ch;margin:16px 0 18px;font-size:1.02rem}
+.pi-chip{display:inline-block;background:var(--card);border:1px solid var(--line-soft);border-radius:8px;padding:7px 13px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.pi-points{list-style:none;margin:18px 0 26px;padding:0}
+.pi-points li{position:relative;padding:5px 0 5px 28px;font-size:.94rem;line-height:1.45}
+.pi-points li::before{content:"\2192";position:absolute;left:2px;top:4px;font-weight:700;color:var(--teal)}
+
+.res-label{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:10px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{position:relative;display:inline-flex;align-items:center;gap:9px;padding:.66em 1.1em;border:1.5px solid var(--line);border-radius:999px;background:var(--card);
+  font-family:var(--body);font-weight:600;font-size:.92rem;color:var(--ink);cursor:pointer;transition:border-color .15s ease}
+.pill:hover{border-color:var(--ink-soft)}
+.pill[data-static]{cursor:default}
+.pill small{font-weight:500;font-size:.84rem;color:var(--ink-soft)}
+.radio{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);background:#fff;flex:0 0 auto}
+.pill.sel,.plan.sel{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.sel > .radio,.sel .plan-top > .radio{border-color:var(--teal);background:var(--teal);box-shadow:inset 0 0 0 3px #fff}
+.pill-tag{position:absolute;top:-9px;right:10px;background:var(--teal);color:var(--cream);font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.res-help{font-size:.84rem;color:var(--ink-soft);margin:0 0 22px}
+.plan{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:10px}
+.plan.disabled{opacity:.55}
+.plan-top{display:flex;align-items:center;gap:12px}
+.plan-name b{display:block;font-size:1.04rem;font-weight:700;color:var(--ink);line-height:1.25}
+.plan-name span{display:block;font-size:.84rem;color:var(--ink-soft)}
+.plan-price{margin-left:auto;text-align:right;line-height:1.15}
+.price-now{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
+.price-was{font-size:.98rem;color:var(--ink-soft);text-decoration:line-through;margin-right:4px}
+.price-save{display:inline-block;margin-top:4px;background:var(--teal);color:var(--cream);font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:5px}
+.plan-body{margin:12px 0 0 27px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.price-per{font-size:.88rem;font-weight:600;color:var(--ink)}
+.plan-list{list-style:none;margin:8px 0 0;padding:0;font-size:.86rem;color:var(--ink-soft)}
+.plan-list li{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.plan-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto;transform:translateY(-1px)}
+.product .btn-block{margin-top:8px;padding:1.15em 2em}
+.res-trust{margin-top:12px;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+
+.pi-acc{margin-top:28px;border-top:1px solid var(--line)}
+.pi-acc details{border-bottom:1px solid var(--line)}
+.pi-acc summary{padding:17px 0;font-size:1rem}
+.pi-acc summary em{font-style:normal;font-weight:500;font-size:.86rem;color:var(--ink-soft);margin-left:10px}
+.pi-acc .ans{padding:0 0 18px;font-size:.92rem}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:.9rem}
+.facts li:first-child{border-top:none}
+.facts b{color:var(--teal);font-weight:700}
+.facts em{font-style:italic}
+.pi-acc .ans .link{font-size:.9rem}
+
+@media(max-width:860px){
+  /* phones/tablets: photo, then the buy box, then the two info tiles */
+  .prod-grid{display:flex;flex-direction:column;gap:0}
+  .gallery{display:contents}
+  .g-main{order:1;margin-bottom:24px}
+  .prod-info{order:2}
+  .g-grid{order:3;margin-top:32px}
+}
+@media(max-width:520px){
+  #qtyRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  #qtyRow .pill{justify-content:center;padding:.7em .4em;font-size:.88rem}
+  #qtyRow .radio{display:none}
+  .pill-tag{right:50%;transform:translateX(50%)}
+  .g-grid{grid-template-columns:1fr}
+  .pi-acc summary em{display:block;margin:2px 0 0}
+  .facts li{grid-template-columns:1fr;gap:0}
+  .plan{padding:14px}
+  .plan-body{margin-left:0}
+}
 
 /* what's in it: two feature cards (fiber, probiotic), three supporting cards, a "not in it" strip, full label in a disclosure */
 .ing-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
@@ -390,17 +454,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 </svg>
 
 <div class="announce">
-  <b>Founding-batch pre-order is open</b> <span class="sep">&middot;</span> ships at launch
+  <b>Founding-batch pre-order is open</b><span class="hide-sm"> <span class="sep">&middot;</span> ships at launch</span>
 </div>
 
 <div class="nav-shell">
   <nav class="nav">
     <a href="#top" aria-label="teel. home"><svg class="logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
     <div class="nav-links" id="navLinks">
+      <a href="#product">Shop</a>
       <a href="#why">Why men</a>
-      <a href="#product">The blend</a>
       <a href="#inside">What's in it</a>
       <a href="#routine">How to take it</a>
+      <a href="#founders">Our story</a>
       <a href="#faq">FAQ</a>
       <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener">TikTok</a>
@@ -424,19 +489,158 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="hero-scrim"></div>
     <div class="wrap hero-inner">
       <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
-      <p class="lead reveal d2">teel. is a lemon ginger drink mix made for men: 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day.</p>
-      <div class="hero-cta reveal d3">
-        <a href="#reserve" class="btn btn-primary btn-lemon">Pre-order the founding batch</a>
-        <a href="#inside" class="link">See what's in it</a>
+      <div class="hero-cta reveal d2">
+        <a href="#product" class="btn btn-primary btn-lemon">Pre-order the founding batch<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hero-note reveal d3">Founders price $30 a pouch (regular $45) &middot; 30 servings &middot; ships at launch</p>
     </div>
   </section>
 
-  <!-- POUCH BAND -->
-  <div class="band">
-    <div class="band-in"><span>8g fiber</span><i></i><span>Prebiotic + probiotic</span><i></i><span>5g cane sugar</span><i class="hide-sm"></i><span class="hide-sm">30 servings a pouch</span></div>
+  <!-- BENEFITS MARQUEE (scrolls right to left; the second list is a copy so the loop is seamless) -->
+  <div class="marquee" role="region" aria-label="What teel. does">
+    <div class="mq-track">
+      <ul class="mq-list">
+        <li>8g prebiotic fiber a scoop</li>
+        <li>Feeds the good bacteria in your gut</li>
+        <li>Spore-based probiotic</li>
+        <li>Helps close the fiber gap</li>
+        <li>Made for men</li>
+        <li>Thin, never gritty</li>
+        <li>Just 5g cane sugar</li>
+        <li>No stevia or sugar alcohols</li>
+        <li>No fridge needed</li>
+        <li>30 seconds a day</li>
+      </ul>
+      <ul class="mq-list" aria-hidden="true">
+        <li>8g prebiotic fiber a scoop</li>
+        <li>Feeds the good bacteria in your gut</li>
+        <li>Spore-based probiotic</li>
+        <li>Helps close the fiber gap</li>
+        <li>Made for men</li>
+        <li>Thin, never gritty</li>
+        <li>Just 5g cane sugar</li>
+        <li>No stevia or sugar alcohols</li>
+        <li>No fridge needed</li>
+        <li>30 seconds a day</li>
+      </ul>
+    </div>
   </div>
+
+  <!-- PRODUCT + PRE-ORDER (first thing under the video) -->
+  <section class="product" id="product">
+    <div class="wrap prod-grid">
+      <div class="gallery">
+        <div class="g-main">
+          <img src="assets/photos/pouch-topdown-30.jpg" alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger" width="1000" height="1094" fetchpriority="high">
+          <span class="g-chip">30 servings &middot; net wt. 18 oz (510g)</span>
+        </div>
+        <div class="g-grid">
+          <div class="g-card g-teal">
+            <span class="k">In every scoop</span>
+            <ul>
+              <li><b>8g</b>prebiotic fiber</li>
+              <li><b>1</b>spore-based probiotic</li>
+              <li><b>5g</b>cane sugar</li>
+              <li><b>0</b>stevia or sugar alcohols</li>
+            </ul>
+          </div>
+          <div class="g-card g-label">
+            <span class="k">On the label</span>
+            <ul>
+              <li>Partially hydrolyzed guar gum<span>fiber</span></li>
+              <li>Cane sugar<span>sweetener</span></li>
+              <li>Organic lemon juice powder<span>flavor</span></li>
+              <li>Acacia fiber<span>fiber</span></li>
+              <li>XOS<span>fiber</span></li>
+              <li>Citric acid, ginger, lemon peel<span>flavor</span></li>
+              <li>Pink Himalayan salt<span>balance</span></li>
+              <li><em>Bacillus coagulans</em><span>probiotic</span></li>
+            </ul>
+            <p>Listed in label order. Full statement under "What's in it".</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-info">
+        <span class="pi-kicker">teel. &middot; Gut health drink mix for men</span>
+        <h2>Lemon Ginger</h2>
+        <p class="pi-proof">Founding batch &middot; pre-order open &middot; ships at launch</p>
+        <p class="prod-desc">A lemon ginger drink mix made for men: 8 grams of prebiotic fiber, a spore-based probiotic and 5 grams of cane sugar. One scoop in cold water, once a day. It tastes like a drink, not a supplement.</p>
+        <span class="pi-chip">Founders price: $30 a pouch (regular $45)</span>
+        <ul class="pi-points">
+          <li>8g of prebiotic fiber from guar gum, acacia and XOS. Stays thin in water.</li>
+          <li>A spore-based probiotic, <em>Bacillus coagulans</em>. No fridge needed.</li>
+          <li>5g of cane sugar. No stevia, no sugar alcohols.</li>
+        </ul>
+
+        <div class="reserve" id="reserve">
+          <p class="res-label">Flavor</p>
+          <div class="pill-row">
+            <span class="pill sel" data-static><i class="radio"></i>Lemon Ginger<small>&middot; more flavors soon</small></span>
+          </div>
+
+          <p class="res-label" style="margin-top:20px">How many pouches?</p>
+          <div class="pill-row" id="qtyRow">
+            <button type="button" class="pill" data-qty="1" data-price="30" data-was="45"><i class="radio"></i>1 pouch</button>
+            <button type="button" class="pill sel" data-qty="2" data-price="56" data-was="90"><i class="radio"></i>2 pouches</button>
+            <button type="button" class="pill" data-qty="3" data-price="81" data-was="135"><span class="pill-tag">Best value</span><i class="radio"></i>3 pouches</button>
+          </div>
+          <p class="res-help">Each pouch is 30 servings, about a month at one scoop a day.</p>
+
+          <p class="res-label">How do you want it?</p>
+          <div class="plan sel">
+            <div class="plan-top">
+              <i class="radio"></i>
+              <div class="plan-name"><b>One-time order</b><span>Founders price</span></div>
+              <div class="plan-price"><span class="price-was" id="priceWas">$90</span><span class="price-now" id="priceNow">$56</span><br><span class="price-save" id="priceSave">Save $34</span></div>
+            </div>
+            <div class="plan-body">
+              <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
+              <ul class="plan-list">
+                <li>You pay today and it ships at launch</li>
+                <li>Founders pricing for now. The regular price is $45 a pouch.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan disabled" aria-disabled="true">
+            <div class="plan-top">
+              <i class="radio"></i>
+              <div class="plan-name"><b>Subscribe &amp; save</b><span>Coming soon</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lemon btn-block" id="reserveBtn">Pre-order now</button>
+          <p class="res-trust">Ships at launch &middot; Secure checkout by Shopify</p>
+        </div>
+
+        <div class="pi-acc">
+          <details>
+            <summary><span>What's in it<em>8g fiber &middot; probiotic &middot; 5g cane sugar</em></span><span class="ic"></span></summary>
+            <div class="ans">
+              <ul class="facts">
+                <li><b>Fiber</b><span>8g per scoop, from partially hydrolyzed guar gum, acacia and XOS</span></li>
+                <li><b>Probiotic</b><span><em>Bacillus coagulans</em> MTCC 5856</span></li>
+                <li><b>Sweetener</b><span>5g cane sugar. No stevia, no sugar alcohols</span></li>
+                <li><b>Pouch</b><span>30 servings, net wt. 18 oz (510g)</span></li>
+                <li><b>Full label</b><span>Partially hydrolyzed guar gum, cane sugar, organic lemon juice powder, acacia fiber, xylooligosaccharides (XOS), citric acid, ginger, pink Himalayan salt, <em>Bacillus coagulans</em> MTCC 5856 (with microcrystalline cellulose, medium chain triglycerides), lemon peel.</span></li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary><span>The no list<em>stevia &middot; sugar alcohols &middot; artificial sweeteners</em></span><span class="ic"></span></summary>
+            <div class="ans">No stevia, no sugar alcohols and no artificial sweeteners. It's sweetened with 5 grams of cane sugar, a little over a teaspoon. No fridge needed either: the probiotic is a spore, so it holds up in a sealed pouch on your shelf.</div>
+          </details>
+          <details>
+            <summary><span>How to take it<em>1 scoop &middot; 14 oz cold water &middot; daily</em></span><span class="ic"></span></summary>
+            <div class="ans">One level scoop in 14 oz of cold water. Shake it, let it sit about a minute, then pour it over ice. New to fiber? Start with half a scoop for the first week. <a class="link" href="#routine">See the steps</a></div>
+          </details>
+          <details>
+            <summary><span>Pre-order and shipping<em>pay today &middot; ships at launch</em></span><span class="ic"></span></summary>
+            <div class="ans">You pay at checkout today and your pouches ship as soon as the founding batch is ready at launch. Checkout is handled by Shopify. Shipping and taxes are added there.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- WHY MEN -->
   <section class="why" id="why">
@@ -456,66 +660,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <div><h3>The stuff guys don't bring up</h3><p>Bloating, irregularity, feeling heavy after a meal. A lot of men deal with it and few talk about it. Fiber and a probiotic are the basics most of us skip.</p></div>
       </div>
       <p class="why-src">Fiber targets: National Academies, Dietary Reference Intakes. Average intake: USDA, What We Eat in America (NHANES).</p>
-    </div>
-  </section>
-
-  <!-- PRODUCT + PRE-ORDER -->
-  <section class="product" id="product">
-    <div class="wrap prod-grid">
-      <div class="gallery">
-        <div class="g-main">
-          <img src="assets/photos/pouch-topdown-30.jpg" alt="A teel. Lemon Ginger pouch on a sunlit counter next to a glass of the drink over ice, sliced lemons and fresh ginger" width="1000" height="1094" loading="lazy">
-        </div>
-      </div>
-
-      <div class="prod-info">
-        <h2>Lemon Ginger</h2>
-        <span class="caps">Gut health drink mix for men &middot; 30 servings</span>
-        <p class="prod-desc">Our first flavor. Lemon and ginger with a little cane sugar, made to taste like a drink and not a supplement. Every scoop has 8 grams of fiber and a probiotic in it.</p>
-        <ul class="facts">
-          <li><b>Fiber</b><span>8g per scoop, from guar gum, acacia and XOS</span></li>
-          <li><b>Probiotic</b><span><em>Bacillus coagulans</em> MTCC 5856</span></li>
-          <li><b>Sweetener</b><span>5g cane sugar. No stevia, no sugar alcohols</span></li>
-          <li><b>Serving</b><span>1 scoop in 14 oz of cold water, once a day</span></li>
-          <li><b>Pouch</b><span>30 servings, net wt. 18 oz (510g)</span></li>
-        </ul>
-
-        <div class="reserve" id="reserve">
-          <div class="res-label">Flavor</div>
-          <div class="opt-row">
-            <div class="opt sel" data-static>Lemon Ginger<small>The first flavor</small></div>
-            <div class="opt disabled" data-static>More soon<small>Still testing</small></div>
-          </div>
-
-          <div class="res-label">How do you want it?</div>
-          <div class="opt-row">
-            <div class="opt sel" data-static>One-time order<small>Founders price</small></div>
-            <div class="opt disabled" data-static>Subscribe &amp; save<small>Coming soon</small></div>
-          </div>
-
-          <div class="res-label">How many pouches?</div>
-          <div class="opt-row" id="qtyRow">
-            <div class="opt" data-qty="1" data-price="30" data-was="45">1 pouch<small>30 servings</small></div>
-            <div class="opt sel" data-qty="2" data-price="56" data-was="90"><span class="tag">Most picked</span>2 pouches<small>60 servings</small></div>
-            <div class="opt" data-qty="3" data-price="81" data-was="135">3 pouches<small>90 servings</small></div>
-          </div>
-
-          <div class="price-row">
-            <span class="price-now" id="priceNow">$56</span>
-            <span class="price-was" id="priceWas">$90</span>
-            <span class="price-save" id="priceSave">Save $34</span>
-          </div>
-          <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
-          <p class="price-note">Founders pricing for now. The regular price is $45 a pouch.</p>
-
-          <button type="button" class="btn btn-primary btn-lemon btn-block" id="reserveBtn">Pre-order now</button>
-
-          <ul class="reassure">
-            <li>You pay today and it ships at launch</li>
-            <li>Checkout is handled by Shopify</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -718,10 +862,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Explore</h4>
+        <a href="#product">Shop</a>
         <a href="#why">Why men</a>
-        <a href="#product">The blend</a>
         <a href="#inside">What's in it</a>
         <a href="#routine">How to take it</a>
+        <a href="#founders">Our story</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
@@ -793,7 +938,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       priceSave=document.getElementById('priceSave'),pricePer=document.getElementById('pricePer'),
       bbPrice=document.getElementById('bbPrice'),bbTxt=document.querySelector('.bb-txt');
   function select(opt){
-    row.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});
+    row.querySelectorAll('.pill').forEach(function(o){o.classList.remove('sel')});
     opt.classList.add('sel');
     var qty=+opt.dataset.qty, price=+opt.dataset.price, was=+opt.dataset.was, serv=qty*SERVINGS;
     priceNow.textContent='$'+price;
@@ -804,7 +949,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     bbPrice.textContent='$'+price;
     bbTxt.innerHTML='<b>Lemon Ginger</b><br>'+qty+' pouch'+(qty>1?'es':'')+' &middot; '+serv+' servings';
   }
-  row && row.querySelectorAll('.opt').forEach(function(o){
+  row && row.querySelectorAll('.pill').forEach(function(o){
     o.addEventListener('click',function(){select(o);currentPack=o.dataset.qty;});
   });
   /* ---------- on-site cart drawer ---------- */
@@ -873,12 +1018,15 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   });
   renderCart();
 
-  /* sticky buy bar reveal after hero */
-  var bar=document.getElementById('buybar'), hero=document.querySelector('.hero'), footer=document.querySelector('footer');
+  /* sticky buy bar: shows once you're past the video, but never while the buy box's own
+     Pre-order button is on screen (the product now sits right under the hero) */
+  var bar=document.getElementById('buybar'), hero=document.querySelector('.hero'), footer=document.querySelector('footer'),
+      rBtn=document.getElementById('reserveBtn');
   function onScroll(){
     var past = hero && (window.scrollY > hero.offsetHeight*0.9);
     var atFoot = footer && (footer.getBoundingClientRect().top < window.innerHeight);
-    if(past && !atFoot){bar.classList.add('on');}else{bar.classList.remove('on');}
+    var r = rBtn && rBtn.getBoundingClientRect(), btnOn = r && r.bottom > 0 && r.top < window.innerHeight;
+    if(past && !atFoot && !btnOn){bar.classList.add('on');}else{bar.classList.remove('on');}
   }
   window.addEventListener('scroll',onScroll,{passive:true});
   onScroll();

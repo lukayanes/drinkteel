@@ -153,12 +153,18 @@ The "Why we made teel." section is live with the founders' story and group photo
   single-pack helper.
 - `assets/favicon.svg` — tab icon.
 - `assets/pouch-front.png` — pouch cutout (from the brand guide), used for the small cart thumbnail.
-- `assets/photos/` — launch-collection photos: `hero-topdown.jpg` (the ordering section) and
-  `scoop.jpg` / `pour.jpg` (how to take it). The pouch's "Prototype sample · not for sale" line
-  was edited out of each.
-- `assets/video/` — the hero loop (`hero-2.mp4` desktop, `hero-mobile-2.mp4` phone crop) and
-  its poster stills. Bump the number in the file name when replacing them so browsers don't
-  keep a cached copy.
+- `assets/photos/` — `pouch-topdown-30.jpg` (the product photo right under the video),
+  `scoop-30.jpg` and `pour.jpg` (how to take it; `pour.jpg` still shows the old 5-serving label).
+- `assets/founders.jpg` — the founders' group photo.
+- `assets/video/` — the hero loop (`hero-3.mp4` desktop, `hero-mobile-3.mp4` phone crop) and
+  its poster stills (`hero-poster-3.jpg`, `hero-poster-mobile-3.jpg`). Bump the number in the
+  file name when replacing them so browsers don't keep a cached copy.
+
+Page order (modeled on organised.co): floating nav card over the hero video → scrolling
+benefits strip (`.marquee`; edit both `<ul class="mq-list">` copies, they must match) →
+product + pre-order module (`#product`) → why men → what's in the scoop → how to take it →
+founders → FAQ → launch list. Pouch prices live in the `data-price` / `data-was` attributes of
+the pouch pills and in `PACK` in the script; both must match Shopify.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
 Fonts: Montserrat for everything; the wordmark is the only serif (Young Serif).

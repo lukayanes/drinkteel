@@ -141,8 +141,7 @@ it shows "opening soon," finish section 2.
 
 ## 7. Founder section
 The "Why we made teel." section is live with the founders' story and group photo
-(`assets/founders.jpg`, 4:5 portrait). Still to fill in: the other two names in the signature
-(find `class="f-sign"` in `index.html`).
+(`assets/founders.jpg`, 4:5 portrait), signed Luka, Aubrey and Brennen.
 
 ---
 

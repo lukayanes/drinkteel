@@ -186,3 +186,11 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
   which form, page, referrer, UTM source/medium/campaign, and device.
 - A hidden "company" field catches bots; those submissions are dropped.
 - Keep the sheet private. Anyone with the script URL can only add rows, not read them.
+
+## Privacy Policy and Terms
+
+`privacy.html` and `terms.html` (styled by `assets/legal.css`) are linked from the footer, under
+both signup buttons, and from the text-message consent wording. Both say "Effective December 10,
+2026"; update that date whenever the wording changes. They were drafted, not lawyer-reviewed:
+add the legal business name and mailing address, and decide on governing law, before launch.
+

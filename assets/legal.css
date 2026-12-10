@@ -1,0 +1,40 @@
+/* teel. legal pages (privacy.html, terms.html): same type, colors and logo as the main page */
+:root{
+  --teal:#1F6384; --deep-2:#173A4C; --cream:#F3EBD3; --lemon:#F2D43D;
+  --bg:#F0E6D0; --card:#FBF6EA; --ink:#173A4C; --text:#36464F; --muted:#56646B; --line:#DACDAF;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.mark{fill:currentColor}
+.lg-wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.lg-head{background:var(--card);border-bottom:1px solid var(--line)}
+.lg-head .lg-wrap{max-width:1040px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.lg-head .logo{display:block;height:28px;width:auto;color:var(--teal)}
+.lg-back{background:var(--lemon);color:var(--teal);font-weight:800;font-size:.78rem;letter-spacing:.045em;text-transform:uppercase;text-decoration:none;padding:.75em 1.5em;border-radius:999px;white-space:nowrap}
+.lg-back:hover{background:#EACB2B}
+.lg-main{padding-top:48px;padding-bottom:72px}
+.lg-date{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--teal);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3rem);margin-bottom:16px}
+.lg-lead{margin:0 0 28px;font-size:1.06rem;color:var(--ink)}
+.lg-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.lg-toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.84rem;font-weight:500;text-decoration:none;color:var(--ink)}
+.lg-main section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:14px;scroll-margin-top:16px}
+h2{font-size:1.4rem;margin-bottom:10px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:8px}
+li::marker{color:var(--teal)}
+section > :last-child{margin-bottom:0}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+.lg-foot{background:var(--deep-2);color:rgba(243,235,211,.78);font-size:.86rem;padding:26px 0}
+.lg-foot .lg-wrap{max-width:1040px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.lg-foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.lg-foot a{color:var(--cream);font-weight:500;text-decoration:none}
+.lg-foot a:hover{text-decoration:underline}
+@media(max-width:520px){.lg-main{padding-top:36px}.lg-main section{padding:20px 18px}.lg-back{font-size:.7rem;padding:.7em 1.1em}}

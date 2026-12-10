@@ -251,6 +251,9 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .wl-sms input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--teal)}
 .wl-err{margin:0;font-size:.86rem;font-weight:600;color:#A23A24}
 .wl-err:empty{display:none}
+.wl-legal{margin:0;text-align:center;font-size:.78rem;color:var(--muted)}
+.wl-legal a,.wl-sms a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.wl-form-dark .wl-legal{color:rgba(243,235,211,.78)}
 #join{scroll-margin-top:30vh}
 .wl-form-dark{margin-top:0}
 .wl-form-dark input[type=email],.wl-form-dark input[type=tel]{border-color:transparent;background:var(--card)}
@@ -494,7 +497,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 .foot-social svg{width:18px;height:18px;fill:currentColor;display:block}
 .seal{width:160px;height:160px}
 .seal text{font-family:var(--body);font-weight:700;font-size:7px;letter-spacing:.12em;fill:var(--cream)}
-.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,235,211,.15);font-size:.82rem;color:rgba(243,235,211,.6)}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,235,211,.15);font-size:.82rem;color:rgba(243,235,211,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.foot-legal{display:flex;gap:20px}
+.foot-legal a{color:rgba(243,235,211,.8);text-decoration:none}
+.foot-legal a:hover{color:var(--cream);text-decoration:underline}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}.seal{display:none}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 
@@ -674,9 +680,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
             <span class="wl-or">or</span>
             <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
-            <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+            <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
             <p class="wl-err" role="alert" aria-live="polite"></p>
             <button type="submit" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</button>
+            <p class="wl-legal">By joining, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </form>
           <p class="wl-ok js-wait-ok">You're on the Founding List &#x1F512; Watch your inbox for a hello from us.</p>
           <p class="res-trust">Not on sale yet. Founding List members get first access when Batch #1 is ready.</p>
@@ -940,9 +947,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
           <span class="wl-or">or</span>
           <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
-          <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+          <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <p class="wl-err" role="alert" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary btn-block">Join the Wait List</button>
+          <p class="wl-legal">By joining, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         </form>
         <p class="form-note">Unsubscribe anytime.</p>
         <p class="form-ok js-wait-ok" id="formOk">You're on the Founding List &#x1F512; Watch your inbox for a hello from us.</p>
@@ -991,6 +999,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 teel. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav>
     </div>
   </div>
 </footer>

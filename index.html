@@ -150,8 +150,8 @@ section,#reserve{scroll-margin-top:88px}
 /* benefits strip: runs right to left where organised.co runs its press logos.
    Two identical lists; the track slides by exactly one so the loop is seamless. */
 .marquee{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
-.mq-track{display:flex;width:max-content;animation:mq 50s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track{display:flex;width:max-content;animation:mq 50s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media(hover:hover) and (pointer:fine){.marquee:hover .mq-track{animation-play-state:paused}}
 .marquee-dark{background:var(--deep-2);border-bottom:none}
 .marquee-dark .mq-track{animation-duration:42s}
 .marquee-dark .mq-list li{color:var(--cream);font-size:1.2rem;gap:30px;padding:18px 0 18px 30px}
@@ -159,9 +159,9 @@ section,#reserve{scroll-margin-top:88px}
 .mq-list{display:flex;align-items:center;flex:0 0 auto;margin:0;padding:0;list-style:none}
 .mq-list li{display:flex;align-items:center;gap:34px;padding:22px 0 22px 34px;white-space:nowrap;font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:var(--teal)}
 .mq-list li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep);flex:0 0 auto}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(max-width:560px){.mq-list li{font-size:1.15rem;gap:24px;padding:16px 0 16px 24px}.mq-track{animation-duration:40s}}
-@media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mq-list[aria-hidden]{display:none}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation-duration:110s!important}}
 
 /* shared section bits */
 section{padding:clamp(48px,5.5vw,72px) 0}
@@ -191,7 +191,10 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .prod-info h2{font-size:clamp(2.3rem,3.6vw,3rem)}
 .pi-proof{margin-top:8px;font-size:.9rem;color:var(--muted)}
 .prod-desc{max-width:52ch;margin:16px 0 18px;font-size:1rem;color:var(--text)}
-.pi-chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:.86rem;font-weight:500;color:var(--ink)}
+.pi-chip{display:inline-flex;align-items:center;gap:9px;background:var(--deep-2);border:none;border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:500;line-height:1.35;color:#fff}
+.pi-chip b{font-weight:700}
+.pi-chip strong{color:var(--lemon);font-weight:800;white-space:nowrap}
+@media(max-width:520px){.pi-chip{border-radius:14px;padding:10px 14px;font-size:.88rem}}
 .pi-points{list-style:none;margin:18px 0 28px;padding:0}
 .pi-points li{position:relative;padding:4px 0 4px 26px;font-size:.93rem;line-height:1.45;color:var(--ink)}
 .pi-points li::before{content:"\2192";position:absolute;left:2px;top:3px;color:var(--teal)}
@@ -226,8 +229,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .perk-buy{margin:16px 0 4px}
 .res-trust{margin-top:12px;text-align:center;font-size:.8rem;color:var(--muted)}
 /* wait-list card (in place of pricing until launch) */
-.pi-chip{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.pi-chip svg{width:16px;height:16px;flex:0 0 auto;color:var(--teal)}
+.pi-chip svg{width:17px;height:17px;flex:0 0 auto;color:var(--lemon)}
 .wl-free{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--teal)}
 .wl-card .price-save{background:var(--lemon);color:var(--ink);font-weight:700;font-size:.74rem;white-space:nowrap}
 @media(max-width:420px){.wl-free{font-size:1.7rem}.wl-card .plan-name b{font-size:1.1rem}}
@@ -483,7 +485,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .reveal{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*:not(.mq-track){animation:none!important}*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
@@ -614,7 +616,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <h2>Lemon Ginger</h2>
         <p class="pi-proof">Gut health drink mix for men &middot; Batch #1 ships early next year</p>
         <p class="prod-desc">Eight grams of prebiotic fiber, a spore-based probiotic and five grams of cane sugar, in one scoop of cold water a day. It tastes like a lemonade with a bit of ginger, not like a supplement.</p>
-        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Join free &middot; 20% off for life when you order at launch</span>
+        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></span>
         <ul class="pi-points">
           <li>Fiber from guar gum, acacia and XOS. Stays thin in water.</li>
           <li>A spore-based probiotic, <em>Bacillus coagulans</em>. No fridge needed.</li>

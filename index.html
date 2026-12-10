@@ -257,6 +257,11 @@ section{padding:clamp(64px,9vw,120px) 0}
 .f-chapter{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .f-chapter h3{font-size:1.12rem;margin-bottom:8px}
 .f-copy .f-chapter p{color:var(--ink-soft);margin:0}
+.f-hurdles{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:20px}
+.f-hurdle h4{display:flex;align-items:center;gap:9px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.f-hurdle h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
+.f-copy .f-hurdle p{margin:0;color:var(--ink-soft);font-size:.93rem}
+@media(max-width:560px){.f-hurdles{grid-template-columns:1fr;gap:16px}}
 .f-quote{margin:32px 0 0;padding-left:20px;border-left:3px solid var(--lemon);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.25;letter-spacing:-.02em;color:var(--teal);max-width:30ch}
 .f-copy .f-note{margin-top:24px;color:var(--ink-soft)}
 @media(max-width:860px){.founders-grid{grid-template-columns:1fr}.f-photo{position:relative;top:auto}}
@@ -602,8 +607,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <h3>So we started reading</h3>
           <p>The deeper we went, the more everything pointed back to gut health, and to how little of the basics most guys get, fiber especially.</p>
         </div>
+        <div class="f-chapter">
+          <h3>Why most guys never fix it</h3>
+          <p>The more we read, the clearer it got. Plenty of people deal with this, and most of them hit the same walls we did.</p>
+          <div class="f-hurdles">
+            <div class="f-hurdle"><h4>Access</h4><p>Seeing a GI specialist means referrals, waitlists and time off work. A lot of guys never get that far.</p></div>
+            <div class="f-hurdle"><h4>Price</h4><p>Visits and tests add up fast. Most people can't drop several thousand dollars just to get an answer.</p></div>
+            <div class="f-hurdle"><h4>Knowledge</h4><p>Most of us were never taught what fiber does or how the gut works. It's hard to fix something nobody explained.</p></div>
+            <div class="f-hurdle"><h4>Nobody talks about it</h4><p>Guys will talk about a bad knee or a sore back all day. Almost nobody brings up diarrhea, bloating or hemorrhoids, so you figure it's just you.</p></div>
+          </div>
+        </div>
         <blockquote class="f-quote">We couldn't find anything made for men that we'd actually want to drink every day, so we made it.</blockquote>
-        <p class="f-note">teel. isn't a cure and it doesn't replace a doctor. It's the starting point we wish we'd had: real fiber and a probiotic, once a day, in something that tastes good.</p>
+        <p class="f-note">teel. isn't a cure and it doesn't replace a doctor. It's the starting point we wish we'd had: real fiber and a probiotic, once a day, that's easy to get, costs a fraction of a specialist visit and tells you exactly what's in it.</p>
         <p class="f-sign">Luka, Aubrey and Brennen<span>Founders, teel.</span></p>
       </div>
     </div>

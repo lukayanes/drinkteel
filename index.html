@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. The gut health drink for men">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -189,20 +189,34 @@ section{padding:clamp(64px,9vw,120px) 0}
 .reassure li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
 .reassure li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
 
-/* ingredients: laid out like the back of the pouch */
-.ing-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
-.ing-grid .head{position:sticky;top:110px;margin:0}
-.label{background:var(--paper);border:2px solid var(--teal);border-radius:var(--r);padding:6px 28px 24px}
-.label-row{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:22px 0;border-bottom:1px solid var(--line)}
-.label-row h3{font-size:1.15rem;letter-spacing:-.015em}
-.label-row .amt{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
-.label-row .src{grid-column:1/-1;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-top:2px}
-.label-row .src em{text-transform:none;letter-spacing:.02em;font-size:.86rem;font-weight:600}
-.label-row p{grid-column:1/-1;color:var(--ink-soft);font-size:.95rem;max-width:58ch;margin-top:6px}
-.label-full{padding-top:20px;font-size:.8rem;line-height:1.6;color:var(--ink-soft)}
-.label-full b{color:var(--ink);font-weight:700}
-@media(max-width:860px){.ing-grid{grid-template-columns:1fr}.ing-grid .head{position:static}}
-@media(max-width:480px){.label{padding:4px 18px 20px}}
+/* what's in it: two feature cards (fiber, probiotic), three supporting cards, a "not in it" strip, full label in a disclosure */
+.ing-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.ing-head h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.ing-head h2 .dot{color:var(--lemon)}
+.ing-head .caps{display:block;margin-top:16px}
+.ing-head p{color:var(--ink-soft);font-size:1.06rem;max-width:44ch}
+.ing-feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.feat{background:var(--teal);color:var(--cream);border-radius:var(--r);padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column}
+.feat .role{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,235,211,.72)}
+.feat .big{font-size:clamp(2.3rem,4.4vw,3.5rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin:14px 0 10px;color:var(--cream)}
+.feat .src{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--hair-teal)}
+.feat .src i{width:6px;height:6px;border-radius:50%;background:var(--lemon);flex:0 0 auto}
+.feat .src em{text-transform:none;letter-spacing:.01em;font-size:.92rem}
+.feat p{color:rgba(243,235,211,.9);font-size:1rem;max-width:46ch}
+.ing-sup{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(14px,2vw,22px)}
+.sup{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);padding:clamp(22px,2.6vw,30px)}
+.sup .role{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.sup h3{font-size:1.35rem;margin:10px 0 8px}
+.sup p{color:var(--ink-soft);font-size:.95rem}
+.ing-not{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin-top:clamp(28px,4vw,44px);padding:20px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.ing-not i{width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
+.ing-full{margin-top:22px;border-bottom:1px solid var(--line)}
+.ing-full p{max-width:820px}
+.ing-full summary{padding:14px 0;font-size:.95rem}
+.ing-full p{padding:0 0 10px;font-size:.86rem;line-height:1.65;color:var(--ink-soft)}
+.ing-full p b{color:var(--ink);font-weight:700}
+@media(max-width:860px){.ing-head{grid-template-columns:1fr;align-items:start}.ing-feat{grid-template-columns:1fr}.ing-sup{grid-template-columns:1fr}}
+@media(max-width:560px){.ing-not{display:grid;grid-template-columns:1fr;gap:10px;justify-content:start;letter-spacing:.12em;padding:18px 4px}.ing-not i{display:none}.ing-not span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);margin-right:12px;vertical-align:1px}}
 
 /* how to take it */
 .howto{background:var(--teal);color:var(--cream)}
@@ -482,39 +496,54 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
   <!-- INGREDIENTS -->
   <section id="inside">
-    <div class="wrap ing-grid">
-      <div class="head">
-        <h2>What's in it</h2>
-        <span class="caps">The full list, straight off the pouch</span>
-        <p>Every ingredient in a scoop of teel., grouped by what it's there to do. The exact wording from the back of the pouch is at the bottom.</p>
+    <div class="wrap">
+      <div class="ing-head">
+        <div>
+          <h2>What's in the scoop<span class="dot">.</span></h2>
+          <span class="caps">Per scoop &middot; about 21g</span>
+        </div>
+        <p>A short list where every ingredient has a job. Two of them do the heavy lifting for your gut. The rest make it taste like something you'd want to drink every day.</p>
       </div>
 
-      <div class="label">
-        <div class="label-row">
-          <h3>Prebiotic fiber</h3><span class="amt">8g</span>
-          <span class="src">Guar gum (PHGG) &middot; acacia &middot; XOS</span>
-          <p>Three soluble fibers that feed the bacteria already living in your gut. Partially hydrolyzed guar gum does most of the work, and it mixes in thin instead of turning your water to gel the way psyllium does.</p>
-        </div>
-        <div class="label-row">
-          <h3>Probiotic</h3><span class="amt"></span>
+      <div class="ing-feat">
+        <article class="feat">
+          <span class="role">Prebiotic fiber</span>
+          <span class="big">8 grams</span>
+          <span class="src">PHGG <i></i> Acacia <i></i> XOS</span>
+          <p>Three soluble fibers that feed the good bacteria already living in your gut. Partially hydrolyzed guar gum does most of the work, and it stays thin in water instead of turning into sludge the way psyllium does.</p>
+        </article>
+        <article class="feat">
+          <span class="role">Probiotic</span>
+          <span class="big">Spore-based</span>
           <span class="src"><em>Bacillus coagulans</em> MTCC 5856</span>
-          <p>A spore-forming strain. The spore is its own protective shell, so it keeps on a shelf. No fridge, just keep the pouch sealed somewhere cool and dry.</p>
-        </div>
-        <div class="label-row">
-          <h3>Lemon and ginger</h3><span class="amt"></span>
-          <span class="src">Organic lemon juice powder &middot; lemon peel &middot; ginger</span>
-          <p>This is where the flavor comes from. A little citric acid keeps it bright.</p>
-        </div>
-        <div class="label-row">
-          <h3>Cane sugar</h3><span class="amt">5g</span>
-          <p>Enough to make it taste good. There's no stevia, no sugar alcohols and nothing artificial standing in for it.</p>
-        </div>
-        <div class="label-row">
-          <h3>Pink Himalayan salt</h3><span class="amt"></span>
-          <p>Just a pinch, so the lemon tastes like lemon instead of flat.</p>
-        </div>
-        <p class="label-full"><b>Ingredients:</b> Partially hydrolyzed guar gum, cane sugar, organic lemon juice powder, acacia fiber, xylooligosaccharides (XOS), citric acid, ginger, pink Himalayan salt, <em>Bacillus coagulans</em> MTCC 5856 (with microcrystalline cellulose, medium chain triglycerides), lemon peel.</p>
+          <p>A spore-forming strain. The spore is a built-in shell, so it holds up sitting in a powder on your shelf. No fridge. Just keep the pouch sealed somewhere cool and dry.</p>
+        </article>
       </div>
+
+      <div class="ing-sup">
+        <div class="sup">
+          <span class="role">Flavor</span>
+          <h3>Lemon + ginger</h3>
+          <p>Organic lemon juice powder, lemon peel and ginger. A little citric acid keeps it sharp.</p>
+        </div>
+        <div class="sup">
+          <span class="role">Sweetener</span>
+          <h3>5g cane sugar</h3>
+          <p>A little over a teaspoon. Enough to make it taste good, without stevia or sugar alcohols.</p>
+        </div>
+        <div class="sup">
+          <span class="role">Balance</span>
+          <h3>Pink Himalayan salt</h3>
+          <p>A pinch, so the lemon tastes like lemon instead of flat.</p>
+        </div>
+      </div>
+
+      <div class="ing-not" aria-label="What's not in it"><span>No stevia</span><i></i><span>No sugar alcohols</span><i></i><span>No artificial sweeteners</span><i></i><span>No fridge needed</span></div>
+
+      <details class="ing-full">
+        <summary>Full ingredient list, as printed on the pouch<span class="ic"></span></summary>
+        <p><b>Ingredients:</b> Partially hydrolyzed guar gum, cane sugar, organic lemon juice powder, acacia fiber, xylooligosaccharides (XOS), citric acid, ginger, pink Himalayan salt, <em>Bacillus coagulans</em> MTCC 5856 (with microcrystalline cellulose, medium chain triglycerides), lemon peel.</p>
+      </details>
     </div>
   </section>
 

@@ -252,8 +252,9 @@ section{padding:clamp(64px,9vw,120px) 0}
 .f-lead{font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:600;color:var(--ink);max-width:40ch}
 .f-symptoms{margin:22px 0 6px}
 .f-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
-.f-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.f-tags li{border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:.36em .95em;font-size:.84rem;font-weight:700;line-height:1.3}
+.f-tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;border-top:1px solid var(--line)}
+.f-tags li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.98rem;font-weight:700;color:var(--ink);line-height:1.3}
+.f-tags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
 .f-chapter{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 .f-chapter h3{font-size:1.12rem;margin-bottom:8px}
 .f-copy .f-chapter p{color:var(--ink-soft);margin:0}
@@ -262,6 +263,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .f-hurdle h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1px var(--deep);flex:0 0 auto}
 .f-copy .f-hurdle p{margin:0;color:var(--ink-soft);font-size:.93rem}
 @media(max-width:560px){.f-hurdles{grid-template-columns:1fr;gap:16px}}
+@media(max-width:480px){.f-tags{grid-template-columns:1fr}.f-tags li{padding:9px 0}}
 .f-quote{margin:32px 0 0;padding-left:20px;border-left:3px solid var(--lemon);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.25;letter-spacing:-.02em;color:var(--teal);max-width:30ch}
 .f-copy .f-note{margin-top:24px;color:var(--ink-soft)}
 @media(max-width:860px){.founders-grid{grid-template-columns:1fr}.f-photo{position:relative;top:auto}}

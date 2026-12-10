@@ -241,8 +241,23 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 @media(max-width:420px){.wl-perks{gap:6px}.wl-perks div{padding:12px 6px}.wl-perks b{font-size:1.15rem}}
 .wl-perks span{display:block;margin-top:5px;font-size:.78rem;line-height:1.3;color:rgba(243,235,211,.9)}
 .wl-form{display:grid;gap:10px;margin-top:14px}
-.wl-form input{width:100%;padding:1.05em 1.2em;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-family:var(--body);font-size:1rem;color:var(--ink)}
-.wl-form input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,99,132,.14)}
+.sr{position:absolute;left:-9999px}
+.wl-form input[type=email],.wl-form input[type=tel]{display:block;width:100%;padding:1.05em 1.2em;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-family:var(--body);font-size:1rem;color:var(--ink)}
+.wl-form input[type=email]:focus,.wl-form input[type=tel]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,99,132,.14)}
+.wl-form input.bad{border-color:#B0412A}
+.wl-or{justify-self:center;margin:-3px 0;font-size:.8rem;font-weight:600;line-height:1;color:var(--muted)}
+.wl-sms{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:var(--text);cursor:pointer}
+.wl-sms input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--teal)}
+.wl-err{margin:0;font-size:.86rem;font-weight:600;color:#A23A24}
+.wl-err:empty{display:none}
+#join{scroll-margin-top:30vh}
+.wl-form-dark{margin-top:0}
+.wl-form-dark input[type=email],.wl-form-dark input[type=tel]{border-color:transparent;background:var(--card)}
+.wl-form-dark input[type=email]:focus,.wl-form-dark input[type=tel]:focus{border-color:var(--lemon);box-shadow:none}
+.wl-form-dark .wl-or{color:rgba(243,235,211,.8)}
+.wl-form-dark .wl-sms{color:rgba(243,235,211,.9)}
+.wl-form-dark .wl-sms input{accent-color:var(--lemon)}
+.wl-form-dark .wl-err{color:#FFD9CC}
 .product .wl-form .btn-block{margin-top:0}
 .wl-ok{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:#FCF0B4;border:1px solid #E9D15C;font-weight:600;color:var(--ink);text-align:center}
 .wl-ok.on{display:block}
@@ -516,10 +531,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <a href="#faq">FAQ</a>
       <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" class="nav-social">Instagram</a>
       <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener" class="nav-social">TikTok</a>
-      <a href="#product" class="mobile-only">Join the List</a>
+      <a href="#join" class="mobile-only">Join the List</a>
     </div>
     <div class="nav-right">
-      <a href="#product" class="btn btn-primary btn-lemon">Get access to the wait list now</a>
+      <a href="#join" class="btn btn-primary btn-lemon">Get access to the wait list now</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -537,7 +552,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap hero-inner">
       <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
       <div class="hero-cta reveal d2">
-        <a href="#product" class="btn btn-lemon">Join the Wait List<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#join" class="btn btn-lemon">Join the Wait List<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></p>
     </div>
@@ -653,9 +668,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             </div>
           </div>
 
-          <form class="wl-form js-wait" novalidate>
-            <label for="wlEmail" style="position:absolute;left:-9999px">Email address</label>
-            <input type="email" id="wlEmail" name="email" placeholder="Your email address" required autocomplete="email">
+          <form class="wl-form js-wait" id="join" novalidate>
+            <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
+            <span class="wl-or">or</span>
+            <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
+            <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+            <p class="wl-err" role="alert" aria-live="polite"></p>
             <button type="submit" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</button>
           </form>
           <p class="wl-ok js-wait-ok">You're on the Founding List &#x1F512; Watch your inbox for a hello from us.</p>
@@ -915,10 +933,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div>
         <p class="perk perk-final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></p>
-        <form class="form js-wait" id="waitForm" novalidate>
-          <label for="email" style="position:absolute;left:-9999px">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
-          <button type="submit" class="btn btn-primary">Join the Wait List</button>
+        <form class="wl-form wl-form-dark js-wait" id="waitForm" novalidate>
+          <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
+          <span class="wl-or">or</span>
+          <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
+          <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+          <p class="wl-err" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-block">Join the Wait List</button>
         </form>
         <p class="form-note">Unsubscribe anytime.</p>
         <p class="form-ok js-wait-ok" id="formOk">You're on the Founding List &#x1F512; Watch your inbox for a hello from us.</p>
@@ -946,7 +967,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Connect</h4>
-        <a href="#product">Join the List</a>
+        <a href="#join">Join the List</a>
         <div class="foot-social">
           <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" aria-label="teel. on Instagram (@drinkteel)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.75-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg>
@@ -989,7 +1010,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Join free.</b><br>Get 20% off for life when you order at launch.</div>
-    <a href="#product" class="btn btn-primary btn-lemon" id="bbBtn">Join the List</a>
+    <a href="#join" class="btn btn-primary btn-lemon" id="bbBtn">Join the List</a>
   </div>
 </div>
 
@@ -1119,14 +1140,39 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   /* both signup forms (buy box + bottom section). NOTE: not connected to an email service yet,
      so this only validates and shows the thank-you message. */
   document.querySelectorAll('form.js-wait').forEach(function(form){
-    var email=form.querySelector('input[type=email]'), ok=form.parentNode.querySelector('.js-wait-ok');
+    var email=form.querySelector('input[type=email]'), phone=form.querySelector('input[type=tel]'),
+        sms=form.querySelector('.wl-sms'), smsBox=sms&&sms.querySelector('input'),
+        err=form.querySelector('.wl-err'), ok=form.parentNode.querySelector('.js-wait-ok');
+    function digits(v){return (v||'').replace(/\D/g,'');}
+    function fail(msg,el){err.textContent=msg; if(el){el.classList.add('bad'); el.focus();} }
+    function clear(){err.textContent=''; email.classList.remove('bad'); phone.classList.remove('bad');}
+    email.addEventListener('input',clear);
+    phone.addEventListener('input',function(){clear(); if(sms) sms.hidden=!digits(phone.value).length;});
     form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var v=(email.value||'').trim();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){email.focus();email.style.borderColor='#c0552f';return;}
+      e.preventDefault(); clear();
+      var ev=(email.value||'').trim(), pv=(phone.value||'').trim(), pd=digits(pv);
+      if(!ev && !pd) return fail('Add your email or your phone number.',email);
+      if(ev && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)) return fail("That email doesn't look right.",email);
+      var phoneOk = pv.charAt(0)==='+' ? (pd.length>=8 && pd.length<=15) : (pd.length===10 || (pd.length===11 && pd.charAt(0)==='1'));
+      if(pd && !phoneOk) return fail("That phone number doesn't look right.",phone);
+      if(pd && !ev && !(smsBox&&smsBox.checked)) return fail('Check the box so we can text you, or add your email instead.',smsBox);
+      if(ok && !ev) ok.innerHTML="You're on the Founding List &#x1F512; Watch your texts for a hello from us.";
       form.style.display='none'; ok && ok.classList.add('on');
     });
-    email.addEventListener('input',function(){email.style.borderColor='';});
+  });
+  /* every Join button lands on the signup fields in the buy box */
+  document.querySelectorAll('a[href="#join"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var f=document.getElementById('join'); if(!f) return;
+      e.preventDefault();
+      var target=(f.style.display==='none') ? (f.parentNode.querySelector('.js-wait-ok')||f) : f;
+      var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+      if(history.replaceState) history.replaceState(null,'','#join');
+      if(target===f && window.matchMedia && matchMedia('(pointer:fine)').matches){
+        setTimeout(function(){ var i=f.querySelector('input[type=email]'); i && i.focus({preventScroll:true}); },500);
+      }
+    });
   });
 })();
 </script>

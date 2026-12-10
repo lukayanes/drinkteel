@@ -100,12 +100,15 @@ section,#reserve{scroll-margin-top:88px}
 .nav-links a{font-weight:500;font-size:.88rem;text-decoration:none;color:var(--ink)}
 .nav-links a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
 .nav-right{display:flex;align-items:center;gap:10px}
-.nav-right .btn-lemon{padding:.74em 1.6em;font-size:.8rem}
+.nav-right .btn-lemon{padding:.74em 1.6em;font-size:.8rem;white-space:nowrap}
+.nav-social{display:none}
 .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
 .menu-btn span{display:block;width:22px;height:2px;background:var(--teal);margin:4px 0}
 .mobile-only{display:none}
-@media(max-width:860px){
+/* the long "get access to the wait list now" button needs the room: links fold into the menu below 1080px */
+@media(max-width:1080px){
   .nav{padding:8px 8px 8px 18px}
+  .nav-social{display:block}
   .menu-btn{display:block}
   .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;background:var(--card);border-radius:14px;box-shadow:0 6px 22px rgba(13,33,45,.14);padding:4px 22px 12px}
   .nav-links.open{display:flex}
@@ -114,7 +117,7 @@ section,#reserve{scroll-margin-top:88px}
   .nav-links a:hover{text-decoration:none}
   .mobile-only{display:block}
 }
-@media(max-width:480px){.nav-right .btn{display:none}}
+@media(max-width:620px){.nav-right .btn{display:none}}
 
 /* hero: full-bleed looping video behind one line of type and one button. Shorter than a full
    screen on purpose, so the product shows above the fold. The poster frame sits underneath as a
@@ -468,12 +471,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <a href="#routine">How to take it</a>
       <a href="#founders">Our story</a>
       <a href="#faq">FAQ</a>
-      <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" class="nav-social">Instagram</a>
+      <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener" class="nav-social">TikTok</a>
       <a href="#waitlist" class="mobile-only">Join the List</a>
     </div>
     <div class="nav-right">
-      <a href="#waitlist" class="btn btn-primary btn-lemon">Join the List</a>
+      <a href="#waitlist" class="btn btn-primary btn-lemon">Get access to the wait list now</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>

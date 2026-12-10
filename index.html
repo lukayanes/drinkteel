@@ -234,7 +234,17 @@ section{padding:clamp(64px,9vw,120px) 0}
 .steps p{color:rgba(243,235,211,.82);font-size:.95rem}
 .howto-note{margin-top:48px;max-width:640px;padding-left:20px;border-left:2px solid var(--lemon);font-size:1rem;color:rgba(243,235,211,.9)}
 .howto-note b{color:var(--cream)}
-@media(max-width:860px){.howto-pairs{grid-template-columns:1fr;gap:48px}}
+/* phones/tablets: one column, each photo sits right above the step it shows
+   (scoop photo -> 01, 02, 03 -> pour photo -> 04) */
+@media(max-width:860px){
+  .howto-pairs{display:flex;flex-direction:column;gap:0}
+  .pair,.pair .steps{display:contents}
+  .howto-pairs .ph-scoop{order:1}
+  .howto-pairs .s1{order:2}.howto-pairs .s2{order:3}.howto-pairs .s3{order:4}
+  .howto-pairs .ph-pour{order:5;margin-top:36px}
+  .howto-pairs .s4{order:6}
+  .howto-pairs li{margin-top:26px}
+}
 @media(max-width:520px){.steps{grid-template-columns:1fr;gap:22px}}
 
 /* founders (hidden until the real story + photo are in; preview with ?founders) */
@@ -569,17 +579,17 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <span class="caps">How to take it</span>
       <div class="howto-pairs">
         <div class="pair">
-          <figure><img src="assets/photos/scoop-30.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="816" height="544" loading="lazy"></figure>
+          <figure class="ph-scoop"><img src="assets/photos/scoop-30.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="816" height="544" loading="lazy"></figure>
           <ol class="steps">
-            <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. A pouch holds 30, so it lasts a month.</p></li>
-            <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
+            <li class="s1"><span class="n">01</span><h3>Scoop</h3><p>One level scoop. A pouch holds 30, so it lasts a month.</p></li>
+            <li class="s2"><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
           </ol>
         </div>
         <div class="pair">
-          <figure><img src="assets/photos/pour.jpg" alt="Pouring the shaken drink from a bottle into a glass of ice, with the teel. pouch on the counter" width="1200" height="801" loading="lazy"></figure>
+          <figure class="ph-pour"><img src="assets/photos/pour.jpg" alt="Pouring the shaken drink from a bottle into a glass of ice, with the teel. pouch on the counter" width="1200" height="801" loading="lazy"></figure>
           <ol class="steps" start="3">
-            <li><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
-            <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. First thing in the morning or after the gym, whichever you'll stick to.</p></li>
+            <li class="s3"><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
+            <li class="s4"><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. First thing in the morning or after the gym, whichever you'll stick to.</p></li>
           </ol>
         </div>
       </div>

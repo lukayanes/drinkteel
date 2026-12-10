@@ -123,17 +123,17 @@ section,#reserve{scroll-margin-top:88px}
 /* hero: full-bleed looping video behind one line of type and one button. Shorter than a full
    screen on purpose, so the product shows above the fold. The poster frame sits underneath as a
    background, and reduced-motion visitors only ever see the still. */
-.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(430px,60vh,600px);padding:104px 0 64px;
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,52vh,440px);padding:84px 0 34px;
   background:var(--deep-2) url("assets/video/hero-poster-3.jpg") center/cover no-repeat;text-align:center;color:#fff}
 .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
   linear-gradient(180deg,rgba(13,33,45,.40) 0%,rgba(13,33,45,.34) 55%,rgba(13,33,45,.55) 100%)}
 .hero-inner{display:flex;flex-direction:column;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.7rem,5.8vw,5rem);line-height:1.02;letter-spacing:-.01em;max-width:14ch;text-shadow:0 2px 24px rgba(13,33,45,.3)}
-.hero-cta{display:flex;justify-content:center;margin-top:30px}
+.hero h1{color:#fff;font-size:clamp(2.5rem,4.6vw,3.9rem);line-height:1.04;letter-spacing:-.01em;max-width:none;text-shadow:0 2px 24px rgba(13,33,45,.3)}
+.hero-cta{display:flex;justify-content:center;margin-top:24px}
 /* the 20%-off offer: one wording everywhere, never implying that joining alone earns it */
-.hero-note{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:rgba(13,33,45,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+.hero-note{margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:rgba(13,33,45,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   color:#fff;font-size:clamp(.95rem,1.25vw,1.06rem);font-weight:500;line-height:1.35;max-width:min(100%,860px);text-align:left}
 .hero-note svg{width:19px;height:19px;flex:0 0 auto;color:var(--lemon)}
 .hero-note b{font-weight:700}
@@ -144,7 +144,7 @@ section,#reserve{scroll-margin-top:88px}
 .perk svg{width:20px;height:20px;flex:0 0 auto;color:var(--teal);margin-top:1px}
 .perk b{font-weight:700}
 .perk strong{font-weight:800;color:var(--teal)}
-@media(max-width:700px){.hero{min-height:clamp(380px,54vh,460px);padding:92px 0 52px;background-image:url("assets/video/hero-poster-mobile-3.jpg")}}
+@media(max-width:700px){.hero{min-height:clamp(350px,48vh,410px);padding:80px 0 30px;background-image:url("assets/video/hero-poster-mobile-3.jpg")}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
 /* benefits strip: runs right to left where organised.co runs its press logos.
@@ -152,6 +152,10 @@ section,#reserve{scroll-margin-top:88px}
 .marquee{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
 .mq-track{display:flex;width:max-content;animation:mq 50s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
+.marquee-dark{background:var(--deep-2);border-bottom:none}
+.marquee-dark .mq-track{animation-duration:42s}
+.marquee-dark .mq-list li{color:var(--cream);font-size:1.2rem;gap:30px;padding:18px 0 18px 30px}
+.marquee-dark .mq-list li::after{box-shadow:none;width:6px;height:6px}
 .mq-list{display:flex;align-items:center;flex:0 0 auto;margin:0;padding:0;list-style:none}
 .mq-list li{display:flex;align-items:center;gap:34px;padding:22px 0 22px 34px;white-space:nowrap;font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:var(--teal)}
 .mq-list li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep);flex:0 0 auto}
@@ -160,13 +164,14 @@ section,#reserve{scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mq-list[aria-hidden]{display:none}}
 
 /* shared section bits */
-section{padding:clamp(64px,8vw,112px) 0}
-.sec-title{font-size:clamp(2rem,3.6vw,2.9rem)}
+section{padding:clamp(48px,5.5vw,72px) 0}
+.sec-title{font-size:clamp(1.8rem,2.7vw,2.35rem)}
+.sec-title.big{font-size:clamp(2.3rem,4.2vw,3.3rem);text-align:center}
 .sec-intro{margin-top:14px;font-size:1.02rem;max-width:56ch}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 
 /* product + pre-order: the first thing under the video, laid out like organised.co's product block */
-.product{padding:clamp(28px,4vw,52px) 0 clamp(64px,8vw,104px)}
+.product{padding:clamp(20px,2.4vw,28px) 0 clamp(48px,5.5vw,72px)}
 .prod-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,4.4vw,64px);align-items:start}
 .g-main{position:relative;aspect-ratio:1000/1094;background:var(--tile);border-radius:var(--r);overflow:hidden}
 .g-main img{display:block;width:100%;height:100%;object-fit:cover}
@@ -274,7 +279,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 }
 
 /* why men: copy on the left, the fiber-gap breakdown card on the right, three reasons below */
-.why{border-top:1px solid var(--line)}
+.why{}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .why-copy > p{margin-top:16px;font-size:1.02rem;max-width:48ch}
 .gap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 24px 0;overflow:hidden}
@@ -349,15 +354,15 @@ section{padding:clamp(64px,8vw,112px) 0}
 @media(max-width:520px){.month{grid-template-columns:1fr}.month .when{min-height:0;padding-top:28px}}
 
 /* founders */
-.founders{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.founders{}
 .founders-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:start}
 .f-photo{margin:0;position:sticky;top:96px;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tile)}
 .f-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .f-kicker{display:block;font-size:.9rem;font-weight:500;color:var(--muted);margin-bottom:10px}
-.f-copy h2{font-size:clamp(2.2rem,3.8vw,3rem);margin-bottom:20px}
+.f-copy h2{font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:18px}
 .f-copy p{max-width:56ch;margin-bottom:14px}
 .f-copy .f-lead{font-family:var(--serif);font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.35;color:var(--ink)}
-.f-symptoms{margin:24px 0 8px;background:var(--bg);border-radius:var(--r);padding:16px 22px 10px}
+.f-symptoms{margin:24px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px 10px}
 .f-label{display:block;font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:6px}
 .f-tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .f-tags li{padding:9px 0;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
@@ -366,7 +371,7 @@ section{padding:clamp(64px,8vw,112px) 0}
 .f-chapter h3{font-size:1.45rem;margin-bottom:8px}
 .f-copy .f-chapter p{margin:0}
 .f-hurdles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.f-hurdle{background:var(--bg);border-radius:12px;padding:16px 18px}
+.f-hurdle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .f-hurdle h4{font-size:1.15rem;margin-bottom:4px}
 .f-copy .f-hurdle p{margin:0;font-size:.9rem}
 .f-quote{margin:36px 0 0;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.3;color:var(--teal);max-width:28ch}
@@ -501,8 +506,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <a href="#top" aria-label="teel. home"><svg class="logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg></a>
     <div class="nav-links" id="navLinks">
       <a href="#product">Shop</a>
-      <a href="#why">Why men</a>
       <a href="#inside">What's in it</a>
+      <a href="#why">Why men</a>
       <a href="#routine">How to take it</a>
       <a href="#founders">Our story</a>
       <a href="#faq">FAQ</a>
@@ -683,36 +688,19 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </div>
   </section>
 
-  <!-- WHY MEN -->
-  <section class="why" id="why">
-    <div class="wrap">
-      <div class="why-grid">
-        <div class="why-copy">
-          <h2 class="sec-title">Most men get about half the fiber they need.</h2>
-          <p>Plenty of protein, not much fruit, vegetables or beans. That's how a lot of us eat, and it leaves a gap most guys never think about. One scoop of teel. puts a real dent in it.</p>
-        </div>
-        <div>
-          <div class="gap-card">
-            <div class="gap-row"><b>38g</b><p>Daily fiber target for men under 50. After 50 it's 30g.</p></div>
-            <div class="gap-row"><b>~18g</b><p>What the average American man actually eats in a day.</p></div>
-            <div class="gap-row you"><b>8g</b><p>In one scoop of teel. About thirty seconds a day.</p></div>
-          </div>
-          <p class="why-src">Fiber targets: National Academies, Dietary Reference Intakes. Average intake: USDA, What We Eat in America (NHANES).</p>
-        </div>
-      </div>
-      <div class="why-points">
-        <div><h3>Fits how you already eat</h3><p>One scoop in a shaker bottle covers fiber you'd otherwise skip, without changing what's on your plate.</p></div>
-        <div><h3>Nothing to talk yourself into</h3><p>No pills, no green powder, no fridge. It tastes like lemonade with a bit of ginger and takes about thirty seconds.</p></div>
-        <div><h3>The stuff guys don't bring up</h3><p>Bloating, irregularity, feeling heavy after a meal. A lot of men deal with it and few talk about it. Fiber and a probiotic are the basics most of us skip.</p></div>
-      </div>
+  <!-- THE NO LIST (dark strip, scrolls right to left) -->
+  <div class="marquee marquee-dark" role="region" aria-label="The no list">
+    <div class="mq-track">
+      <ul class="mq-list"><li>No stevia</li><li>No sugar alcohols</li><li>No artificial sweeteners</li><li>No fridge needed</li><li>No gritty sludge</li><li>No pills</li><li>No stevia</li><li>No sugar alcohols</li><li>No artificial sweeteners</li><li>No fridge needed</li><li>No gritty sludge</li><li>No pills</li></ul>
+      <ul class="mq-list" aria-hidden="true"><li>No stevia</li><li>No sugar alcohols</li><li>No artificial sweeteners</li><li>No fridge needed</li><li>No gritty sludge</li><li>No pills</li><li>No stevia</li><li>No sugar alcohols</li><li>No artificial sweeteners</li><li>No fridge needed</li><li>No gritty sludge</li><li>No pills</li></ul>
     </div>
-  </section>
+  </div>
 
   <!-- WHAT'S IN THE SCOOP -->
   <section id="inside">
     <div class="wrap">
       <div class="ing-top center">
-        <h2 class="sec-title">What's in the scoop</h2>
+        <h2 class="sec-title big">What's in the scoop</h2>
         <p class="sec-intro center">A short list where every ingredient has a job. Two of them do the work for your gut. The rest make it taste like something you'd want every day.</p>
       </div>
 
@@ -746,7 +734,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </article>
       </div>
 
-      <div class="no-list" aria-label="What's not in it"><b>The no list</b><span>Stevia</span><span>Sugar alcohols</span><span>Artificial sweeteners</span><span>Fridge</span></div>
 
       <details class="ing-full">
         <summary>Full ingredient list, as printed on the pouch<span class="ic"></span></summary>
@@ -755,10 +742,35 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </div>
   </section>
 
+  <!-- WHY MEN -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="why-copy">
+          <h2 class="sec-title">Most men get about half the fiber they need.</h2>
+          <p>Plenty of protein, not much fruit, vegetables or beans. That's how a lot of us eat, and it leaves a gap most guys never think about. One scoop of teel. puts a real dent in it.</p>
+        </div>
+        <div>
+          <div class="gap-card">
+            <div class="gap-row"><b>38g</b><p>Daily fiber target for men under 50. After 50 it's 30g.</p></div>
+            <div class="gap-row"><b>~18g</b><p>What the average American man actually eats in a day.</p></div>
+            <div class="gap-row you"><b>8g</b><p>In one scoop of teel. About thirty seconds a day.</p></div>
+          </div>
+          <p class="why-src">Fiber targets: National Academies, Dietary Reference Intakes. Average intake: USDA, What We Eat in America (NHANES).</p>
+        </div>
+      </div>
+      <div class="why-points">
+        <div><h3>Fits how you already eat</h3><p>One scoop in a shaker bottle covers fiber you'd otherwise skip, without changing what's on your plate.</p></div>
+        <div><h3>Nothing to talk yourself into</h3><p>No pills, no green powder, no fridge. It tastes like lemonade with a bit of ginger and takes about thirty seconds.</p></div>
+        <div><h3>The stuff guys don't bring up</h3><p>Bloating, irregularity, feeling heavy after a meal. A lot of men deal with it and few talk about it. Fiber and a probiotic are the basics most of us skip.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW TO TAKE IT -->
   <section class="routine" id="routine">
     <div class="wrap">
-      <h2 class="sec-title center">One scoop, once a day</h2>
+      <h2 class="sec-title big center">One scoop, once a day</h2>
       <p class="sec-intro center">Fourteen ounces of cold water and about thirty seconds. Here's the whole routine.</p>
       <ol class="ritual">
         <li>
@@ -922,8 +934,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Explore</h4>
         <a href="#product">Shop</a>
-        <a href="#why">Why men</a>
         <a href="#inside">What's in it</a>
+        <a href="#why">Why men</a>
         <a href="#routine">How to take it</a>
         <a href="#first-month">Your first month</a>
         <a href="#founders">Our story</a>

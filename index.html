@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. The gut health drink for men">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder story section (why the three founders made it), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: full-width looping hero video (scoop into water) behind centered type, pouch-facts band, a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), product photo and pre-order module wired to Shopify, a label-style ingredient panel, how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 [hidden]{display:none!important}
 .founders{background:var(--paper);border-bottom:1px solid var(--line-soft)}
 .founders h2 .dot{color:var(--lemon)}
-.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
 .f-photo{margin:0;position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--cream);border:1px solid var(--line-soft)}
 .f-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .f-photo .f-ph{display:none;position:absolute;inset:14px;border:1.5px dashed var(--line);border-radius:4px;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:.86rem;color:var(--ink-soft)}
@@ -237,8 +237,18 @@ section{padding:clamp(64px,9vw,120px) 0}
 .f-copy p{max-width:56ch;margin-bottom:16px}
 .f-copy .f-sign{margin-top:28px;font-weight:700;color:var(--teal)}
 .f-copy .f-sign span{display:block;font-weight:500;font-size:.88rem;color:var(--ink-soft)}
-.f-copy .todo{color:var(--ink-soft);font-style:italic}
-@media(max-width:860px){.founders-grid{grid-template-columns:1fr}}
+.f-photo{position:sticky;top:110px}
+.f-lead{font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:600;color:var(--ink);max-width:40ch}
+.f-symptoms{margin:22px 0 6px}
+.f-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.f-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.f-tags li{border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:.36em .95em;font-size:.84rem;font-weight:700;line-height:1.3}
+.f-chapter{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.f-chapter h3{font-size:1.12rem;margin-bottom:8px}
+.f-copy .f-chapter p{color:var(--ink-soft);margin:0}
+.f-quote{margin:32px 0 0;padding-left:20px;border-left:3px solid var(--lemon);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.25;letter-spacing:-.02em;color:var(--teal);max-width:30ch}
+.f-copy .f-note{margin-top:24px;color:var(--ink-soft)}
+@media(max-width:860px){.founders-grid{grid-template-columns:1fr}.f-photo{position:relative;top:auto}}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -548,10 +558,29 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="f-copy">
         <span class="caps">From the founders</span>
         <h2>Why we made teel<span class="dot">.</span></h2>
-        <p>For a long time, our guts ran our lives. Between the three of us it was diarrhea four or five times a day, constant bloating, IBS and acne that wouldn't clear up. Most days we felt sluggish and foggy, and nothing we tried fixed it.</p>
-        <p>Luka went to a GI and functional medicine doctor looking for answers. The plan was several thousand dollars of tests before anyone could tell him what was going on. That wasn't money we had, and we still wanted to do something about it.</p>
-        <p>So we started reading. The deeper we went, the more everything pointed back to gut health, and to how little of the basics most guys get, fiber especially. We couldn't find anything made for men that we'd actually want to drink every day, so we made it.</p>
-        <p>teel. isn't a cure and it doesn't replace a doctor. It's the starting point we wish we'd had: real fiber and a probiotic, once a day, in something that tastes good.</p>
+        <p class="f-lead">For a long time, our guts ran our lives. Nothing we tried fixed it.</p>
+        <div class="f-symptoms">
+          <span class="f-label">Between the three of us</span>
+          <ul class="f-tags">
+            <li>Diarrhea 4&ndash;5x a day</li>
+            <li>Bloating</li>
+            <li>IBS</li>
+            <li>Hemorrhoids</li>
+            <li>Acne</li>
+            <li>Feeling sluggish</li>
+            <li>Brain fog</li>
+          </ul>
+        </div>
+        <div class="f-chapter">
+          <h3>Several thousand dollars, just to start</h3>
+          <p>Luka went to a GI and functional medicine doctor looking for answers. The plan was several thousand dollars of tests before anyone could tell him what was going on. That wasn't money we had, and we still wanted to do something about it.</p>
+        </div>
+        <div class="f-chapter">
+          <h3>So we started reading</h3>
+          <p>The deeper we went, the more everything pointed back to gut health, and to how little of the basics most guys get, fiber especially.</p>
+        </div>
+        <blockquote class="f-quote">We couldn't find anything made for men that we'd actually want to drink every day, so we made it.</blockquote>
+        <p class="f-note">teel. isn't a cure and it doesn't replace a doctor. It's the starting point we wish we'd had: real fiber and a probiotic, once a day, in something that tastes good.</p>
         <p class="f-sign">Luka, [Name] and [Name]<span>Founders, teel.</span></p>
       </div>
     </div>

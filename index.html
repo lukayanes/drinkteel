@@ -227,11 +227,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .founders{background:var(--paper);border-bottom:1px solid var(--line-soft)}
 .founders h2 .dot{color:var(--lemon)}
 .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
-.f-photo{margin:0;position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--cream);border:1px solid var(--line-soft)}
+.f-photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--cream);border:1px solid var(--line-soft)}
 .f-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.f-photo .f-ph{display:none;position:absolute;inset:14px;border:1.5px dashed var(--line);border-radius:4px;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:.86rem;color:var(--ink-soft)}
-.f-photo.empty img{display:none}
-.f-photo.empty .f-ph{display:flex}
 .f-copy .caps{display:block;margin-bottom:16px}
 .f-copy h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:24px}
 .f-copy p{max-width:56ch;margin-bottom:16px}
@@ -547,13 +544,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </div>
   </section>
 
-  <!-- FOUNDERS: story from the founders (Dec 10 2026). Still to do: the other two names in .f-sign
-       and the group photo as assets/founders.jpg (the dashed box disappears once it exists). -->
+  <!-- FOUNDERS: story + group photo from the founders (Dec 10 2026). Still to do: the other two names in .f-sign. -->
   <section class="founders" id="founders">
     <div class="wrap founders-grid">
       <figure class="f-photo">
-        <img src="assets/founders.jpg" alt="The three founders of teel." width="1200" height="900" loading="lazy" onerror="this.parentNode.classList.add('empty')">
-        <span class="f-ph">Photo of the three of you goes here.<br>Save it as assets/founders.jpg (landscape works best).</span>
+        <img src="assets/founders.jpg" alt="The three founders of teel. standing together outside" width="1000" height="1250" loading="lazy">
       </figure>
       <div class="f-copy">
         <span class="caps">From the founders</span>

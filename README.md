@@ -139,12 +139,10 @@ it shows "opening soon," finish section 2.
 - Update the pre-order wording in `index.html` (announcement bar, cart-drawer note, the
   "How do pre-orders work?" FAQ) to normal buy copy.
 
-## 7. Finish the founder section
-The "Why we made teel." section is live with placeholder copy. To finish it:
-1. Save a photo of the three founders as `assets/founders.jpg` (landscape, about 1200×900).
-   The dashed placeholder box disappears on its own once the file exists.
-2. In `index.html`, find `id="founders"` and replace the three bracketed paragraphs and
-   `[Name], [Name] and [Name]` with the real text. Remove `class="todo"` from each paragraph.
+## 7. Founder section
+The "Why we made teel." section is live with the founders' story and group photo
+(`assets/founders.jpg`, 4:5 portrait). Still to fill in: the other two names in the signature
+(find `class="f-sign"` in `index.html`).
 
 ---
 

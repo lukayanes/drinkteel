@@ -31,3 +31,15 @@ window.TEEL_SHOPIFY = {
 
   apiVersion: "2024-10"
 };
+
+/* ============================================================
+   teel. wait list -> Google Sheet ("teel. wait list signups")
+   ------------------------------------------------------------
+   Paste the Apps Script Web app URL here (it ends in /exec).
+   Setup steps are at the top of google-sheet/Code.gs.
+   While this is blank, the forms show the thank-you message
+   but nothing is saved.
+   ============================================================ */
+window.TEEL_WAITLIST = {
+  url: ""
+};

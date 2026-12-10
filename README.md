@@ -171,3 +171,18 @@ the pouch pills and in `PACK` in the script; both must match Shopify.
 
 Brand palette: Teal `#1F6384` · Cream `#F3EBD3` · Lemon `#F2D43D` · Deep `#2A5674`.
 Fonts: Young Serif for headings (and the wordmark), Montserrat for body copy and buttons.
+
+## Wait list → Google Sheet
+
+Both signup forms (in the buy box and at the bottom of the page) send each signup to the
+Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
+
+- `google-sheet/Code.gs` is the script. Setup steps are at the top of that file: paste it into
+  the sheet (Extensions > Apps Script), Deploy > New deployment > Web app, Execute as: Me,
+  Who has access: Anyone, then copy the Web app URL (ends in `/exec`).
+- Put that URL in `assets/config.js` → `window.TEEL_WAITLIST.url`. While it's blank, the forms
+  still show the thank-you message but nothing is saved.
+- Each row: time, email, phone, text consent (Yes/No) and the exact consent wording shown,
+  which form, page, referrer, UTM source/medium/campaign, and device.
+- A hidden "company" field catches bots; those submissions are dropped.
+- Keep the sheet private. Anyone with the script URL can only add rows, not read them.

@@ -186,6 +186,12 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
   which form, page, referrer, UTM source/medium/campaign, and device.
 - A hidden "company" field catches bots; those submissions are dropped.
 - Keep the sheet private. Anyone with the script URL can only add rows, not read them.
+- **Shopify:** after saving the row, the script adds the person to Shopify as a customer tagged
+  `wait-list` and `founding-list` (email consent, plus text consent if they checked the box), or
+  tags the existing customer. The result goes in the sheet's Shopify column. It uses a Dev
+  Dashboard app (Customers read/write, installed on whd8ic-a4) through the client credentials
+  grant; its Client ID/secret live only in the script's Script Properties (SHOPIFY_STORE,
+  SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET). Run `testShopify` in the editor to check them.
 
 ## Privacy Policy and Terms
 

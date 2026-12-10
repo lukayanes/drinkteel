@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. The gut health drink for men">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share.jpg">
-<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: floating nav card over a full-width looping hero video (scoop into water) with a centered headline and one CTA, a right-to-left scrolling benefits strip, then straight into the product module modeled on organised.co (photo + per-scoop and label tiles; flavor and pouch pills, plan cards, CTA, detail accordions) wired to Shopify (30-serving pouch; founders pricing $30/$56/$81 vs regular $45 a pouch; subscribe & save marked coming soon), a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product landing page for teel., a lemon ginger gut-health drink mix positioned for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Follows the teel. brand guide: Montserrat type, cream field with a teal band like the pouch, lemon only for the logo period and bullets. Sections: floating nav card over a full-width looping hero video (scoop into water) with a centered headline and one CTA, a right-to-left scrolling benefits strip, then straight into the product module modeled on organised.co (photo + per-scoop and label tiles; flavor pill, a free wait-list card in place of pricing until launch: join free, 20% off for life when you order at launch; CTA to the signup form; detail accordions), a "why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -219,6 +219,19 @@ section{padding:clamp(64px,8vw,112px) 0}
 .product .btn-block{margin-top:8px;padding:1.15em 2em}
 .perk-buy{margin:16px 0 4px}
 .res-trust{margin-top:12px;text-align:center;font-size:.8rem;color:var(--muted)}
+/* wait-list card (in place of pricing until launch) */
+.pi-chip{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.pi-chip svg{width:16px;height:16px;flex:0 0 auto;color:var(--teal)}
+.wl-free{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--teal)}
+.wl-card .price-save{background:var(--lemon);color:var(--ink);font-weight:700;font-size:.74rem;white-space:nowrap}
+@media(max-width:420px){.wl-free{font-size:1.7rem}.wl-card .plan-name b{font-size:1.1rem}}
+.wl-card .price-per{font-size:.95rem;font-weight:600}
+.wl-perks-label{margin:16px 0 8px;font-size:.84rem;font-weight:600;color:var(--ink)}
+.wl-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wl-perks div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
+.wl-perks b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1;color:var(--teal)}
+.wl-perks span{display:block;margin-top:4px;font-size:.74rem;line-height:1.3;color:var(--muted)}
+.nav-right .cart-btn{display:none} /* nothing to buy until launch */
 
 .pi-acc{margin-top:28px;border-top:1px solid var(--line-2)}
 .pi-acc details{border-bottom:1px solid var(--line-2)}
@@ -519,7 +532,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="marquee" role="region" aria-label="What teel. does">
     <div class="mq-track">
       <ul class="mq-list">
-        <li>Order from Batch #1, lock in 20% off for life</li>
+        <li>Join free. Get 20% off for life when you order at launch.</li>
         <li>8g of prebiotic fiber a scoop</li>
         <li>Feeds the good bacteria in your gut</li>
         <li>Spore-based probiotic</li>
@@ -532,7 +545,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <li>Thirty seconds a day</li>
       </ul>
       <ul class="mq-list" aria-hidden="true">
-        <li>Order from Batch #1, lock in 20% off for life</li>
+        <li>Join free. Get 20% off for life when you order at launch.</li>
         <li>8g of prebiotic fiber a scoop</li>
         <li>Feeds the good bacteria in your gut</li>
         <li>Spore-based probiotic</li>
@@ -589,7 +602,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <h2>Lemon Ginger</h2>
         <p class="pi-proof">Gut health drink mix for men &middot; Batch #1 ships early next year</p>
         <p class="prod-desc">Eight grams of prebiotic fiber, a spore-based probiotic and five grams of cane sugar, in one scoop of cold water a day. It tastes like a lemonade with a bit of ginger, not like a supplement.</p>
-        <span class="pi-chip">Founders price: $30 a pouch (regular $45)</span>
+        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Join free &middot; 20% off for life when you order at launch</span>
         <ul class="pi-points">
           <li>Fiber from guar gum, acacia and XOS. Stays thin in water.</li>
           <li>A spore-based probiotic, <em>Bacillus coagulans</em>. No fridge needed.</li>
@@ -602,37 +615,30 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <span class="pill sel" data-static><i class="radio"></i>Lemon Ginger<small>&middot; more flavors soon</small></span>
           </div>
 
-          <p class="res-label" style="margin-top:20px">How many pouches?</p>
-          <div class="pill-row" id="qtyRow">
-            <button type="button" class="pill" data-qty="1" data-price="30" data-was="45"><i class="radio"></i>1 pouch</button>
-            <button type="button" class="pill sel" data-qty="2" data-price="56" data-was="90"><i class="radio"></i>2 pouches</button>
-            <button type="button" class="pill" data-qty="3" data-price="81" data-was="135"><span class="pill-tag">Best value</span><i class="radio"></i>3 pouches</button>
-          </div>
-          <p class="res-help">Each pouch is 30 servings, about a month at one scoop a day.</p>
-
-          <p class="res-label">How do you want it?</p>
-          <div class="plan sel">
+          <p class="res-label" style="margin-top:20px">Want in on Batch #1?</p>
+          <div class="plan sel wl-card">
             <div class="plan-top">
               <i class="radio"></i>
-              <div class="plan-name"><b>One-time order</b><span>Founders price</span></div>
-              <div class="plan-price"><span class="price-was" id="priceWas">$90</span><span class="price-now" id="priceNow">$56</span><br><span class="price-save" id="priceSave">Save $34</span></div>
+              <div class="plan-name"><b>Join the wait list</b><span>No card needed</span></div>
+              <div class="plan-price"><span class="wl-free">Free</span><br><span class="price-save">20% off for life</span></div>
             </div>
             <div class="plan-body">
-              <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
+              <p class="price-per">Join free. Get 20% off for life when you order at launch.</p>
               <ul class="plan-list">
-                <li>Founders pricing for now. The regular price is $45 a pouch.</li>
+                <li>First access to Batch #1, before anyone else</li>
+                <li>20% off every order, for life, when you order at launch</li>
+                <li>A behind-the-scenes look as it's made, about one email a week</li>
               </ul>
-            </div>
-          </div>
-          <div class="plan disabled" aria-disabled="true">
-            <div class="plan-top">
-              <i class="radio"></i>
-              <div class="plan-name"><b>Subscribe &amp; save</b><span>Coming soon</span></div>
+              <p class="wl-perks-label">Founding member perks</p>
+              <div class="wl-perks">
+                <div><b>Free</b><span>to join, no card needed</span></div>
+                <div><b>20% off</b><span>for life when you order at launch</span></div>
+                <div><b>First</b><span>access to Batch #1</span></div>
+              </div>
             </div>
           </div>
 
-          <p class="perk perk-buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Free to join.</b> Founding members who order from Batch #1 lock in <strong>20% off for life</strong>.</span></p>
-          <button type="button" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</button>
+          <a href="#waitlist" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</a>
           <p class="res-trust">Not on sale yet. Founding List members get first access when Batch #1 is ready.</p>
         </div>
 
@@ -863,7 +869,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </details>
         <details>
           <summary>How long does a pouch last?<span class="ic"></span></summary>
-          <div class="ans">Thirty servings, so about a month if you take it daily. Two or three pouches covers two or three months, at a lower price per pouch. Subscriptions are coming soon.</div>
+          <div class="ans">Thirty servings, so about a month if you take it daily.</div>
         </details>
         <details>
           <summary>How does the Founding List work?<span class="ic"></span></summary>
@@ -881,7 +887,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <p>Get first access to Batch #1 and a behind-the-scenes look as it's made. About one email a week. Free to join.</p>
       </div>
       <div>
-        <p class="perk perk-final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Free to join.</b> Founding members who order from Batch #1 lock in <strong>20% off for life</strong>.</span></p>
+        <p class="perk perk-final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></p>
         <form class="form" id="waitForm" novalidate>
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
           <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
@@ -946,7 +952,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
     <p class="cart-note">teel. isn't on sale yet. Join the Wait List to get first access to Batch #1.</p>
-    <p class="perk perk-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Free to join.</b> Founding members who order from Batch #1 lock in <strong>20% off for life</strong>.</span></p>
+    <p class="perk perk-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></p>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -955,9 +961,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <div class="buybar" id="buybar">
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-    <div class="bb-txt"><b>Free to join the wait list</b><br>Order from Batch #1, lock in 20% off for life</div>
-    <span class="bb-price" id="bbPrice">$56</span>
-    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn">Join the List</button>
+    <div class="bb-txt"><b>Join free.</b><br>Get 20% off for life when you order at launch.</div>
+    <a href="#waitlist" class="btn btn-primary btn-lemon" id="bbBtn">Join the List</a>
   </div>
 </div>
 
@@ -1048,8 +1053,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
 
   function preorder(){ addToCart(currentPack); }
-  var rbtn=document.getElementById('reserveBtn'); rbtn&&rbtn.addEventListener('click',preorder);
-  var bbtn=document.getElementById('bbBtn'); bbtn&&bbtn.addEventListener('click',preorder);
 
   var cco=document.getElementById('cartCheckout');
   cco && cco.addEventListener('click',function(){

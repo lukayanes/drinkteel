@@ -208,20 +208,18 @@ section{padding:clamp(64px,9vw,120px) 0}
 .howto{background:var(--teal);color:var(--cream)}
 .howto h2{color:var(--cream);font-size:clamp(2.4rem,5.6vw,4.6rem);letter-spacing:-.045em;line-height:1;max-width:15ch}
 .howto .caps{color:rgba(243,235,211,.72);margin-top:20px}
-.howto-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin:clamp(40px,5vw,60px) 0 0}
-.howto-photos figure{margin:0}
-.howto-photos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
-.howto-photos figcaption{margin-top:12px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,235,211,.72)}
-.howto-photos figcaption span{color:var(--lemon);margin-right:10px}
-@media(max-width:560px){.howto-photos{grid-template-columns:1fr}}
-.steps{list-style:none;margin:clamp(44px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+/* each photo sits on top of the two steps it shows: scoop -> 01-02, pour -> 03-04 */
+.howto-pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,40px);margin-top:clamp(40px,5vw,60px)}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .steps li{border-top:2px solid var(--hair-teal);padding-top:22px}
 .steps .n{display:block;font-size:.74rem;font-weight:700;letter-spacing:.18em;color:var(--lemon);margin-bottom:12px}
 .steps h3{color:var(--cream);font-size:1.3rem;margin-bottom:8px}
 .steps p{color:rgba(243,235,211,.82);font-size:.95rem}
 .howto-note{margin-top:48px;max-width:640px;padding-left:20px;border-left:2px solid var(--lemon);font-size:1rem;color:rgba(243,235,211,.9)}
 .howto-note b{color:var(--cream)}
-@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.howto-pairs{grid-template-columns:1fr;gap:48px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr;gap:22px}}
 
 /* founders (hidden until the real story + photo are in; preview with ?founders) */
@@ -519,22 +517,22 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap">
       <h2>One scoop, 14&nbsp;ounces of cold water, once a&nbsp;day.</h2>
       <span class="caps">How to take it</span>
-      <div class="howto-photos">
-        <figure>
-          <img src="assets/photos/scoop.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="1200" height="800" loading="lazy">
-          <figcaption><span>01</span>One level scoop</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/photos/pour.jpg" alt="Pouring the shaken drink from a bottle into a glass of ice, with the teel. pouch on the counter" width="1200" height="801" loading="lazy">
-          <figcaption><span>04</span>Shaken, then over ice</figcaption>
-        </figure>
+      <div class="howto-pairs">
+        <div class="pair">
+          <figure><img src="assets/photos/scoop.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="1200" height="800" loading="lazy"></figure>
+          <ol class="steps">
+            <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. That's about 21 grams.</p></li>
+            <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
+          </ol>
+        </div>
+        <div class="pair">
+          <figure><img src="assets/photos/pour.jpg" alt="Pouring the shaken drink from a bottle into a glass of ice, with the teel. pouch on the counter" width="1200" height="801" loading="lazy"></figure>
+          <ol class="steps" start="3">
+            <li><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
+            <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. First thing in the morning or after the gym, whichever you'll stick to.</p></li>
+          </ol>
+        </div>
       </div>
-      <ol class="steps">
-        <li><span class="n">01</span><h3>Scoop</h3><p>One level scoop. That's about 21 grams.</p></li>
-        <li><span class="n">02</span><h3>Shake</h3><p>Add it to 14 oz of cold water and shake it in a bottle, or stir hard.</p></li>
-        <li><span class="n">03</span><h3>Wait a minute</h3><p>Give it about a minute to settle before you drink it.</p></li>
-        <li><span class="n">04</span><h3>Pour over ice</h3><p>It's at its best cold. First thing in the morning or after the gym, whichever you'll stick to.</p></li>
-      </ol>
       <p class="howto-note"><b>New to fiber?</b> Start with half a scoop for the first week and drink a bit more water than usual while your gut gets used to it.</p>
     </div>
   </section>

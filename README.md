@@ -207,3 +207,17 @@ both signup buttons, and from the text-message consent wording. Both say "Effect
 2026"; update that date whenever the wording changes. They were drafted, not lawyer-reviewed:
 add the legal business name and mailing address, and decide on governing law, before launch.
 
+## Referrals ("5 buddies on the list = first pouch free")
+
+- After joining, the "You're in" window and cards show the person's link (drinkteel.com/?ref=CODE)
+  with "Copy your link" and "Share to story" (phone share sheet with a 1080x1920 story image the
+  page draws itself; the link is copied for Instagram's link sticker).
+- A visitor's ?ref= is remembered and sent with their signup. The script saves codes in the sheet
+  (columns Referral code / Referred by / Confirm token / Confirmed / Buddies confirmed) and tags
+  Shopify customers ref-CODE.
+- A referred buddy with a new email gets a "Confirm your email" message from the script (sent from
+  aubreyevans1721@gmail.com as "teel.", replies to hello@drinkteel.com). Its link opens
+  drinkteel.com/?confirm=TOKEN, which calls the script. Only confirmed buddies count.
+- Each confirmation updates the referrer's count and Shopify tags (referrer, referrals-N). At 5 they
+  get the free-pouch tag (Shopify segment "Free pouch earned (5 referrals)") and hello@drinkteel.com
+  gets an email. Rules are in terms.html#referrals.

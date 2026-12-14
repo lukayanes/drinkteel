@@ -249,8 +249,13 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .wl-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:340px){.wl-names{grid-template-columns:1fr}}
 .wl-or{justify-self:center;margin:-3px 0;font-size:.8rem;font-weight:600;line-height:1;color:var(--muted)}
-.wl-sms{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:var(--text);cursor:pointer}
-.wl-sms input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--teal)}
+/* text-consent box: never pre-checked (carriers reject pre-checked opt-ins), so it is made easy to see instead */
+.wl-sms{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:12px;background:#FFF5C4;border:1.5px solid var(--lemon);color:var(--text);cursor:pointer;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;transition:border-color .15s ease,background-color .15s ease}
+.wl-sms input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--teal);cursor:pointer}
+.wl-sms b{display:block;font-size:.95rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.wl-sms small{display:block;margin-top:5px;font-size:.76rem;line-height:1.45;color:var(--muted)}
+.wl-sms:has(input:checked){border-color:var(--teal);background:#FFF0A6}
+.wl-sms:has(input.bad){border-color:#B0412A}
 .wl-err{margin:0;font-size:.86rem;font-weight:600;color:#A23A24}
 .wl-err:empty{display:none}
 .wl-legal{margin:0;text-align:center;font-size:.78rem;color:var(--muted)}
@@ -261,8 +266,12 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .wl-form-dark .wl-f input{border-color:transparent;background:var(--card)}
 .wl-form-dark .wl-f input:focus{border-color:var(--lemon);box-shadow:none}
 .wl-form-dark .wl-or{color:rgba(243,235,211,.8)}
-.wl-form-dark .wl-sms{color:rgba(243,235,211,.9)}
+.wl-form-dark .wl-sms{background:rgba(242,212,61,.12);border-color:rgba(242,212,61,.6);color:rgba(243,235,211,.9)}
+.wl-form-dark .wl-sms b{color:var(--cream)}
+.wl-form-dark .wl-sms small{color:rgba(243,235,211,.8)}
 .wl-form-dark .wl-sms input{accent-color:var(--lemon)}
+.wl-form-dark .wl-sms:has(input:checked){border-color:var(--lemon);background:rgba(242,212,61,.2)}
+.wl-form-dark .wl-sms:has(input.bad){border-color:#FFB4A0}
 .wl-form-dark .wl-err{color:#FFD9CC}
 .product .wl-form .btn-block{margin-top:0}
 .nav-right .cart-btn{display:none} /* nothing to buy until launch */
@@ -786,7 +795,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
             <span class="wl-or">or</span>
             <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
-            <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+            <label class="wl-sms" hidden><input type="checkbox" name="sms"><span><b>Text me when Batch #1 drops.</b> <small>Plus early access and offers. By checking this box you agree to receive recurring automated marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</small></span></label>
             <p class="wl-err" role="alert" aria-live="polite"></p>
             <button type="submit" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</button>
             <p class="wl-legal">By joining, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
@@ -1029,7 +1038,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
           <span class="wl-or">or</span>
           <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
-          <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <label class="wl-sms" hidden><input type="checkbox" name="sms"><span><b>Text me when Batch #1 drops.</b> <small>Plus early access and offers. By checking this box you agree to receive recurring automated marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</small></span></label>
           <p class="wl-err" role="alert" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary btn-block">Join the Wait List</button>
           <p class="wl-legal">By joining, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
@@ -1326,8 +1335,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         err=form.querySelector('.wl-err'), btn=form.querySelector('button[type=submit]'), label=btn.textContent;
     function digits(v){return (v||'').replace(/\D/g,'');}
     function fail(msg,el){err.textContent=msg; if(el){el.classList.add('bad'); el.focus();} }
-    function clear(){err.textContent=''; [first,last,email,phone].forEach(function(i){i.classList.remove('bad');});}
+    function clear(){err.textContent=''; [first,last,email,phone,smsBox].forEach(function(i){ if(i) i.classList.remove('bad'); });}
     [first,last,email].forEach(function(i){ i.addEventListener('input',clear); });
+    if(smsBox) smsBox.addEventListener('change',clear);
     phone.addEventListener('input',function(){clear(); if(sms) sms.hidden=!digits(phone.value).length;});
     form.addEventListener('submit',function(e){
       e.preventDefault();

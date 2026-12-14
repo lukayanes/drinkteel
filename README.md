@@ -182,7 +182,8 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
   Who has access: Anyone, then copy the Web app URL (ends in `/exec`).
 - Put that URL in `assets/config.js` → `window.TEEL_WAITLIST.url`. While it's blank, the forms
   still show the thank-you message but nothing is saved.
-- Each row: time, email, phone, text consent (Yes/No) and the exact consent wording shown,
+- Each row: time, first name (required on the site), last name (optional), email, phone,
+  text consent (Yes/No) and the exact consent wording shown,
   which form, page, referrer, UTM source/medium/campaign, and device.
 - A hidden "company" field catches bots; those submissions are dropped.
 - Keep the sheet private. Anyone with the script URL can only add rows, not read them.

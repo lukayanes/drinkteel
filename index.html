@@ -1423,16 +1423,20 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     function img(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=no; i.src=src; }); }
     var sym=document.getElementById('wm'), svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4165.94 1751">'+sym.innerHTML.replace(/class="mark"/g,'fill="#F3EBD3"')+'</svg>';
     var fonts=document.fonts ? Promise.all(['400 96px "Young Serif"','500 40px Montserrat','800 40px Montserrat'].map(function(f){ return document.fonts.load(f); })) : Promise.resolve();
-    return Promise.all([img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)), img('assets/pouch-front.png'), fonts]).then(function(a){
+    return Promise.all([img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)), img('assets/photos/pouch-topdown-30.jpg'), fonts]).then(function(a){
       x.fillStyle='#1F6384'; x.fillRect(0,0,1080,1920);
-      x.drawImage(a[0],(1080-430)/2,170,430,430*1751/4165.94);
-      var ph=800, pw=ph*a[1].width/a[1].height; x.drawImage(a[1],(1080-pw)/2,430,pw,ph);
-      x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 92px "Young Serif", Georgia, serif'; x.fillText("I'm on the wait list.",540,1370);
+      x.drawImage(a[0],(1080-360)/2,120,360,360*1751/4165.94);
+      /* the main lemon photo from the site, as a big rounded card */
+      var pw=900, ph=Math.round(pw*a[1].height/a[1].width), px=90, py=320, r=44;
+      x.save(); x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+pw,py,px+pw,py+ph,r); x.arcTo(px+pw,py+ph,px,py+ph,r); x.arcTo(px,py+ph,px,py,r); x.arcTo(px,py,px+pw,py,r); x.closePath(); x.clip();
+      x.drawImage(a[1],px,py,pw,ph); x.restore();
+      var ty=py+ph+115;
+      x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 88px "Young Serif", Georgia, serif'; x.fillText("I'm on the wait list.",540,ty);
       x.font='500 40px Montserrat, Arial, sans-serif'; x.fillStyle='rgba(243,235,211,.88)';
-      x.fillText('Gut health drink for men.',540,1450); x.fillText('Batch #1 ships early next year.',540,1505);
-      x.fillStyle='#F2D43D'; var w=660,h=118,l=(1080-w)/2,t=1590; x.beginPath(); x.moveTo(l+h/2,t); x.arcTo(l+w,t,l+w,t+h,h/2); x.arcTo(l+w,t+h,l,t+h,h/2); x.arcTo(l,t+h,l,t,h/2); x.arcTo(l,t,l+w,t,h/2); x.fill();
+      x.fillText('Gut health drink for men.',540,ty+70); x.fillText('Batch #1 ships early next year.',540,ty+122);
+      x.fillStyle='#F2D43D'; var w=660,h=112,l=(1080-w)/2,t=ty+175; x.beginPath(); x.moveTo(l+h/2,t); x.arcTo(l+w,t,l+w,t+h,h/2); x.arcTo(l+w,t+h,l,t+h,h/2); x.arcTo(l,t+h,l,t,h/2); x.arcTo(l,t,l+w,t,h/2); x.fill();
       x.fillStyle='#1F6384'; x.font='800 40px Montserrat, Arial, sans-serif'; x.fillText('JOIN FREE WITH MY LINK',540,t+h/2+14);
-      x.fillStyle='rgba(243,235,211,.75)'; x.font='500 34px Montserrat, Arial, sans-serif'; x.fillText('drinkteel.com',540,1830);
+      x.fillStyle='rgba(243,235,211,.75)'; x.font='500 34px Montserrat, Arial, sans-serif'; x.fillText('drinkteel.com',540,1862);
       return new Promise(function(ok){ cv.toBlob(function(b){ ok(new File([b],'teel-wait-list.png',{type:'image/png'})); },'image/png'); });
     });
   }

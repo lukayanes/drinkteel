@@ -508,6 +508,62 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}.seal{display:none}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 
+/* phones: a calmer layout. Fewer framed boxes, nothing said twice on one screen,
+   and the two step-by-step rows (how to take it, first month) become swipeable card rows. */
+@media(max-width:560px){
+  section{padding:56px 0}
+  .product{padding:24px 0 56px}
+  /* buy box: the spec tables live in "What's in the scoop"; one flavor needs no picker;
+     the dark tiles already say Free / 20% off, so the card drops its badge */
+  .g-grid,.res-flavor,.pill-flavor,.wl-card .plan-price{display:none}
+  .prod-desc{margin:14px 0 18px}
+  .pi-points{margin:18px 0 30px}
+  .wl-card .plan-body{margin:14px 0 0;padding-top:14px}
+  .wl-perks span{font-size:.74rem}
+  .pi-acc{margin-top:32px}
+  /* bottom bar: logo + button only */
+  .buybar-in{padding:10px 16px}
+  .buybar .bb-logo{display:block;height:24px}
+  .buybar .bb-txt{display:none}
+  .buybar .btn-lemon{margin-left:auto;padding:.9em 1.8em}
+  /* ingredients: tighter tiles */
+  .bento{gap:10px}
+  .tile{padding:20px 22px}
+  .tile h3{font-size:1.3rem}
+  .tile-big{gap:18px}
+  .tile-big .big{font-size:4rem}
+  .tile-photo{min-height:210px}
+  /* why men: rows with hairlines instead of three boxed cards */
+  .why-points{gap:0;margin-top:36px;border-top:1px solid var(--line)}
+  .why-points > div{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+  .why-points h3{font-size:1.15rem;margin-bottom:2px}
+  /* how to take it + first month: swipe sideways instead of stacking */
+  .ritual,.month{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;
+    margin-left:-24px;margin-right:-24px;padding:0 24px 8px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ritual::-webkit-scrollbar,.month::-webkit-scrollbar{display:none}
+  .ritual{margin-top:28px}
+  .ritual li{flex:0 0 76%;scroll-snap-align:start}
+  .ritual li + li{margin-top:0}
+  .ritual figure{margin-bottom:14px;padding:8px;border-radius:16px}
+  .ritual h3{font-size:1.3rem}
+  .month li{flex:0 0 68%;scroll-snap-align:start}
+  .month .when{font-size:1.5rem;padding:18px 18px 14px}
+  .month .body{padding:14px 18px 18px}
+  .month h3{font-size:1.15rem}
+  .ritual-note{margin-top:24px}
+  /* founders: square photo, symptoms in two columns, hurdles as plain rows */
+  .f-photo{aspect-ratio:1/1}
+  .f-photo img{object-position:50% 22%}
+  .f-symptoms{padding:14px 16px 8px}
+  .f-tags{grid-template-columns:1fr 1fr;column-gap:16px}
+  .f-tags li{font-size:.9rem}
+  .f-tags li:nth-child(2){border-top:none}
+  .f-hurdles{gap:0;margin-top:10px;border-top:1px solid var(--line)}
+  .f-hurdle{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+  .f-hurdle h4{font-size:1.05rem;margin-bottom:2px}
+  .f-quote{margin-top:30px}
+}
+
 /* motion: one quiet entrance on the hero, plus the benefits strip */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .reveal{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
@@ -650,8 +706,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </ul>
 
         <div class="reserve" id="reserve">
-          <p class="res-label">Flavor</p>
-          <div class="pill-row">
+          <p class="res-label res-flavor">Flavor</p>
+          <div class="pill-row pill-flavor">
             <span class="pill sel" data-static><i class="radio"></i>Lemon Ginger<small>&middot; more flavors soon</small></span>
           </div>
 
@@ -669,8 +725,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
                 <div><b>First</b><span>access to Batch #1</span></div>
               </div>
             </div>
-          </div>
-
           </div>
 
           <form class="wl-form js-wait" id="join" data-form="buy box" novalidate>

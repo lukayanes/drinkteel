@@ -5,6 +5,7 @@
  *   1. adds it as a new row in the first tab of the sheet it's attached to
  *      ("teel. wait list signups"), and then
  *   2. adds the person to Shopify as a customer (first/last name, email, phone) tagged "wait-list" and "founding-list",
+ *      with their Instagram handle (if given) in the customer note and an "instagram" tag,
  *      with email marketing consent, and text marketing consent if they checked the box.
  *      If they're already a Shopify customer, it adds the tags to that customer instead.
  *      The result ("created", "updated", or an error) goes in the row's Shopify column.
@@ -30,9 +31,9 @@
  * The Shopify secret lives only in Script Properties, never in this file or on the site.
  */
 
-var HEADERS = ['Signed up', 'First name', 'Last name', 'Email', 'Phone', 'Text consent', 'Consent wording shown',
+var HEADERS = ['Signed up', 'First name', 'Last name', 'Email', 'Phone', 'Instagram', 'Text consent', 'Consent wording shown',
                'Form', 'Page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Device', 'Shopify'];
-var SHOPIFY_COLUMN = 15;
+var SHOPIFY_COLUMN = 16;
 var SHOPIFY_API_VERSION = '2026-04';
 var SHOPIFY_TAGS = ['wait-list', 'founding-list'];
 
@@ -49,7 +50,9 @@ function doPost(e) {
   var digits = phone.replace(/\D/g, '');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = '';
   if (digits.length < 8 || digits.length > 15) phone = '';
-  if (!email && !phone) return reply_(false);
+  var insta = clip_(p.instagram, 80).replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@+/, '').replace(/[\/?#].*$/, '');
+  insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? '@' + insta : '';
+  if (!email && !phone && !insta) return reply_(false);
 
   var texts = (p.sms === 'yes' && phone) ? 'Yes' : 'No';
 
@@ -65,6 +68,7 @@ function doPost(e) {
       safe_(last),
       safe_(email),
       phone ? "'" + phone : '',            // keep phone numbers as text, never as numbers
+      insta,
       texts,
       texts === 'Yes' ? safe_(clip_(p.consent_text, 600)) : '',
       safe_(clip_(p.form, 40)),
@@ -84,7 +88,7 @@ function doPost(e) {
   // 2) Then add or update the customer in Shopify, and note the result in the row.
   var result;
   try {
-    result = toShopify_(first, last, email, phone, texts === 'Yes');
+    result = toShopify_(first, last, email, phone, insta, texts === 'Yes');
   } catch (err) {
     result = 'error: ' + String((err && err.message) || err).slice(0, 200);
   }
@@ -108,7 +112,7 @@ function testShopify() {
 
 /* ---------- Shopify ---------- */
 
-function toShopify_(first, last, email, phone, textsOk) {
+function toShopify_(first, last, email, phone, insta, textsOk) {
   var s = shopifySettings_();
   if (!s) return 'off (no Shopify settings)';
 
@@ -117,7 +121,9 @@ function toShopify_(first, last, email, phone, textsOk) {
   var emailConsent = { marketingState: 'SUBSCRIBED', marketingOptInLevel: 'SINGLE_OPT_IN', consentUpdatedAt: now };
   var smsConsent = { marketingState: 'SUBSCRIBED', marketingOptInLevel: 'SINGLE_OPT_IN', consentUpdatedAt: now };
 
-  var input = { tags: SHOPIFY_TAGS };
+  var tags = insta ? SHOPIFY_TAGS.concat(['instagram']) : SHOPIFY_TAGS;
+  var input = { tags: tags };
+  if (insta) input.note = 'Instagram: ' + insta;
   if (first) input.firstName = first;
   if (last) input.lastName = last;
   if (email) { input.email = email; input.emailMarketingConsent = emailConsent; }
@@ -134,7 +140,7 @@ function toShopify_(first, last, email, phone, textsOk) {
     return 'error: ' + created.userErrors.map(function (u) { return u.message; }).join('; ');
   }
   gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }',
-    { id: id, tags: SHOPIFY_TAGS });
+    { id: id, tags: tags });
   if (first || last) {
     var names = { id: id };
     if (first) names.firstName = first;
@@ -231,6 +237,11 @@ function sheet_() {
   if (sheet.getRange(1, 2).getValue() !== 'First name') {
     sheet.insertColumnsAfter(1, 2);
     sheet.getRange(1, 2, 1, 2).setValues([['First name', 'Last name']]);
+  }
+  // Sheets made before Instagram was an option: add its column after "Phone" once.
+  if (sheet.getRange(1, 6).getValue() !== 'Instagram') {
+    sheet.insertColumnsAfter(5, 1);
+    sheet.getRange(1, 6).setValue('Instagram');
   }
   if (sheet.getRange(1, SHOPIFY_COLUMN).getValue() === '') {
     sheet.getRange(1, SHOPIFY_COLUMN).setValue('Shopify');

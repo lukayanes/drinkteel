@@ -181,9 +181,12 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
   the sheet (Extensions > Apps Script), Deploy > New deployment > Web app, Execute as: Me,
   Who has access: Anyone, then copy the Web app URL (ends in `/exec`).
 - Put that URL in `assets/config.js` → `window.TEEL_WAITLIST.url`. While it's blank, the forms
-  still show the thank-you message but nothing is saved.
-- Each row: time, first and last name (both required on the site), email, phone, Instagram
-  handle (people give at least one of the three), text consent (Yes/No) and the exact consent wording shown,
+  still show the confirmation but nothing is saved.
+- After a signup, a "You're in" window opens over the page (with the 20% reminder and the
+  Instagram + TikTok links: following along is the best way to keep getting updates), and both
+  signup spots turn into a "You're in" card with the same links.
+- Each row: time, first and last name (both required on the site), email and phone (people give
+  at least one; the Instagram column is left over from an earlier version of the form), text consent (Yes/No) and the exact consent wording shown,
   which form, page, referrer, UTM source/medium/campaign, and device.
 - A hidden "company" field catches bots; those submissions are dropped.
 - Keep the sheet private. Anyone with the script URL can only add rows, not read them.

@@ -511,6 +511,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 /* phones: a calmer layout. Fewer framed boxes, nothing said twice on one screen,
    and the two step-by-step rows (how to take it, first month) become swipeable card rows. */
 @media(max-width:560px){
+  .nav{transition:background-color .25s ease,box-shadow .25s ease}
+  .nav-shell:not(.solid):not(.menu-open) .nav{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav-shell:not(.solid):not(.menu-open) .menu-btn span{background:#fff}
   section{padding:56px 0}
   .product{padding:24px 0 56px}
   /* buy box: the spec tables live in "What's in the scoop"; one flavor needs no picker;
@@ -1164,14 +1167,28 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   /* mobile menu */
   var menuBtn=document.querySelector('.menu-btn'), navLinks=document.getElementById('navLinks');
   if(menuBtn&&navLinks){
+    var shell=document.querySelector('.nav-shell');
     menuBtn.addEventListener('click',function(){
       var open=navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open?'true':'false');
+      shell && shell.classList.toggle('menu-open',open);
     });
     navLinks.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click',function(){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});
+      a.addEventListener('click',function(){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');shell && shell.classList.remove('menu-open');});
     });
   }
+  /* phones: the nav is see-through over the video and turns solid once it would leave it */
+  (function(){
+    var shell=document.querySelector('.nav-shell'), heroEl=document.querySelector('.hero'), nav=document.querySelector('.nav');
+    if(!shell||!heroEl||!nav) return;
+    function update(){
+      var navBottom=nav.getBoundingClientRect().bottom, heroBottom=heroEl.getBoundingClientRect().bottom;
+      shell.classList.toggle('solid', heroBottom < navBottom + 8);
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  })();
 
   /* waitlist form */
   /* both signup forms (buy box + bottom section): first and last name required, plus an email,

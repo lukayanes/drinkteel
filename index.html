@@ -488,6 +488,18 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .jm-follow p{margin-top:6px;font-size:.95rem;line-height:1.5;text-wrap:balance}
 .jm .done-social{margin-top:18px}
 .jm .done-social .btn{flex:1 1 0;max-width:210px;padding:1em 1.4em}
+.jm-ig{width:100%;max-width:400px;margin:20px auto 0}
+.jm-ig:empty{display:none}
+.jm-ig iframe{display:block;width:100%;height:600px;border:0;border-radius:14px;background:#fff}
+@media(min-width:880px){
+  .jm-card.jm-has-ig{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;padding:48px;
+    grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". ig" "top ig" "follow ig" "social ig" ". ig"}
+  .jm-has-ig .jm-top{grid-area:top}
+  .jm-has-ig .jm-follow{grid-area:follow}
+  .jm-has-ig .done-social{grid-area:social}
+  .jm-has-ig .jm-ig{grid-area:ig;max-width:none;margin:0}
+  .jm-has-ig .jm-x{top:10px;right:10px;width:34px;height:34px}
+}
 html.jm-lock body{overflow:hidden} /* on body, not html: html overflow would break the sticky nav */
 @keyframes jm-fade{from{opacity:0}}
 @keyframes jm-fade-out{to{opacity:0}}
@@ -1129,15 +1141,19 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <div class="jm" id="joinedModal" hidden>
   <div class="jm-card" role="dialog" aria-modal="true" aria-labelledby="jmTitle" aria-describedby="jmLine" tabindex="-1">
     <button type="button" class="jm-x js-jm-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
-    <h2 id="jmTitle">You're in.</h2>
-    <p class="jm-line" id="jmLine">Watch your inbox for a hello from us.</p>
-    <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Get <strong>20% off for life</strong> when you order at launch.</span></p>
+    <div class="jm-top">
+      <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
+      <h2 id="jmTitle">You're in.</h2>
+      <p class="jm-line" id="jmLine">Watch your inbox for a hello from us.</p>
+      <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Get <strong>20% off for life</strong> when you order at launch.</span></p>
+    </div>
     <div class="jm-follow">
       <h3>Follow along the journey</h3>
       <p>It's the best way to keep getting updates.</p>
-      <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
     </div>
+    <!-- Instagram's own embed of this post (the code from its link), added only after someone joins -->
+    <div class="jm-ig" data-post="Dg792fAxnE-"></div>
+    <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
   </div>
 </div>
 
@@ -1297,8 +1313,31 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     if(!jm){ if(card) card.focus({preventScroll:true}); return; }
     clearTimeout(jmTimer); jmBack=card;
     jm.classList.remove('out'); jm.hidden=false; lockPage(true);
+    loadIg();
     jmCard.focus({preventScroll:true});
   }
+  /* the Instagram post in the window is Instagram's own embed. It loads only once someone has joined, so
+     other visitors never load anything from Instagram (see privacy.html). To feature another post, put the
+     code from its link (instagram.com/p/CODE/) in data-post on .jm-ig. */
+  var igBox=jm&&jm.querySelector('.jm-ig'), igFrame=null;
+  function loadIg(){
+    var code=igBox&&igBox.getAttribute('data-post');
+    if(!code||igFrame) return;
+    jmCard.classList.add('jm-has-ig');
+    igFrame=document.createElement('iframe');
+    igFrame.title='teel. on Instagram';
+    igFrame.setAttribute('scrolling','no');
+    igFrame.setAttribute('allowfullscreen','');
+    igBox.appendChild(igFrame); /* in place first, so its real width can be measured */
+    var w=igFrame.offsetWidth||326;
+    igFrame.style.height=Math.round(w*1.25+208)+'px'; /* Instagram's size at this width until its own height message arrives */
+    igFrame.src='https://www.instagram.com/p/'+encodeURIComponent(code)+'/embed/?cr=1&v=14&wp='+w;
+  }
+  window.addEventListener('message',function(e){
+    if(!igFrame||e.source!==igFrame.contentWindow||e.origin!=='https://www.instagram.com') return;
+    var d=e.data; if(typeof d==='string'){ try{ d=JSON.parse(d); }catch(err){ return; } }
+    if(d&&d.type==='MEASURE'&&d.details&&d.details.height>0) igFrame.style.height=Math.round(d.details.height)+'px';
+  });
   function closeJoined(){
     if(!jm||jm.hidden||jm.classList.contains('out')) return;
     jm.classList.add('out'); lockPage(false);
@@ -1310,7 +1349,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       if(jm.hidden) return;
       if(e.key==='Escape'){ e.preventDefault(); closeJoined(); }
       else if(e.key==='Tab'){
-        var f=[].slice.call(jm.querySelectorAll('a[href],button')), a=f[0], z=f[f.length-1], cur=document.activeElement;
+        var f=[].slice.call(jm.querySelectorAll('a[href],button,iframe')), a=f[0], z=f[f.length-1], cur=document.activeElement;
         if(f.indexOf(cur)<0){ e.preventDefault(); (e.shiftKey?z:a).focus(); }
         else if(e.shiftKey&&cur===a){ e.preventDefault(); z.focus(); }
         else if(!e.shiftKey&&cur===z){ e.preventDefault(); a.focus(); }

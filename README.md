@@ -185,6 +185,9 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
 - After a signup, a "You're in" window opens over the page (with the 20% reminder and the
   Instagram + TikTok links: following along is the best way to keep getting updates), and both
   signup spots turn into a "You're in" card with the same links.
+- The window also shows an Instagram post through Instagram's own embed, loaded only after someone
+  joins (privacy.html says so). To feature another post, put the code from its link
+  (instagram.com/p/CODE/) in `data-post` on `.jm-ig` in index.html. The post must stay public.
 - Each row: time, first and last name (both required on the site), email and phone (people give
   at least one; the Instagram column is left over from an earlier version of the form), text consent (Yes/No) and the exact consent wording shown,
   which form, page, referrer, UTM source/medium/campaign, and device.

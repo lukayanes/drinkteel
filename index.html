@@ -493,13 +493,28 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .jm-ig iframe{display:block;width:100%;height:600px;border:0;border-radius:14px;background:#fff}
 @media(min-width:880px){
   .jm-card.jm-has-ig{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;padding:48px;
-    grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". ig" "top ig" "follow ig" "social ig" ". ig"}
+    grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". ig" "top ig" "ref ig" "follow ig" "social ig" ". ig"}
+  .jm-has-ig .jm-ref{grid-area:ref}
   .jm-has-ig .jm-top{grid-area:top}
   .jm-has-ig .jm-follow{grid-area:follow}
   .jm-has-ig .done-social{grid-area:social}
   .jm-has-ig .jm-ig{grid-area:ig;max-width:none;margin:0}
   .jm-has-ig .jm-x{top:10px;right:10px;width:34px;height:34px}
 }
+/* referral box ("get 5 buddies, first pouch free") in the "you're in" window and cards */
+.ref{margin-top:22px;padding:18px 18px 16px;border-radius:16px;background:var(--deep-2);text-align:center}
+.wl-done .ref{background:rgba(243,235,211,.07)}
+.final .wl-done .ref{background:var(--deep-2)}
+.ref .ref-h{margin:0 auto;max-width:34ch;font-size:1rem;font-weight:700;line-height:1.4;color:var(--cream);text-wrap:balance}
+.ref .ref-link{margin:12px auto 0;max-width:none;padding:.6em 1em;border-radius:999px;background:rgba(243,235,211,.1);border:1px dashed rgba(243,235,211,.35);
+  font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--lemon);word-break:break-all}
+.ref-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ref-btns .btn{flex:1 1 0;min-width:140px;max-width:210px;padding:.95em 1.1em;font-size:.78rem}
+.ref-share{background:transparent;color:var(--cream);border:1.5px solid rgba(243,235,211,.55);border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.045em}
+.ref-share:hover{border-color:var(--cream);color:#fff}
+.ref .ref-fine{margin:10px auto 0;max-width:40ch;font-size:.72rem;line-height:1.45;color:rgba(243,235,211,.72);text-wrap:balance}
+.toast{position:fixed;left:50%;top:18px;z-index:300;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 20px;border-radius:14px;
+  background:var(--deep-2);color:var(--cream);font-weight:600;font-size:.95rem;box-shadow:0 14px 40px rgba(5,20,28,.35);animation:rise .4s ease both}
 html.jm-lock body{overflow:hidden} /* on body, not html: html overflow would break the sticky nav */
 @keyframes jm-fade{from{opacity:0}}
 @keyframes jm-fade-out{to{opacity:0}}
@@ -816,6 +831,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
             <h3 class="js-done-h">You're in.</h3>
             <p class="js-done-p">Watch your inbox for a hello from us.</p>
+            <div class="ref done-ref">
+              <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+              <p class="ref-link js-ref-url">drinkteel.com</p>
+              <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
+              <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+            </div>
             <div class="done-follow">
               <p><b>Follow along the journey.</b> It's the best way to keep getting updates.</p>
               <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
@@ -1060,6 +1081,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
           <h3 class="js-done-h">You're in.</h3>
           <p class="js-done-p">Watch your inbox for a hello from us.</p>
+          <div class="ref done-ref">
+            <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+            <p class="ref-link js-ref-url">drinkteel.com</p>
+            <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
+            <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+          </div>
           <div class="done-follow">
             <p><b>Follow along the journey.</b> It's the best way to keep getting updates.</p>
             <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
@@ -1147,6 +1174,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <p class="jm-line" id="jmLine">Watch your inbox for a hello from us.</p>
       <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Get <strong>20% off for life</strong> when you order at launch.</span></p>
     </div>
+    <div class="ref jm-ref">
+      <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+      <p class="ref-link js-ref-url">drinkteel.com</p>
+      <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
+      <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+    </div>
     <div class="jm-follow">
       <h3>Follow along the journey</h3>
       <p>It's the best way to keep getting updates.</p>
@@ -1156,6 +1189,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/config.js"></script>
 <script src="assets/shopify.js"></script>
@@ -1356,7 +1391,70 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       }
     });
   }
-  function showJoined(name,where,form){
+  /* referrals: each signup gets a code (drinkteel.com/?ref=CODE); a visitor's ?ref= is kept and sent
+     with their signup. Buddies confirm their email from the script's email (drinkteel.com/?confirm=TOKEN). */
+  var REF_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789', REF_RE=/^[A-HJ-NP-Z2-9]{6}$/, myLink='', storyFile=null;
+  function keep(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function kept(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function newCode(){ var c='', a=new Uint32Array(6); (window.crypto||{}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function(_,i){a[i]=Math.random()*1e9;});
+    for(var i=0;i<6;i++) c+=REF_ABC[a[i]%REF_ABC.length]; return c; }
+  function toast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.hidden=false;
+    clearTimeout(toast.t); toast.t=setTimeout(function(){ t.hidden=true; },6000); }
+  (function(){
+    var q=new URLSearchParams(location.search), r=(q.get('ref')||'').toUpperCase(), c=q.get('confirm')||'', url=((window.TEEL_WAITLIST||{}).url||'').trim();
+    if(REF_RE.test(r)) keep('teel_ref',r);
+    if(/^[a-f0-9]{32}$/.test(c) && url){
+      fetch(url+'?confirm='+c).then(function(res){ return res.json(); }).then(function(d){
+        toast(d && d.ok ? "You're confirmed. Thanks for joining teel." : "That confirm link didn't work. Email hello@drinkteel.com and we'll sort it out.");
+      }).catch(function(){ toast("We couldn't confirm that just now. Try the link again in a minute."); });
+    }
+    if(q.has('confirm') && history.replaceState){ q.delete('confirm'); var rest=q.toString(); history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash); }
+  })();
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function(ok,no){ var t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select(); try{ document.execCommand('copy') ? ok() : no(); }catch(e){ no(e); } t.remove(); });
+  }
+  function flash(btn,msg){ var was=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',was); btn.textContent=msg;
+    clearTimeout(btn._t); btn._t=setTimeout(function(){ btn.textContent=was; },2400); }
+  /* the story image: 1080x1920, teal like the pouch band, wordmark + pouch + one line */
+  function makeStory(){
+    var cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; var x=cv.getContext('2d');
+    function img(src){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=no; i.src=src; }); }
+    var sym=document.getElementById('wm'), svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4165.94 1751">'+sym.innerHTML.replace(/class="mark"/g,'fill="#F3EBD3"')+'</svg>';
+    var fonts=document.fonts ? Promise.all(['400 96px "Young Serif"','500 40px Montserrat','800 40px Montserrat'].map(function(f){ return document.fonts.load(f); })) : Promise.resolve();
+    return Promise.all([img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)), img('assets/pouch-front.png'), fonts]).then(function(a){
+      x.fillStyle='#1F6384'; x.fillRect(0,0,1080,1920);
+      x.drawImage(a[0],(1080-430)/2,170,430,430*1751/4165.94);
+      var ph=800, pw=ph*a[1].width/a[1].height; x.drawImage(a[1],(1080-pw)/2,430,pw,ph);
+      x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 92px "Young Serif", Georgia, serif'; x.fillText("I'm on the wait list.",540,1370);
+      x.font='500 40px Montserrat, Arial, sans-serif'; x.fillStyle='rgba(243,235,211,.88)';
+      x.fillText('Gut health drink for men.',540,1450); x.fillText('Batch #1 ships early next year.',540,1505);
+      x.fillStyle='#F2D43D'; var w=660,h=118,l=(1080-w)/2,t=1590; x.beginPath(); x.moveTo(l+h/2,t); x.arcTo(l+w,t,l+w,t+h,h/2); x.arcTo(l+w,t+h,l,t+h,h/2); x.arcTo(l,t+h,l,t,h/2); x.arcTo(l,t,l+w,t,h/2); x.fill();
+      x.fillStyle='#1F6384'; x.font='800 40px Montserrat, Arial, sans-serif'; x.fillText('JOIN FREE WITH MY LINK',540,t+h/2+14);
+      x.fillStyle='rgba(243,235,211,.75)'; x.font='500 34px Montserrat, Arial, sans-serif'; x.fillText('drinkteel.com',540,1830);
+      return new Promise(function(ok){ cv.toBlob(function(b){ ok(new File([b],'teel-wait-list.png',{type:'image/png'})); },'image/png'); });
+    });
+  }
+  function setReferral(code){
+    if(!REF_RE.test(code)) return;
+    myLink='https://drinkteel.com/?ref='+code; keep('teel_mycode',code);
+    document.querySelectorAll('.js-ref-url').forEach(function(el){ el.textContent='drinkteel.com/?ref='+code; });
+    makeStory().then(function(f){ storyFile=f; }).catch(function(){});
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.js-ref-copy, .js-ref-share'); if(!b||!myLink) return;
+    if(b.classList.contains('js-ref-copy')){ copyText(myLink).then(function(){ flash(b,'Copied!'); },function(){ flash(b,'Copy failed'); }); return; }
+    /* Share to story: phones get the share sheet (pick Instagram > Story); the link is copied for the link sticker */
+    copyText(myLink).catch(function(){});
+    if(storyFile && navigator.canShare && navigator.canShare({files:[storyFile]})){
+      navigator.share({files:[storyFile]}).then(function(){ toast('Your link is copied. Add it to your story with the link sticker.'); }).catch(function(){});
+    } else if(storyFile){
+      var a=document.createElement('a'); a.href=URL.createObjectURL(storyFile); a.download='teel-wait-list.png'; document.body.appendChild(a); a.click(); a.remove();
+      toast('Story image saved and your link copied. Post it and add the link sticker.');
+    } else { flash(b,'Link copied'); }
+  });
+  function showJoined(name,where,form,code){
     var title="You're in, "+name+".", line="Watch your "+where+" for a hello from us.";
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
@@ -1364,6 +1462,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       ok.classList.add('on'); ok.parentNode.classList.add('wl-joined');
     });
     document.body.classList.add('has-joined');
+    setReferral(code);
     if(jm){ document.getElementById('jmTitle').textContent=title; document.getElementById('jmLine').textContent=line; }
     openJoined(form.parentNode.querySelector('.js-wait-ok'));
   }
@@ -1392,9 +1491,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       if(pd && !phoneOk) return fail("That phone number doesn't look right.",phone);
       var texts=!!(pd && smsBox && smsBox.checked);
       if(pd && !ev && !texts) return fail('Check the box so we can text you, or add your email instead.',smsBox);
+      var myCode=newCode(), by=kept('teel_ref'); if(by===myCode||!REF_RE.test(by)) by='';
       function done(){
         btn.disabled=false; btn.textContent=label;
-        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), ev?'inbox':'texts', form);
+        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), ev?'inbox':'texts', form, myCode);
       }
       /* save it to the Google Sheet (assets/config.js -> TEEL_WAITLIST.url) */
       var url=((window.TEEL_WAITLIST||{}).url||'').trim();
@@ -1407,6 +1507,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         form:form.getAttribute('data-form')||'', page:location.origin+location.pathname,
         referrer:document.referrer||'', utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'',
         utm_campaign:q.get('utm_campaign')||'', ua:navigator.userAgent,
+        ref_code:myCode, referred_by:by,
         company:(form.querySelector('input[name=company]')||{}).value||''
       });
       fetch(url,{method:'POST',mode:'no-cors',body:data}).then(done).catch(function(){

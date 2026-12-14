@@ -11,6 +11,15 @@
  *      The result ("created", "updated", or an error) goes in the row's Shopify column.
  * The sheet row is always saved first, so a Shopify problem never loses a signup.
  *
+ * Referrals ("get 5 buddies on the list, first pouch free"):
+ *   Every signup gets a referral code from the site (drinkteel.com/?ref=CODE), saved in the sheet and as a
+ *   "ref-CODE" tag in Shopify. A buddy who joins through someone's link, with a new email, gets a
+ *   "confirm your email" message from this script. The link in it opens drinkteel.com/?confirm=TOKEN,
+ *   which calls this script (doGet). Only confirmed buddies count. Each confirmation updates the
+ *   referrer's "Buddies confirmed" cell and Shopify tags ("referrer", "referrals-N"); at 5 the referrer
+ *   is tagged "free-pouch" (one per person) and hello@drinkteel.com gets a heads-up email.
+ *   Sending the confirm email needs Gmail permission: approve it when you deploy.
+ *
  * First-time setup:
  *   1. Open the sheet, then Extensions > Apps Script.
  *   2. Replace everything in Code.gs with this file and click Save.
@@ -32,8 +41,14 @@
  */
 
 var HEADERS = ['Signed up', 'First name', 'Last name', 'Email', 'Phone', 'Instagram', 'Text consent', 'Consent wording shown',
-               'Form', 'Page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Device', 'Shopify'];
+               'Form', 'Page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Device', 'Shopify',
+               'Referral code', 'Referred by', 'Confirm token', 'Confirmed', 'Buddies confirmed'];
 var SHOPIFY_COLUMN = 16;
+// Referral columns (17-21)
+var COL = { email: 4, phone: 5, first: 2, code: 17, by: 18, token: 19, confirmed: 20, buddies: 21 };
+var FREE_AT = 5;
+var SITE = 'https://drinkteel.com/';
+var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 var SHOPIFY_API_VERSION = '2026-04';
 var SHOPIFY_TAGS = ['wait-list', 'founding-list'];
 
@@ -55,13 +70,28 @@ function doPost(e) {
   if (!email && !phone && !insta) return reply_(false);
 
   var texts = (p.sms === 'yes' && phone) ? 'Yes' : 'No';
+  var code = clip_(p.ref_code, 6).toUpperCase();
+  if (!CODE_RE.test(code)) code = '';
+  var by = clip_(p.referred_by, 6).toUpperCase();
+  if (!CODE_RE.test(by) || by === code) by = '';
 
   // 1) Save the row first, so nothing is lost if Shopify has a problem.
-  var sheet, row;
+  var sheet, row, token = '', referrer = null;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     sheet = sheet_();
+    var data = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues() : [];
+    if (code && data.some(function (r) { return r[COL.code - 1] === code; })) code = '';   // already taken
+    if (by) {
+      referrer = data.filter(function (r) { return r[COL.code - 1] === by; })[0] || null;
+      var seen = email && data.some(function (r) { return String(r[COL.email - 1]).toLowerCase() === email; });
+      var self = referrer && ((email && String(referrer[COL.email - 1]).toLowerCase() === email) ||
+                              (digits && String(referrer[COL.phone - 1]).replace(/\D/g, '') === digits));
+      if (!referrer || self) by = '';
+      // A buddy counts only with a new email (not already on the list), once he confirms it.
+      if (by && email && !seen) token = Utilities.getUuid().replace(/-/g, '');
+    }
     sheet.appendRow([
       new Date(),
       safe_(first),
@@ -78,7 +108,8 @@ function doPost(e) {
       safe_(clip_(p.utm_medium, 100)),
       safe_(clip_(p.utm_campaign, 100)),
       safe_(clip_(p.ua, 300)),
-      'sending...'
+      'sending...',
+      code, by, token, '', ''
     ]);
     row = sheet.getLastRow();
   } finally {
@@ -88,18 +119,91 @@ function doPost(e) {
   // 2) Then add or update the customer in Shopify, and note the result in the row.
   var result;
   try {
-    result = toShopify_(first, last, email, phone, insta, texts === 'Yes');
+    result = toShopify_(first, last, email, phone, insta, texts === 'Yes', code);
   } catch (err) {
     result = 'error: ' + String((err && err.message) || err).slice(0, 200);
   }
   try { sheet.getRange(row, SHOPIFY_COLUMN).setValue(result); } catch (err) {}
 
+  // 3) Referred buddy with a new email: ask him to confirm it, so the referral counts.
+  if (token) {
+    try { sendConfirm_(email, first, String(referrer[COL.first - 1] || ''), token); }
+    catch (err) { try { sheet.getRange(row, COL.confirmed).setValue('email error: ' + String(err.message || err).slice(0, 120)); } catch (e2) {} }
+  }
+
   return reply_(true, result);
 }
 
-// Opening the Web app URL in a browser shows this, which is an easy way to check it's live.
-function doGet() {
-  return ContentService.createTextOutput('teel. wait list is connected.');
+// drinkteel.com/?confirm=TOKEN calls this with the token from the confirm email.
+// Opening the Web app URL with nothing after it shows a short "connected" message.
+function doGet(e) {
+  var t = clip_((e && e.parameter && e.parameter.confirm) || '', 64);
+  if (!t) return ContentService.createTextOutput('teel. wait list is connected.');
+  return json_(confirm_(t));
+}
+
+function confirm_(t) {
+  if (!/^[a-f0-9]{32}$/.test(t)) return { ok: false, status: 'unknown' };
+  var sheet, rows, i, by, buddies = 0, refRow = -1;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    sheet = sheet_();
+    if (sheet.getLastRow() < 2) return { ok: false, status: 'unknown' };
+    rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
+    for (i = 0; i < rows.length; i++) if (rows[i][COL.token - 1] === t) break;
+    if (i === rows.length) return { ok: false, status: 'unknown' };
+    if (rows[i][COL.confirmed - 1] instanceof Date) return { ok: true, status: 'already' };
+    sheet.getRange(i + 2, COL.confirmed).setValue(new Date());
+    rows[i][COL.confirmed - 1] = new Date();
+    by = rows[i][COL.by - 1];
+    rows.forEach(function (r, k) {
+      if (r[COL.by - 1] === by && r[COL.confirmed - 1] instanceof Date) buddies++;
+      if (r[COL.code - 1] === by) refRow = k;
+    });
+    if (refRow >= 0) sheet.getRange(refRow + 2, COL.buddies).setValue(buddies);
+  } finally {
+    lock.releaseLock();
+  }
+  if (refRow >= 0) {
+    var r = rows[refRow];
+    try { rewardShopify_(String(r[COL.email - 1]), String(r[COL.phone - 1]), buddies); } catch (err) {}
+    if (buddies === FREE_AT) {
+      try {
+        MailApp.sendEmail({ to: 'hello@drinkteel.com', name: 'teel. wait list',
+          subject: 'Free pouch earned: ' + [r[COL.first - 1], r[2]].join(' ').trim(),
+          body: [r[COL.first - 1], r[2]].join(' ').trim() + ' (' + (r[COL.email - 1] || r[COL.phone - 1]) + ', code ' + by +
+                ') now has ' + FREE_AT + ' confirmed buddies and is tagged "free-pouch" in Shopify.' });
+      } catch (err) {}
+    }
+  }
+  return { ok: true, status: 'confirmed' };
+}
+
+function sendConfirm_(email, first, refFirst, t) {
+  var link = SITE + '?confirm=' + t;
+  var who = refFirst ? esc_(refFirst) + ' invited you to' : 'You joined';
+  var html =
+    '<div style="background:#F0E6D0;padding:28px 12px;font-family:Futura,\'Trebuchet MS\',Arial,sans-serif;color:#36464F">' +
+    '<div style="max-width:520px;margin:0 auto;background:#FBF6EA;border-radius:16px;overflow:hidden">' +
+    '<div style="background:#1F6384;padding:22px;text-align:center"><span style="font-family:Georgia,serif;font-size:34px;color:#F3EBD3">teel<span style="color:#F2D43D">.</span></span></div>' +
+    '<div style="padding:30px 28px;text-align:center;font-size:16px;line-height:1.55">' +
+    '<p style="margin:0 0 10px;font-size:22px;color:#1F6384">Confirm your email' + (first ? ', ' + esc_(first) : '') + '.</p>' +
+    '<p style="margin:0 0 22px">' + who + ' the teel. wait list. Tap below so it counts.</p>' +
+    '<a href="' + link + '" style="display:inline-block;background:#F2D43D;color:#1F6384;font-weight:bold;text-decoration:none;padding:14px 30px;border-radius:999px">Confirm my email</a>' +
+    '<p style="margin:22px 0 0;font-size:13px;color:#56646B">Didn\'t sign up? Ignore this email.</p></div>' +
+    '<div style="background:#173A4C;color:#F3EBD3;padding:16px;text-align:center;font-size:12px">Teel Nutrition LLC &middot; 260 1st Ave S, Ste 200 #120, St. Petersburg, FL 33701</div>' +
+    '</div></div>';
+  MailApp.sendEmail({
+    to: email, name: 'teel.', replyTo: 'hello@drinkteel.com',
+    subject: 'Confirm your email for teel.',
+    body: 'Confirm your email for the teel. wait list: ' + link,
+    htmlBody: html
+  });
+}
+
+function esc_(v) {
+  return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
 }
 
 // Run this once from the editor after adding the Shopify script properties.
@@ -112,7 +216,7 @@ function testShopify() {
 
 /* ---------- Shopify ---------- */
 
-function toShopify_(first, last, email, phone, insta, textsOk) {
+function toShopify_(first, last, email, phone, insta, textsOk, code) {
   var s = shopifySettings_();
   if (!s) return 'off (no Shopify settings)';
 
@@ -121,7 +225,8 @@ function toShopify_(first, last, email, phone, insta, textsOk) {
   var emailConsent = { marketingState: 'SUBSCRIBED', marketingOptInLevel: 'SINGLE_OPT_IN', consentUpdatedAt: now };
   var smsConsent = { marketingState: 'SUBSCRIBED', marketingOptInLevel: 'SINGLE_OPT_IN', consentUpdatedAt: now };
 
-  var tags = insta ? SHOPIFY_TAGS.concat(['instagram']) : SHOPIFY_TAGS;
+  var tags = insta ? SHOPIFY_TAGS.concat(['instagram']) : SHOPIFY_TAGS.slice();
+  if (code) tags.push('ref-' + code);
   var input = { tags: tags };
   if (insta) input.note = 'Instagram: ' + insta;
   if (first) input.firstName = first;
@@ -163,6 +268,22 @@ function toShopify_(first, last, email, phone, insta, textsOk) {
       { i: { customerId: id, smsMarketingConsent: smsConsent } });
   }
   return 'updated (already a customer)';
+}
+
+// Referrer's Shopify tags: "referrer", "referrals-N" (old count removed), and "free-pouch" at 5.
+function rewardShopify_(email, phone, n) {
+  var s = shopifySettings_();
+  if (!s) return;
+  var e164 = phone ? e164_(phone.replace(/^'/, '')) : '';
+  var id = findCustomer_(s, email ? 'email:' + email : '') || findCustomer_(s, e164 ? 'phone:' + e164 : '');
+  if (!id) return;
+  var add = ['referrer', 'referrals-' + n];
+  if (n >= FREE_AT) add.push('free-pouch');
+  gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }', { id: id, tags: add });
+  if (n > 1) {
+    gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsRemove(id: $id, tags: $tags) { userErrors { message } } }',
+      { id: id, tags: ['referrals-' + (n - 1)] });
+  }
 }
 
 function findCustomer_(s, query) {
@@ -246,6 +367,9 @@ function sheet_() {
   if (sheet.getRange(1, SHOPIFY_COLUMN).getValue() === '') {
     sheet.getRange(1, SHOPIFY_COLUMN).setValue('Shopify');
   }
+  if (sheet.getRange(1, COL.code).getValue() !== 'Referral code') {
+    sheet.getRange(1, COL.code, 1, 5).setValues([HEADERS.slice(COL.code - 1)]);
+  }
   return sheet;
 }
 
@@ -260,6 +384,10 @@ function safe_(value) {
 
 function parse_(text) {
   try { return JSON.parse(text || '{}'); } catch (err) { return {}; }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function reply_(ok, shopify) {

@@ -247,7 +247,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .wl-form .wl-f input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,99,132,.14)}
 .wl-form input.bad{border-color:#B0412A}
 .wl-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.wl-names{grid-template-columns:1fr}} /* side by side cuts off "Last name (optional)" on phones */
+@media(max-width:340px){.wl-names{grid-template-columns:1fr}}
 .wl-or{justify-self:center;margin:-3px 0;font-size:.8rem;font-weight:600;line-height:1;color:var(--muted)}
 .wl-sms{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:var(--text);cursor:pointer}
 .wl-sms input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--teal)}
@@ -679,10 +679,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
           <form class="wl-form js-wait" id="join" data-form="buy box" novalidate>
             <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-            <div class="wl-names"><label class="wl-f"><span class="sr">First name</span><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" maxlength="60"></label><label class="wl-f"><span class="sr">Last name (optional)</span><input type="text" name="last_name" placeholder="Last name (optional)" autocomplete="family-name" maxlength="60"></label></div>
+            <div class="wl-names"><label class="wl-f"><span class="sr">First name</span><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" maxlength="60"></label><label class="wl-f"><span class="sr">Last name</span><input type="text" name="last_name" placeholder="Last name" autocomplete="family-name" maxlength="60"></label></div>
             <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
             <span class="wl-or">or</span>
             <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
+            <span class="wl-or">or</span>
+            <label class="wl-f"><span class="sr">Instagram handle</span><input type="text" name="instagram" placeholder="Instagram @handle" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80"></label>
             <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
             <p class="wl-err" role="alert" aria-live="polite"></p>
             <button type="submit" class="btn btn-lemon btn-block" id="reserveBtn">Join the Wait List</button>
@@ -947,10 +949,12 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <p class="perk perk-final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></p>
         <form class="wl-form wl-form-dark js-wait" id="waitForm" data-form="bottom of page" novalidate>
           <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          <div class="wl-names"><label class="wl-f"><span class="sr">First name</span><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" maxlength="60"></label><label class="wl-f"><span class="sr">Last name (optional)</span><input type="text" name="last_name" placeholder="Last name (optional)" autocomplete="family-name" maxlength="60"></label></div>
+          <div class="wl-names"><label class="wl-f"><span class="sr">First name</span><input type="text" name="first_name" placeholder="First name" autocomplete="given-name" maxlength="60"></label><label class="wl-f"><span class="sr">Last name</span><input type="text" name="last_name" placeholder="Last name" autocomplete="family-name" maxlength="60"></label></div>
           <label class="wl-f"><span class="sr">Email address</span><input type="email" name="email" placeholder="Email address" autocomplete="email"></label>
           <span class="wl-or">or</span>
           <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
+          <span class="wl-or">or</span>
+          <label class="wl-f"><span class="sr">Instagram handle</span><input type="text" name="instagram" placeholder="Instagram @handle" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80"></label>
           <label class="wl-sms" hidden><input type="checkbox" name="sms"><span>Text me big updates. By checking this box you agree to receive recurring marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <p class="wl-err" role="alert" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary btn-block">Join the Wait List</button>
@@ -1153,30 +1157,36 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   }
 
   /* waitlist form */
-  /* both signup forms (buy box + bottom section): first name required, last name optional,
-     email or phone (one required); each signup goes to the Google Sheet + Shopify script */
+  /* both signup forms (buy box + bottom section): first and last name required, plus an email,
+     phone number or Instagram handle (one is enough); each signup goes to the Google Sheet + Shopify script */
   document.querySelectorAll('form.js-wait').forEach(function(form){
     var first=form.querySelector('input[name=first_name]'), last=form.querySelector('input[name=last_name]'),
         email=form.querySelector('input[type=email]'), phone=form.querySelector('input[type=tel]'),
+        ig=form.querySelector('input[name=instagram]'),
         sms=form.querySelector('.wl-sms'), smsBox=sms&&sms.querySelector('input'),
         err=form.querySelector('.wl-err'), ok=form.parentNode.querySelector('.js-wait-ok');
     function digits(v){return (v||'').replace(/\D/g,'');}
     function fail(msg,el){err.textContent=msg; if(el){el.classList.add('bad'); el.focus();} }
-    function clear(){err.textContent=''; [first,last,email,phone].forEach(function(i){i.classList.remove('bad');});}
-    first.addEventListener('input',clear); last.addEventListener('input',clear); email.addEventListener('input',clear);
+    function handle(v){ return (v||'').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[\/?#].*$/,''); }
+    function clear(){err.textContent=''; [first,last,email,phone,ig].forEach(function(i){i.classList.remove('bad');});}
+    [first,last,email,ig].forEach(function(i){ i.addEventListener('input',clear); });
     phone.addEventListener('input',function(){clear(); if(sms) sms.hidden=!digits(phone.value).length;});
     form.addEventListener('submit',function(e){
       e.preventDefault(); clear();
       var fv=(first.value||'').trim().replace(/\s+/g,' '), lv=(last.value||'').trim().replace(/\s+/g,' ');
-      var ev=(email.value||'').trim(), pv=(phone.value||'').trim(), pd=digits(pv);
+      var ev=(email.value||'').trim(), pv=(phone.value||'').trim(), pd=digits(pv), iv=handle(ig.value);
       if(!fv) return fail('Add your first name.',first);
-      if(!ev && !pd) return fail('Add your email or your phone number.',email);
+      if(!lv) return fail('Add your last name.',last);
+      if(!ev && !pd && !iv) return fail('Add your email, phone number or Instagram.',email);
       if(ev && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)) return fail("That email doesn't look right.",email);
       var phoneOk = pv.charAt(0)==='+' ? (pd.length>=8 && pd.length<=15) : (pd.length===10 || (pd.length===11 && pd.charAt(0)==='1'));
       if(pd && !phoneOk) return fail("That phone number doesn't look right.",phone);
-      if(pd && !ev && !(smsBox&&smsBox.checked)) return fail('Check the box so we can text you, or add your email instead.',smsBox);
+      if(iv && !/^[A-Za-z0-9._]{1,30}$/.test(iv)) return fail("That Instagram handle doesn't look right.",ig);
+      var texts=!!(pd && smsBox && smsBox.checked);
+      if(pd && !ev && !iv && !texts) return fail('Check the box so we can text you, or add your email or Instagram instead.',smsBox);
       function done(){
-        if(ok) ok.textContent="You're on the Founding List, "+fv+" 🔒 Watch your "+(ev?"inbox":"texts")+" for a hello from us.";
+        var where = ev ? "inbox" : texts ? "texts" : iv ? "Instagram DMs" : "texts";
+        if(ok) ok.textContent="You're on the Founding List, "+fv+" 🔒 Watch your "+where+" for a hello from us.";
         form.style.display='none'; ok && ok.classList.add('on');
       }
       /* save it to the Google Sheet (assets/config.js -> TEEL_WAITLIST.url) */
@@ -1185,8 +1195,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var btn=form.querySelector('button[type=submit]'), label=btn.textContent, q=new URLSearchParams(location.search);
       btn.disabled=true; btn.textContent='Joining...';
       var data=new URLSearchParams({
-        first_name:fv, last_name:lv, email:ev, phone:pd?pv:'', sms:(pd&&smsBox&&smsBox.checked)?'yes':'no',
-        consent_text:(sms&&smsBox&&smsBox.checked)?sms.textContent.replace(/\s+/g,' ').trim():'',
+        first_name:fv, last_name:lv, email:ev, phone:pd?pv:'', instagram:iv?'@'+iv:'', sms:texts?'yes':'no',
+        consent_text:texts?sms.textContent.replace(/\s+/g,' ').trim():'',
         form:form.getAttribute('data-form')||'', page:location.origin+location.pathname,
         referrer:document.referrer||'', utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'',
         utm_campaign:q.get('utm_campaign')||'', ua:navigator.userAgent,

@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg">
 <title>teel. Gut health drink for men, Lemon Ginger</title>
-<meta name="description" content="teel. is a gut health drink mix made for men: 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar in one lemon ginger scoop a day. Preorders for Batch #1 are open.">
+<meta name="description" content="teel. is a gut health drink mix made for men: 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders open soon.">
 <!-- Open Graph / social share (link previews, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="teel.">
-<meta property="og:title" content="teel. Preorder Batch #1">
-<meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber, a probiotic and 5g of cane sugar in one lemon ginger scoop a day. Preorders for Batch #1 are open.">
+<meta property="og:title" content="teel. Preorders open soon">
+<meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber, a probiotic and 5g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders open soon.">
 <meta property="og:url" content="https://drinkteel.com/">
-<meta property="og:image" content="https://drinkteel.com/assets/social-share-3.jpg">
-<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-3.jpg">
+<meta property="og:image" content="https://drinkteel.com/assets/social-share-4.jpg">
+<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
-<meta property="og:image:alt" content="A teel. Lemon Ginger pouch with lemons, ginger and a glass of teel. The gut health drink for men. Preorder Batch #1.">
+<meta property="og:image:alt" content="A teel. Lemon Ginger pouch with lemons, ginger and a glass of teel. The gut health drink for men. Preorders open soon.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="teel. Preorder Batch #1">
+<meta name="twitter:title" content="teel. Preorders open soon">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
-<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-3.jpg">
+<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-4.jpg">
 <meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Batch #1 preorders at $30, $56 and $81 for 1, 2 and 3 pouches through Shopify checkout, with referral rewards at 1, 5 and 15 buddies who preorder."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,6 +498,7 @@ details .ans{padding:0 0 22px;max-width:66ch}
 /* referral box (1, 5 and 15 buddy rewards, link, live progress) in the "you're in" window and cards */
 .ref{margin-top:22px;padding:18px 18px 16px;border-radius:16px;background:var(--deep-2);text-align:center}
 .jm-plain .jm-ref,.jm-plain .jm-perk{display:none} /* signed up for updates only: no rewards link */
+body:not(.pre-open) .cart-btn{display:none}
 .buy-ref{margin-top:26px}
 .plan-list{line-height:1.45}
 .ref .ref-h{margin:0 auto;max-width:34ch;font-size:1rem;font-weight:700;line-height:1.4;color:var(--cream);text-wrap:balance}
@@ -680,7 +681,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 </svg>
 
 <div class="announce">
-  <b>Batch #1 preorders are open</b><span class="hide-sm"> <span class="sep">&middot;</span> Ships <span class="js-ships">early next year</span></span>
+  <b data-open="Batch #1 preorders are open">Batch #1 preorders open soon</b><span class="hide-sm"> <span class="sep">&middot;</span> Ships <span class="js-ships">early next year</span></span>
 </div>
 
 <div class="nav-shell">
@@ -695,10 +696,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <a href="#faq">FAQ</a>
       <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" class="nav-social">Instagram</a>
       <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener" class="nav-social">TikTok</a>
-      <a href="#reserve" class="mobile-only">Preorder</a>
+      <a href="#updates" class="mobile-only" data-open="Preorder" data-open-href="#reserve">Get notified</a>
     </div>
     <div class="nav-right">
-      <a href="#reserve" class="btn btn-primary btn-lemon">Preorder</a>
+      <a href="#updates" class="btn btn-primary btn-lemon" data-open="Preorder" data-open-href="#reserve">Get notified</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -716,9 +717,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap hero-inner">
       <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
       <div class="hero-cta reveal d2">
-        <a href="#reserve" class="btn btn-lemon">Preorder Batch #1<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#updates" class="btn btn-lemon" data-open-href="#reserve"><span data-open="Preorder Batch #1">Get notified</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>$30 a pouch.</b> Preorders lock in <strong>20% off for life</strong>.</span></p>
+      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>20% off for life</strong>.</span></p>
     </div>
   </section>
 
@@ -820,20 +821,20 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <div class="plan-body">
               <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
               <ul class="plan-list">
-                <li>You pay today. It ships <span class="js-ships">early next year</span>.</li>
+                <li>You pay when you order. It ships <span class="js-ships">early next year</span>.</li>
                 <li>Price goes to $45 a pouch after preorders.</li>
                 <li>You lock in 20% off every order after this one.</li>
               </ul>
             </div>
           </div>
 
-          <button type="button" class="btn btn-lemon btn-block" id="reserveBtn">Preorder now</button>
-          <p class="res-trust">Secure checkout by Shopify</p>
+          <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Tell me when preorders open</button>
+          <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
           <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
           <div class="ref buy-ref">
             <p class="ref-h">Bring your buddies. Earn your rewards.</p>
-            <p class="ref-sub">Preorder and we'll email you your own link. Every buddy who preorders through it counts toward:</p>
+            <p class="ref-sub">When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:</p>
             <ul class="ref-tiers">
               <li data-at="1"><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
               <li data-at="5"><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> A free pouch with your Batch #1 order</span></li>
@@ -854,7 +855,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           </details>
           <details>
             <summary><b>How the preorder works</b><span class="ic"></span></summary>
-            <div class="ans">You pay today and your pouches ship <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. If we run late, we'll email you and you can cancel for a full refund.</div>
+            <div class="ans">You pay when you order and your pouches ship <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. If we run late, we'll email you and you can cancel for a full refund.</div>
           </details>
         </div>
       </div>
@@ -1048,7 +1049,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </details>
         <details>
           <summary>How does the preorder work?<span class="ic"></span></summary>
-          <div class="ans">You pay today and Batch #1 ships <span class="js-ships">early next year</span>. If we run late, we'll email you and you can cancel for a full refund.</div>
+          <div class="ans">You pay when you order and Batch #1 ships <span class="js-ships">early next year</span>. If we run late, we'll email you and you can cancel for a full refund.</div>
         </details>
         <details>
           <summary>What does 20% off for life mean?<span class="ic"></span></summary>
@@ -1062,8 +1063,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <section class="final" id="updates">
     <div class="wrap final-grid">
       <div>
-        <h2>Not ready yet?</h2>
-        <p>Get updates on Batch #1. About one email a week.</p>
+        <h2 data-open="Not ready yet?">Be first to preorder.</h2>
+        <p data-open="Get updates on Batch #1. About one email a week.">We'll tell you when Batch #1 preorders open. About one email a week.</p>
       </div>
       <div>
         <form class="wl-form wl-form-dark js-wait" id="waitForm" data-form="bottom of page" novalidate>
@@ -1074,14 +1075,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
           <label class="wl-sms" hidden><input type="checkbox" name="sms"><span><b>Text me when Batch #1 drops.</b> <small>Plus early access and offers. By checking this box you agree to receive recurring automated marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</small></span></label>
           <p class="wl-err" role="alert" aria-live="polite"></p>
-          <button type="submit" class="btn btn-primary btn-block">Keep me posted</button>
+          <button type="submit" class="btn btn-primary btn-block" data-open="Keep me posted">Tell me when preorders open</button>
           <p class="wl-legal">By signing up, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         </form>
         <p class="form-note">Unsubscribe anytime.</p>
         <div class="wl-done js-wait-ok" tabindex="-1">
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
           <h3 class="js-done-h">You're in.</h3>
-          <p class="js-done-p">We'll keep you posted on Batch #1.</p>
+          <p class="js-done-p">We'll tell you when Batch #1 preorders open.</p>
           <div class="done-follow">
             <p><b>Follow @drinkteel</b> for the Batch #1 drop and behind-the-scenes updates.</p>
             <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
@@ -1111,7 +1112,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Connect</h4>
-        <a href="#reserve">Preorder</a>
+        <a href="#updates" data-open="Preorder" data-open-href="#reserve">Get notified</a>
         <div class="foot-social">
           <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" aria-label="teel. on Instagram (@drinkteel)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.75-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg>
@@ -1156,7 +1157,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">early next year</span></div>
     <span class="bb-price" id="bbPrice">$56</span>
-    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn">Preorder</button>
+    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Get notified</button>
   </div>
 </div>
 
@@ -1167,7 +1168,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="jm-top">
       <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
       <h2 id="jmTitle">You're in.</h2>
-      <p class="jm-line" id="jmLine">We'll keep you posted on Batch #1.</p>
+      <p class="jm-line" id="jmLine">We'll tell you when Batch #1 preorders open.</p>
       <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Preorders lock in <strong>20% off for life</strong>.</span></p>
     </div>
     <div class="ref jm-ref">
@@ -1195,8 +1196,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js"></script>
-<script src="assets/shopify.js"></script>
+<script src="assets/config.js?v=20261216"></script>
+<script src="assets/shopify.js?v=20261216"></script>
 <script>
 (function(){
   /* hero video: never animate for reduced-motion visitors */
@@ -1281,7 +1282,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   overlay && overlay.addEventListener('click',closeCart);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
 
-  function preorder(){ addToCart(currentPack); }
+  /* preorders on/off: TEEL_PREORDER.open in assets/config.js. While it's off, the preorder buttons go to the
+     "tell me when preorders open" signup and nothing can be added to the cart. */
+  var open=(window.TEEL_PREORDER||{}).open===true;
+  if(open){
+    document.body.classList.add('pre-open');
+    document.querySelectorAll('[data-open]').forEach(function(el){ el.textContent=el.getAttribute('data-open'); });
+    document.querySelectorAll('[data-open-href]').forEach(function(el){ el.setAttribute('href',el.getAttribute('data-open-href')); });
+  }
+  function preorder(){
+    if(open) return addToCart(currentPack);
+    document.getElementById('updates').scrollIntoView({behavior:'smooth',block:'start'});
+  }
   ['reserveBtn','bbBtn'].forEach(function(id){ var b=document.getElementById(id); b&&b.addEventListener('click',preorder); });
   /* ship date: one setting in assets/config.js (TEEL_PREORDER.ships), shown everywhere on the page */
   var ships=((window.TEEL_PREORDER||{}).ships||'').trim();
@@ -1290,7 +1302,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   var cco=document.getElementById('cartCheckout');
   cco && cco.addEventListener('click',function(){
     var items=bestBreakdown(cartQty).lines;
-    if(!items.length)return;
+    if(!open||!items.length)return;
     if(window.TeelShop&&TeelShop.checkoutLines){
       /* the order carries the buyer's own referral code and whose link they came from (Shopify Flow tags them from it) */
       var mine=kept('teel_mycode'), by=kept('teel_ref');
@@ -1482,6 +1494,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   }
   (function(){
     var mine=document.querySelector('.js-mine'), code=kept('teel_mycode'), q=new URLSearchParams(location.search), asked=(q.get('my')||'').toUpperCase();
+    if(!open) return;
     if(mine && REF_RE.test(code)){ mine.hidden=false; mine.querySelector('.js-mine-btn').addEventListener('click',function(){ showMine(code); }); }
     if(REF_RE.test(asked)) showMine(asked);
   })();
@@ -1498,7 +1511,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     } else { flash(b,'Link copied'); }
   });
   function showJoined(name,form){
-    var title="You're in, "+name+".", line="We'll keep you posted on Batch #1.";
+    var title="You're in, "+name+".", line=open?"We'll keep you posted on Batch #1.":"We'll tell you when Batch #1 preorders open.";
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
       ok.querySelector('.js-done-p').textContent=line;
@@ -1533,6 +1546,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       if(pd && !phoneOk) return fail("That phone number doesn't look right.",phone);
       var texts=!!(pd && smsBox && smsBox.checked);
       if(pd && !ev && !texts) return fail('Check the box so we can text you, or add your email instead.',smsBox);
+      /* until preorders open, links shared from the free wait list still earn credit for buddies who sign up */
+      var myCode=open?'':newCode(), by=open?'':kept('teel_ref'); if(!REF_RE.test(by)) by='';
       function done(){
         btn.disabled=false; btn.textContent=label;
         showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), form);
@@ -1548,6 +1563,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         form:form.getAttribute('data-form')||'', page:location.origin+location.pathname,
         referrer:document.referrer||'', utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'',
         utm_campaign:q.get('utm_campaign')||'', ua:navigator.userAgent,
+        ref_code:myCode, referred_by:by,
         company:(form.querySelector('input[name=company]')||{}).value||''
       });
       fetch(url,{method:'POST',mode:'no-cors',body:data}).then(done).catch(function(){

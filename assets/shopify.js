@@ -59,6 +59,7 @@
     // Called by the cart drawer with the full set of lines:
     //   [{ key: "1"|"2"|"3", quantity: n }, ...]
     checkoutLines: function (items, info) {
+      if ((window.TEEL_PREORDER || {}).open !== true) { window.location.hash = "#updates"; return; }
       items = (items || []).filter(function (it) { return it && it.quantity > 0; });
       if (!items.length) return;
       var ready = cfg.domain && cfg.storefrontToken && cfg.variants &&

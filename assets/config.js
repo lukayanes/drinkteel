@@ -35,12 +35,18 @@ window.TEEL_SHOPIFY = {
 /* ============================================================
    teel. preorders
    ------------------------------------------------------------
+   open: false = nobody can order from the site; the buttons go to
+   the "tell me when preorders open" signup. Before setting it to
+   true, also turn "Sell when out of stock" back on for all three
+   packs in Shopify, and do the README's Preorders list.
+
    ships: when Batch #1 ships, worded to follow "Ships". Shown
    everywhere on the page and at checkout. Use a real date the
    copacker has confirmed, e.g. "by April 15, 2027". Change it
    in terms.html too.
    ============================================================ */
 window.TEEL_PREORDER = {
+  open: false,
   ships: "early next year"
 };
 

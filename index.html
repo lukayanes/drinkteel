@@ -1459,7 +1459,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     } else { flash(b,'Link copied'); }
   });
   function showJoined(name,where,form,code){
-    var title="You're in, "+name+".", line="Watch your "+where+" for a hello from us.";
+    var title="You're in, "+name+".", line=where==='texts'?"We'll text you when Batch #1 drops.":"Watch your inbox for a hello from us.";
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
       ok.querySelector('.js-done-p').textContent=line;

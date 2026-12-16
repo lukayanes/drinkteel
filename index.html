@@ -191,13 +191,10 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .prod-info h2{font-size:clamp(2.3rem,3.6vw,3rem)}
 .pi-proof{margin-top:8px;font-size:.9rem;color:var(--muted)}
 .prod-desc{max-width:52ch;margin:16px 0 18px;font-size:1rem;color:var(--text)}
-.pi-chip{display:inline-flex;align-items:center;gap:9px;background:var(--deep-2);border:none;border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:500;line-height:1.35;color:#fff}
+.pi-chip{margin-bottom:26px;display:inline-flex;align-items:center;gap:9px;background:var(--deep-2);border:none;border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:500;line-height:1.35;color:#fff}
 .pi-chip b{font-weight:700}
 .pi-chip strong{color:var(--lemon);font-weight:800;white-space:nowrap}
 @media(max-width:520px){.pi-chip{border-radius:14px;padding:10px 14px;font-size:.88rem}}
-.pi-points{list-style:none;margin:18px 0 28px;padding:0}
-.pi-points li{position:relative;padding:4px 0 4px 26px;font-size:.93rem;line-height:1.45;color:var(--ink)}
-.pi-points li::before{content:"\2192";position:absolute;left:2px;top:3px;color:var(--teal)}
 
 .res-label{font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:10px}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -604,7 +601,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
      the dark tiles already say Free / 20% off, so the card drops its badge */
   .g-grid,.res-flavor,.pill-flavor,.wl-card .plan-price{display:none}
   .prod-desc{margin:14px 0 18px}
-  .pi-points{margin:18px 0 30px}
   .wl-card .plan-body{margin:14px 0 0;padding-top:14px}
   .wl-perks span{font-size:.74rem}
   .pi-acc{margin-top:32px}
@@ -788,11 +784,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <p class="pi-proof">Gut health drink mix for men &middot; Batch #1 ships early next year</p>
         <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
         <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Join free.</b> Get <strong>20% off for life</strong> when you order at launch.</span></span>
-        <ul class="pi-points">
-          <li>Thin, never gritty</li>
-          <li>No fridge, no pills</li>
-          <li>Thirty seconds a day</li>
-        </ul>
 
         <div class="reserve" id="reserve">
           <p class="res-label res-flavor">Flavor</p>

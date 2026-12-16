@@ -10,6 +10,7 @@
  *      If they're already a Shopify customer, it adds the tags to that customer instead.
  *      The result ("created", "updated", or an error) goes in the row's Shopify column.
  * The sheet row is always saved first, so a Shopify problem never loses a signup.
+ * Someone who signs up twice stays on one row (see Duplicates below).
  *
  * Referrals (1 buddy = entered in the giveaway, 5 = free pouch, 15 = Founding Member; see TIERS below):
  *   A buddy counts when he PREORDERS through someone's link. Checkout saves two notes on each order:
@@ -89,21 +90,23 @@ function doPost(e) {
   var by = clip_(p.referred_by, 6).toUpperCase();
   if (!CODE_RE.test(by) || by === code) by = '';
 
+  var person = [];                         // just enough of a row to look this signup up again
+  person[COL.email - 1] = email; person[COL.phone - 1] = phone; person[5] = insta;
+
   // 1) Save the row first, so nothing is lost if Shopify has a problem.
-  var sheet, row, token = '', referrer = null;
+  var sheet, token = '', referrer = null;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     sheet = sheet_();
     var data = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues() : [];
-    if (code && data.some(function (r) { return r[COL.code - 1] === code; })) code = '';   // already taken
+    if (code && data.some(function (r) { return hasCode_(r, code); })) code = '';   // already taken
     if (by) {
-      referrer = data.filter(function (r) { return r[COL.code - 1] === by; })[0] || null;
-      var seen = email && data.some(function (r) { return String(r[COL.email - 1]).toLowerCase() === email; });
-      var self = referrer && ((email && String(referrer[COL.email - 1]).toLowerCase() === email) ||
-                              (digits && String(referrer[COL.phone - 1]).replace(/\D/g, '') === digits));
+      referrer = data.filter(function (r) { return hasCode_(r, by); })[0] || null;
+      var seen = data.some(function (r) { return same_(r, person); });
+      var self = referrer && (same_(referrer, person) || (digits && tel_(referrer[COL.phone - 1]) === tel_(digits)));
       if (!referrer || self) by = '';
-      // A buddy counts only with a new email (not already on the list), once he confirms it.
+      // A buddy counts only if he's new to the list, once he confirms his email.
       if (by && email && !seen) token = Utilities.getUuid().replace(/-/g, '');
     }
     sheet.appendRow([
@@ -125,7 +128,8 @@ function doPost(e) {
       'sending...',
       code, by, token, '', ''
     ]);
-    row = sheet.getLastRow();
+    // Already on the list? Fold this signup into his first row. If that ever fails, the signup stays as its own row.
+    try { SpreadsheetApp.flush(); dedupe_(sheet); } catch (err) { Logger.log('dedupe: ' + err); }
   } finally {
     lock.releaseLock();
   }
@@ -138,12 +142,12 @@ function doPost(e) {
   } catch (err) {
     result = 'error: ' + String((err && err.message) || err).slice(0, 200);
   }
-  try { sheet.getRange(row, SHOPIFY_COLUMN).setValue(result); } catch (err) {}
+  try { setFor_(person, SHOPIFY_COLUMN, result); } catch (err) {}
 
   // 3) Referred buddy with a new email: ask him to confirm it, so the referral counts.
   if (token) {
     try { sendConfirm_(email, first, String(referrer[COL.first - 1] || ''), token); }
-    catch (err) { try { sheet.getRange(row, COL.confirmed).setValue('email error: ' + String(err.message || err).slice(0, 120)); } catch (e2) {} }
+    catch (err) { try { setFor_(person, COL.confirmed, 'email error: ' + String(err.message || err).slice(0, 120)); } catch (e2) {} }
   }
 
   return reply_(true, result);
@@ -254,10 +258,9 @@ function confirm_(t) {
     sheet.getRange(i + 2, COL.confirmed).setValue(new Date());
     rows[i][COL.confirmed - 1] = new Date();
     by = rows[i][COL.by - 1];
-    rows.forEach(function (r, k) {
-      if (r[COL.by - 1] === by && r[COL.confirmed - 1] instanceof Date) buddies++;
-      if (r[COL.code - 1] === by) refRow = k;
-    });
+    rows.forEach(function (r, k) { if (refRow < 0 && hasCode_(r, by)) refRow = k; });
+    var mine = refRow >= 0 ? codes_(rows[refRow]) : [by];
+    rows.forEach(function (r) { if (mine.indexOf(r[COL.by - 1]) >= 0 && r[COL.confirmed - 1] instanceof Date) buddies++; });
     if (refRow >= 0) sheet.getRange(refRow + 2, COL.buddies).setValue(buddies);
   } finally {
     lock.releaseLock();
@@ -459,7 +462,7 @@ function setupReferrals() {
     ScriptApp.newTrigger('countPreorders').timeBased().everyMinutes(15).create();
   }
   var rows = sheetRows_(), names = {}, ok = 0;
-  rows.forEach(function (r) { if (r[COL.code - 1]) names[r[COL.code - 1]] = [r[COL.first - 1], r[2]].join(' ').trim() + ' (' + r[COL.code - 1] + ')'; });
+  rows.forEach(function (r) { codes_(r).forEach(function (c) { names[c] = [r[COL.first - 1], r[2]].join(' ').trim() + ' (' + c + ')'; }); });
   customers_(s, 'tag:wait-list').forEach(function (c) {
     try {
       var old = c.tags.filter(function (t) { return OLD_TAGS[t]; });
@@ -537,6 +540,102 @@ function e164_(phone) {
   if (d.length === 10) return '+1' + d;
   if (d.length === 11 && d.charAt(0) === '1') return '+' + d;
   return '';
+}
+
+/* ---------- Duplicates ---------- */
+
+// One row per person. Every signup runs this, so a repeat signup is folded into that person's first row:
+// blanks get filled in (a new phone, a text consent, another referral code) and the extra row is deleted.
+// Same person = same email, or same phone / Instagram as long as the emails don't disagree.
+// Pass loose = true (removeDuplicates below) to also match on the same full name.
+function dedupe_(sheet, loose, dry) {
+  var n = sheet.getLastRow() - 1;
+  if (n < 1) return [];
+  var rows = sheet.getRange(2, 1, n, HEADERS.length).getValues();
+  var before = rows.map(function (r) { return r.slice(); }), keep = [], gone = [], log = [];
+  rows.forEach(function (r, i) {
+    if (loose && TEST_FORMS.indexOf(r[8]) >= 0) { gone.push(i); log.push('row ' + (i + 2) + ' (' + who_(r) + '): our own test'); return; }
+    if (!loose && i < n - 1) { keep.push(i); return; }      // on a signup, only the new last row needs checking
+    var same = keep.filter(function (k) { return same_(rows[k], r, loose); });
+    if (!same.length) { keep.push(i); return; }
+    same.slice(1).concat(i).forEach(function (k) {
+      merge_(rows[same[0]], rows[k]);
+      gone.push(k);
+      log.push('row ' + (k + 2) + ' (' + who_(before[k]) + '): same person as row ' + (same[0] + 2));
+    });
+    keep = keep.filter(function (k) { return gone.indexOf(k) < 0; });
+  });
+  if (dry || !gone.length) return log;
+  // Fill in the rows we keep before deleting anything.
+  keep.forEach(function (k) {
+    rows[k].forEach(function (v, c) {
+      if (v !== before[k][c]) sheet.getRange(k + 2, c + 1).setValue(c + 1 === COL.phone ? "'" + v : typeof v === 'string' ? safe_(v) : v);
+    });
+  });
+  gone.sort(function (a, b) { return b - a; }).forEach(function (k) { sheet.deleteRow(k + 2); });
+  return log;
+}
+
+var TEST_FORMS = ['referral test', 'sender test'];
+
+function low_(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+function tel_(v) { return String(v == null ? '' : v).replace(/\D/g, '').replace(/^1(\d{10})$/, '$1'); }
+function who_(r) { return [r[1], r[2]].join(' ').trim() + ', ' + (r[COL.email - 1] || r[COL.phone - 1] || r[5]); }
+function codes_(r) { return String(r[COL.code - 1] || '').split(/[\s,]+/).filter(String); }   // a merged row can hold several
+function hasCode_(r, code) { return codes_(r).indexOf(code) >= 0; }
+
+function same_(a, b, loose) {
+  var ea = low_(a[COL.email - 1]), eb = low_(b[COL.email - 1]), pa = tel_(a[COL.phone - 1]), pb = tel_(b[COL.phone - 1]);
+  if (ea && ea === eb) return true;
+  var name = low_(a[1]) && low_(a[2]) && low_(a[1]) === low_(b[1]) && low_(a[2]) === low_(b[2]);
+  var contact = (pa && pa === pb) || (low_(a[5]) && low_(a[5]) === low_(b[5]));
+  if (contact) return !(ea && eb) || !!(loose && name);
+  return !!(loose && name && !(ea && eb) && !(pa && pb));
+}
+
+// Folds row b into row a (the older one).
+function merge_(a, b) {
+  [1, 2, COL.email - 1, 5].forEach(function (c) { if (!a[c] && b[c]) a[c] = b[c]; });
+  var samePhone = !a[COL.phone - 1] || tel_(a[COL.phone - 1]) === tel_(b[COL.phone - 1]);
+  if (!a[COL.phone - 1] && b[COL.phone - 1]) a[COL.phone - 1] = b[COL.phone - 1];
+  // Text consent belongs to the number it was given for, so the two always move together.
+  if (b[6] === 'Yes' && (a[6] !== 'Yes' || !samePhone)) {
+    a[COL.phone - 1] = b[COL.phone - 1]; a[6] = 'Yes'; a[7] = b[7];
+  }
+  a[COL.code - 1] = codes_(a).concat(codes_(b)).filter(function (c, i, all) { return all.indexOf(c) === i; }).join(', ');
+  if (!a[COL.by - 1] && b[COL.by - 1] && b[COL.token - 1]) {
+    [COL.by, COL.token, COL.confirmed].forEach(function (c) { a[c - 1] = b[c - 1]; });
+  }
+  if (b[COL.buddies - 1]) a[COL.buddies - 1] = Math.max(Number(a[COL.buddies - 1]) || 0, Number(b[COL.buddies - 1]) || 0);
+}
+
+// Writes one cell for a person. Looks the row up again each time, because rows move when a duplicate is deleted.
+function setFor_(person, column, value) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = sheet_(), n = sheet.getLastRow() - 1;
+    var rows = n > 0 ? sheet.getRange(2, 1, n, HEADERS.length).getValues() : [], at = -1;
+    rows.forEach(function (r, i) { if (at < 0 && person[COL.email - 1] && low_(r[COL.email - 1]) === low_(person[COL.email - 1])) at = i; });
+    rows.forEach(function (r, i) { if (at < 0 && same_(r, person)) at = i; });
+    if (at >= 0) sheet.getRange(at + 2, column).setValue(value);
+  } finally { lock.releaseLock(); }
+}
+
+// Run from the editor: lists what removeDuplicates would delete, without changing anything.
+function previewDuplicates() {
+  var log = dedupe_(sheet_(), true, true);
+  Logger.log(log.length ? log.join('\n') : 'No duplicates.');
+}
+
+// Run from the editor to clean the whole list, also matching on full name. Undo: File > Version history in the sheet.
+function removeDuplicates() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var log = dedupe_(sheet_(), true);
+    Logger.log('Removed ' + log.length + '.\n' + log.join('\n'));
+  } finally { lock.releaseLock(); }
 }
 
 /* ---------- Sheet helpers ---------- */

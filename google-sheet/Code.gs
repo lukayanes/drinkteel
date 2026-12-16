@@ -12,17 +12,17 @@
  * The sheet row is always saved first, so a Shopify problem never loses a signup.
  *
  * Referrals (1 buddy = entered in the giveaway, 5 = free pouch, 15 = Founding Member; see TIERS below):
- *   Every signup gets a referral code from the site (drinkteel.com/?ref=CODE), saved in the sheet and as a
- *   "ref-CODE" tag in Shopify. A buddy who joins through someone's link, with a new email, gets a
- *   "confirm your email" message from this script. The link in it opens drinkteel.com/?confirm=TOKEN,
- *   which calls this script (doGet). Only confirmed buddies count. Each confirmation updates the
- *   referrer's "Buddies confirmed" cell and, in Shopify, their tags ("referrer", "referrals-N", plus the
- *   tag of every tier reached) and the Referral fields on their customer page: buddies confirmed, reward,
- *   link, referred by. The 20% for life offer has its own field and tags (see SHOPIFY_TAGS below). hello@drinkteel.com gets an email when someone reaches 5 or 15.
+ *   A buddy counts when he PREORDERS through someone's link. Checkout saves two notes on each order:
+ *   "Referral code" (the buyer's own) and "Referred by". The Shopify Flow "Preorder placed" turns them into
+ *   customer tags: preordered, 20-off-earned, ref-CODE (their own link) and via-CODE (whose link they used).
+ *   "Preorder canceled" takes preordered, 20-off-earned and via-CODE off again.
+ *   countPreorders runs every 15 minutes, counts each person's buddies (one per customer, never themselves)
+ *   and updates their Shopify tags (referrer, referrals-N, the tag of every tier reached) and Referral fields.
+ *   hello@drinkteel.com gets an email when someone reaches 5 or 15.
+ *   Buddies who confirmed their email back when the wait list was free still count for whoever brought them.
  *   drinkteel.com/?my=CODE shows a person their own progress (doGet ?progress=CODE returns only the count).
  *   After deploying, run "setupReferrals" once: it adds the Shopify fields and segments, swaps the old tags
- *   for the new ones, and fills everything in for everyone already on the list. It's safe to run again any time Shopify and the sheet look out of step.
- *   Sending the confirm email needs Gmail permission: approve it when you deploy.
+ *   for the new ones, starts the 15-minute check, and fills everything in. Safe to run again any time.
  *
  * First-time setup:
  *   1. Open the sheet, then Extensions > Apps Script.
@@ -60,9 +60,9 @@ var SITE = 'https://drinkteel.com/';
 var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 var SHOPIFY_API_VERSION = '2026-04';
 // The 20% for life offer and the referral rewards are separate things, and are kept apart in Shopify:
-//   20-off-eligible            everyone on the wait list. They get 20% off for life only if they order from Batch #1.
-//   20-off-earned              ordered from Batch #1. Nothing adds this yet: set up a Shopify Flow for it at launch.
-//   referral-1/-5/-15-...      earned by bringing buddies (TIERS above), whether or not they ever order.
+//   20-off-eligible            everyone who signed up for updates. They get 20% off for life if they preorder.
+//   20-off-earned              preordered from Batch #1 (added by the Shopify Flow "Preorder placed").
+//   referral-1/-5/-15-...      earned by bringing buddies who preorder (TIERS above).
 var SHOPIFY_TAGS = ['wait-list', '20-off-eligible'];
 var OLD_TAGS = { 'founding-list': '20-off-eligible', 'free-pouch': 'referral-5-free-pouch' };   // setupReferrals swaps these
 
@@ -159,27 +159,84 @@ function doGet(e) {
   return json_(confirm_(t));
 }
 
-// How many confirmed buddies a referral code has. Returns the number only, never names or emails.
+// How many buddies a referral code has. Returns the number only, never names or emails.
 function progress_(code) {
   if (!CODE_RE.test(code)) return { ok: false };
+  var s = shopifySettings_(), person = s && byCode_(s, code);
+  if (!person) return { ok: false, status: 'none' };
+  return { ok: true, buddies: countBuddies_(s, person, sheetRows_()) };
+}
+
+function sheetRows_() {
   var sheet = sheet_();
-  if (sheet.getLastRow() < 2) return { ok: false };
-  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
-  var row = rows.filter(function (r) { return r[COL.code - 1] === code; })[0];
-  return row ? { ok: true, buddies: countBuddies_(rows, row) } : { ok: false };
+  return sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues() : [];
 }
 
-// Someone who joined twice has two links, so count confirmed buddies across every link that's theirs.
-function countBuddies_(rows, person) {
-  var mine = {};
-  rows.forEach(function (r) { if (r[COL.code - 1] && samePerson_(r, person)) mine[r[COL.code - 1]] = true; });
-  return rows.filter(function (r) { return mine[r[COL.by - 1]] && r[COL.confirmed - 1] instanceof Date; }).length;
+// Buddies who preordered through any of this person's links, plus the ones who confirmed their email on the
+// free wait list. Each buddy counts once, even if he did both.
+function countBuddies_(s, person, rows) {
+  var codes = person.tags.filter(function (t) { return /^ref-/.test(t); }).map(function (t) { return t.slice(4); });
+  if (!codes.length) return 0;
+  var mine = String(person.email || '').toLowerCase(), seen = {};
+  rows.forEach(function (r) {
+    var email = String(r[COL.email - 1]).toLowerCase();
+    if (codes.indexOf(r[COL.by - 1]) >= 0 && r[COL.confirmed - 1] instanceof Date && email && email !== mine) seen[email] = true;
+  });
+  codes.forEach(function (c) {
+    customers_(s, "tag:'via-" + c + "'").forEach(function (b) {
+      if (b.id !== person.id && b.tags.indexOf('preordered') >= 0) seen[String(b.email || b.id).toLowerCase()] = true;
+    });
+  });
+  return Object.keys(seen).length;
 }
 
-function samePerson_(a, b) {
-  var ea = String(a[COL.email - 1]).toLowerCase(), eb = String(b[COL.email - 1]).toLowerCase();
-  var pa = String(a[COL.phone - 1]).replace(/\D/g, ''), pb = String(b[COL.phone - 1]).replace(/\D/g, '');
-  return a === b || !!(ea && ea === eb) || !!(pa && pa === pb);
+function byCode_(s, code) {
+  return customers_(s, "tag:'ref-" + code + "'")[0] || null;
+}
+
+// Every customer matching a search, 250 at a time.
+function customers_(s, query) {
+  var out = [], after = null;
+  do {
+    var page = gql_(s, 'query($q: String!, $after: String) { customers(first: 250, query: $q, after: $after) { ' +
+      'nodes { id firstName lastName email phone tags discount: metafield(namespace: "custom", key: "discount_20_for_life") { value } } pageInfo { hasNextPage endCursor } } }',
+      { q: query, after: after }).customers;
+    out = out.concat(page.nodes);
+    after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+  } while (after);
+  return out;
+}
+
+// Runs every 15 minutes (setupReferrals starts it): updates everyone whose buddies preordered or canceled.
+function countPreorders() {
+  var s = shopifySettings_();
+  if (!s) return;
+  var rows = sheetRows_(), codes = {}, done = {}, buyers = customers_(s, 'tag:preordered');
+  buyers.forEach(function (b) {
+    var via = '';
+    b.tags.forEach(function (t) { if (/^via-/.test(t)) { via = t.slice(4); codes[via] = true; } });
+    if (b.discount && b.discount.value === EARNED_20) return;
+    var own = b.tags.filter(function (t) { return /^ref-/.test(t); })[0], from = via && byCode_(s, via);
+    try { setFields_(s, b.id, { discount_20_for_life: EARNED_20, referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: from ? name_(from) + ' (' + via + ')' : '' }); }
+    catch (err) { Logger.log(name_(b) + ': ' + err.message); }
+  });
+  var people = customers_(s, 'tag:referrer');           // includes anyone whose buddies have since canceled
+  Object.keys(codes).forEach(function (c) { var p = byCode_(s, c); if (p) people.push(p); });
+  people.forEach(function (p) {
+    if (done[p.id]) return;
+    done[p.id] = true;
+    try { reward_(s, p, countBuddies_(s, p, rows), true); }
+    catch (err) { Logger.log(name_(p) + ': ' + err.message); }
+  });
+}
+
+function name_(c) { return [c.firstName, c.lastName].filter(String).join(' ').trim() || c.email || c.phone || 'Someone'; }
+
+// Is this sheet row this Shopify customer?
+function samePerson_(row, customer) {
+  var email = String(row[COL.email - 1]).toLowerCase(), digits = String(row[COL.phone - 1]).replace(/\D/g, '').slice(-10);
+  return !!(email && email === String(customer.email || '').toLowerCase()) ||
+         !!(digits && digits === String(customer.phone || '').replace(/\D/g, '').slice(-10));
 }
 
 function confirm_(t) {
@@ -205,19 +262,10 @@ function confirm_(t) {
   } finally {
     lock.releaseLock();
   }
-  if (refRow >= 0) {
-    var r = rows[refRow];
-    var who = [r[COL.first - 1], r[2]].join(' ').trim(), contact = r[COL.email - 1] || r[COL.phone - 1], problem = '';
-    buddies = countBuddies_(rows, r);
-    try { rewardShopify_(String(r[COL.email - 1]), String(r[COL.phone - 1]), buddies); }
-    catch (err) { problem = String((err && err.message) || err).slice(0, 200); }
-    TIERS.forEach(function (tier) {
-      if (tier.tell && buddies === tier.at) tell_('Referral reward earned, ' + tier.reward + ': ' + who,
-        who + ' (' + contact + ', code ' + by + ') now has ' + tier.at + ' confirmed buddies. Shopify tag: ' + tier.tag + '.');
-    });
-    if (problem) tell_('Referral not saved in Shopify: ' + who,
-      who + ' (' + contact + ', code ' + by + ') has ' + buddies + ' confirmed buddies in the sheet, but Shopify said: ' + problem +
-      '\n\nTo fix it, open the script and run setupReferrals.');
+  var s = shopifySettings_();
+  if (s && by) {
+    try { var p = byCode_(s, by); if (p) reward_(s, p, countBuddies_(s, p, rows), true); }
+    catch (err) { tell_('Referral not saved in Shopify', 'Code ' + by + ': ' + String((err && err.message) || err).slice(0, 200) + '\n\nTo fix it, open the script and run setupReferrals.'); }
   }
   return { ok: true, status: 'confirmed' };
 }
@@ -320,44 +368,46 @@ function toShopify_(first, last, email, phone, insta, textsOk, code, referredBy)
   return 'updated (already a customer)' + (have && have.link ? '' : trySetFields_(s, id, code, referredBy));
 }
 
-// Referrer's Shopify tags ("referrer", "referrals-N", and each tier reached) and the fields on their customer page.
-function rewardShopify_(email, phone, n, code) {   // code: only setupReferrals passes it, to fill in the link
-  var s = shopifySettings_();
-  if (!s) return;
-  var e164 = phone ? e164_(phone.replace(/^'/, '')) : '';
-  var id = findCustomer_(s, email ? 'email:' + email : '') || findCustomer_(s, e164 ? 'phone:' + e164 : '');
-  if (!id) throw new Error('no customer found');
-  var tags = gql_(s, 'query($id: ID!) { customer(id: $id) { tags } }', { id: id }).customer.tags;
-  var add = [], reward = 'None yet', now = new Date();
-  if (n > 0) add.push('referrer', 'referrals-' + n);
+// Brings one person's Shopify tags ("referrer", "referrals-N", each tier reached) and Referral fields up to date.
+// Does nothing if they already are. A tier comes off again if canceled orders take them back below it.
+function reward_(s, person, n, tell) {
+  var tags = person.tags, now = new Date(), want = [], reward = 'None yet', fresh = [];
+  if (n > 0) want.push('referrer', 'referrals-' + n);
   TIERS.forEach(function (t) {
     var has = tags.indexOf(t.tag) >= 0;                 // already entered before the deadline: stays entered
     if (n < t.at || (t.until && now >= t.until && !has)) return;
-    add.push(t.tag);
+    want.push(t.tag);
     reward = t.reward;
+    if (!has) fresh.push(t);
   });
-  var old = tags.filter(function (t) { return (/^referrals-\d+$/.test(t) && t !== 'referrals-' + n) || OLD_TAGS[t]; });
-  old.forEach(function (t) { if (OLD_TAGS[t] && add.indexOf(OLD_TAGS[t]) < 0) add.push(OLD_TAGS[t]); });   // keep what it stood for
-  if (add.length) check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }', { id: id, tags: add }).tagsAdd);
-  if (old.length) check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsRemove(id: $id, tags: $tags) { userErrors { message } } }', { id: id, tags: old }).tagsRemove);
-  setFields_(s, id, { referral_buddies: String(n), referral_reward: reward, referral_link: code ? SITE + '?ref=' + code : '',
-    discount_20_for_life: tags.indexOf('20-off-earned') >= 0 ? 'Earned: ordered from Batch #1' : ELIGIBLE_20 });
+  var add = want.filter(function (t) { return tags.indexOf(t) < 0; });
+  var tiers = TIERS.map(function (t) { return t.tag; });
+  var drop = tags.filter(function (t) { return (t === 'referrer' || /^referrals-\d+$/.test(t) || tiers.indexOf(t) >= 0) && want.indexOf(t) < 0; });
+  if (!add.length && !drop.length) return;
+  if (add.length) check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }', { id: person.id, tags: add }).tagsAdd);
+  if (drop.length) check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsRemove(id: $id, tags: $tags) { userErrors { message } } }', { id: person.id, tags: drop }).tagsRemove);
+  setFields_(s, person.id, { referral_buddies: String(n), referral_reward: reward });
+  if (tell) fresh.forEach(function (t) {
+    if (t.tell) tell_('Referral reward earned, ' + t.reward + ': ' + name_(person),
+      name_(person) + ' (' + (person.email || person.phone) + ') now has ' + n + ' buddies. Shopify tag: ' + t.tag + '.');
+  });
 }
 
 // The fields shown on each customer's page in Shopify.
 var FIELDS = [
   { key: 'discount_20_for_life', name: '20% off for life', type: 'single_line_text_field' },
-  { key: 'referral_buddies', name: 'Referral: buddies confirmed', type: 'number_integer' },
+  { key: 'referral_buddies', name: 'Referral: buddies', type: 'number_integer' },
   { key: 'referral_reward', name: 'Referral: reward earned', type: 'single_line_text_field' },
   { key: 'referral_link', name: 'Referral: their link', type: 'url' },
   { key: 'referred_by', name: 'Referral: referred by', type: 'single_line_text_field' }
 ];
-var ELIGIBLE_20 = 'Eligible: earns it by ordering from Batch #1';
+var ELIGIBLE_20 = 'Eligible: earns it by preordering';
+var EARNED_20 = 'Earned: preordered from Batch #1';
 
 // Customer segments, one per group. "was" = the segment's name before, so it's renamed instead of duplicated.
 var SEGMENTS = [
   { name: '20% for life: eligible, not earned yet', query: "customer_tags CONTAINS '20-off-eligible' AND customer_tags NOT CONTAINS '20-off-earned'" },
-  { name: '20% for life: earned (ordered Batch #1)', query: "customer_tags CONTAINS '20-off-earned'" },
+  { name: '20% for life: earned (preordered Batch #1)', query: "customer_tags CONTAINS '20-off-earned'" },
   { name: 'Referral reward: 1 buddy, giveaway entry', query: "customer_tags CONTAINS 'referral-1-giveaway'" },
   { name: 'Referral reward: 5 buddies, free pouch', query: "customer_tags CONTAINS 'referral-5-free-pouch'", was: 'Free pouch earned (5 referrals)' },
   { name: 'Referral reward: 15 buddies, Founding Member', query: "customer_tags CONTAINS 'referral-15-founding-member'" }
@@ -394,7 +444,7 @@ function check_(result) {
 }
 
 // Run once from the editor after deploying (safe to repeat): adds the fields and segments to Shopify,
-// then recounts every referral from the sheet and updates each customer. Sends no emails.
+// then recounts every referral and updates each customer.
 function setupReferrals() {
   var s = shopifySettings_();
   if (!s) throw new Error('Add the Shopify script properties first.');
@@ -405,25 +455,28 @@ function setupReferrals() {
     Logger.log(f.name + ': ' + (errs.length ? errs[0].message : 'ready'));
   });
   setupSegments_(s);
-  var sheet = sheet_();
-  if (sheet.getLastRow() < 2) return;
-  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues(), names = {}, ok = 0;
+  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'countPreorders'; })) {
+    ScriptApp.newTrigger('countPreorders').timeBased().everyMinutes(15).create();
+  }
+  var rows = sheetRows_(), names = {}, ok = 0;
   rows.forEach(function (r) { if (r[COL.code - 1]) names[r[COL.code - 1]] = [r[COL.first - 1], r[2]].join(' ').trim() + ' (' + r[COL.code - 1] + ')'; });
-  rows.forEach(function (r, i) {
-    var code = r[COL.code - 1], email = String(r[COL.email - 1]), phone = String(r[COL.phone - 1]);
-    if (!email && !phone) return;
-    if (rows.slice(0, i).some(function (q) { return samePerson_(q, r); })) return;   // joined twice: done already
-    if (!code) code = (rows.filter(function (q) { return q[COL.code - 1] && samePerson_(q, r); })[0] || [])[COL.code - 1] || '';
+  customers_(s, 'tag:wait-list').forEach(function (c) {
     try {
-      rewardShopify_(email, phone, countBuddies_(rows, r), code);
-      var by = names[r[COL.by - 1]];
-      if (by) {
-        var id = findCustomer_(s, email ? 'email:' + email : '') || findCustomer_(s, phone ? 'phone:' + e164_(phone) : '');
-        setFields_(s, id, { referred_by: by });
+      var old = c.tags.filter(function (t) { return OLD_TAGS[t]; });
+      if (old.length) {
+        var swap = old.map(function (t) { return OLD_TAGS[t]; });
+        check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }', { id: c.id, tags: swap }).tagsAdd);
+        check_(gql_(s, 'mutation($id: ID!, $tags: [String!]!) { tagsRemove(id: $id, tags: $tags) { userErrors { message } } }', { id: c.id, tags: old }).tagsRemove);
+        c.tags = c.tags.filter(function (t) { return !OLD_TAGS[t]; }).concat(swap);
       }
+      var row = rows.filter(function (r) { return r[COL.by - 1] && samePerson_(r, c); })[0], own = c.tags.filter(function (t) { return /^ref-/.test(t); })[0];
+      setFields_(s, c.id, { referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: row ? names[row[COL.by - 1]] : '',
+        discount_20_for_life: c.tags.indexOf('20-off-earned') >= 0 ? EARNED_20 : ELIGIBLE_20 });
+      reward_(s, c, countBuddies_(s, c, rows), false);
       ok++;
-    } catch (err) { Logger.log('Row ' + (i + 2) + ': ' + err.message); }
+    } catch (err) { Logger.log(name_(c) + ': ' + err.message); }
   });
+  countPreorders();
   Logger.log('Updated ' + ok + ' people in Shopify.');
 }
 

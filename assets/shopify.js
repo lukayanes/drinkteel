@@ -13,54 +13,28 @@
 (function () {
   var cfg = window.TEEL_SHOPIFY || {};
 
-  function configured(packKey) {
-    return !!(cfg.domain && cfg.storefrontToken && cfg.variants && cfg.variants[packKey]);
-  }
-
   function endpoint() {
-    return "https://" + cfg.domain + "/api/" + (cfg.apiVersion || "2024-10") + "/graphql.json";
+    return "https://" + cfg.domain + "/api/" + (cfg.apiVersion || "2026-04") + "/graphql.json";
   }
 
-  async function createCartAndGo(packKey) {
-    var line = { merchandiseId: cfg.variants[packKey], quantity: 1 };
-    var plan = cfg.sellingPlans && cfg.sellingPlans[packKey];
-    if (plan) line.sellingPlanId = plan;
-
-    var query =
-      "mutation cartCreate($lines:[CartLineInput!]!){" +
-      "cartCreate(input:{lines:$lines}){" +
-      "cart{checkoutUrl} userErrors{field message}}}";
-
-    var res = await fetch(endpoint(), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Shopify-Storefront-Access-Token": cfg.storefrontToken
-      },
-      body: JSON.stringify({ query: query, variables: { lines: [line] } })
-    });
-
-    if (!res.ok) throw new Error("Shopify request failed (" + res.status + ")");
-    var json = await res.json();
-    var data = json && json.data && json.data.cartCreate;
-    var url = data && data.cart && data.cart.checkoutUrl;
-    if (url) { window.location.href = url; return; }
-    var err = data && data.userErrors && data.userErrors[0];
-    throw new Error((err && err.message) || "Could not start checkout.");
-  }
-
-  async function createCartFromLines(items) {
+  async function createCartFromLines(items, info) {
+    info = info || {};
     var lines = items.map(function (it) {
       var l = { merchandiseId: cfg.variants[it.key], quantity: it.quantity };
       var plan = cfg.sellingPlans && cfg.sellingPlans[it.key];
       if (plan) l.sellingPlanId = plan;
+      if (info.ships) l.attributes = [{ key: "Preorder", value: "Ships " + info.ships }];
       return l;
     }).filter(function (l) { return l.merchandiseId && l.quantity > 0; });
     if (!lines.length) return;
+    // Saved on the order in Shopify. A Shopify Flow turns these into customer tags (see README, Referrals).
+    var attributes = [];
+    if (info.code) attributes.push({ key: "Referral code", value: info.code });
+    if (info.by) attributes.push({ key: "Referred by", value: info.by });
 
     var query =
-      "mutation cartCreate($lines:[CartLineInput!]!){" +
-      "cartCreate(input:{lines:$lines}){" +
+      "mutation cartCreate($lines:[CartLineInput!]!,$attributes:[AttributeInput!]){" +
+      "cartCreate(input:{lines:$lines,attributes:$attributes}){" +
       "cart{checkoutUrl} userErrors{field message}}}";
 
     var res = await fetch(endpoint(), {
@@ -69,7 +43,7 @@
         "Content-Type": "application/json",
         "X-Shopify-Storefront-Access-Token": cfg.storefrontToken
       },
-      body: JSON.stringify({ query: query, variables: { lines: lines } })
+      body: JSON.stringify({ query: query, variables: { lines: lines, attributes: attributes } })
     });
 
     if (!res.ok) throw new Error("Shopify request failed (" + res.status + ")");
@@ -82,31 +56,17 @@
   }
 
   window.TeelShop = {
-    configured: configured,
     // Called by the cart drawer with the full set of lines:
     //   [{ key: "1"|"2"|"3", quantity: n }, ...]
-    checkoutLines: function (items) {
+    checkoutLines: function (items, info) {
       items = (items || []).filter(function (it) { return it && it.quantity > 0; });
       if (!items.length) return;
       var ready = cfg.domain && cfg.storefrontToken && cfg.variants &&
         items.every(function (it) { return cfg.variants[it.key]; });
-      if (!ready) { window.location.hash = "#waitlist"; return; }
-      createCartFromLines(items).catch(function (e) {
+      if (!ready) { window.location.hash = "#updates"; return; }
+      createCartFromLines(items, info).catch(function (e) {
         console.error(e);
-        alert("Sorry — we couldn't reach checkout just now. Please try again in a moment.");
-      });
-    },
-    // Called by the Pre-order buttons with the selected pack ("1" | "2" | "3")
-    checkout: function (packKey) {
-      packKey = String(packKey || "2");
-      if (!configured(packKey)) {
-        // Design-preview / not-yet-connected fallback
-        window.location.hash = "#waitlist";
-        return;
-      }
-      createCartAndGo(packKey).catch(function (e) {
-        console.error(e);
-        alert("Sorry — we couldn't reach checkout just now. Please try again in a moment.");
+        alert("Sorry, we couldn't reach checkout just now. Please try again in a moment.");
       });
     }
   };

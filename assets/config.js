@@ -29,7 +29,19 @@ window.TEEL_SHOPIFY = {
     "3": ""
   },
 
-  apiVersion: "2024-10"
+  apiVersion: "2026-04"
+};
+
+/* ============================================================
+   teel. preorders
+   ------------------------------------------------------------
+   ships: when Batch #1 ships, worded to follow "Ships". Shown
+   everywhere on the page and at checkout. Use a real date the
+   copacker has confirmed, e.g. "by April 15, 2027". Change it
+   in terms.html too.
+   ============================================================ */
+window.TEEL_PREORDER = {
+  ships: "early next year"
 };
 
 /* ============================================================

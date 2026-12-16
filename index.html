@@ -189,7 +189,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .g-card p{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.45}
 
 .prod-info h2{font-size:clamp(2.3rem,3.6vw,3rem)}
-.pi-proof{margin-top:8px;font-size:.9rem;color:var(--muted)}
 .prod-desc{max-width:52ch;margin:16px 0 18px;font-size:1rem;color:var(--text)}
 .pi-chip{margin-bottom:26px;display:inline-flex;align-items:center;gap:9px;background:var(--deep-2);border:none;border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:500;line-height:1.35;color:#fff}
 .pi-chip b{font-weight:700}
@@ -219,9 +218,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .price-save{display:inline-block;margin-top:5px;background:var(--ink);color:#fff;font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
 .plan-body{margin:12px 0 0 27px;padding-top:12px;border-top:1px solid var(--line)}
 .price-per{font-size:.88rem;font-weight:500;color:var(--ink)}
-.plan-list{list-style:none;margin:8px 0 0;padding:0;font-size:.86rem;color:var(--text)}
-.plan-list li{position:relative;padding:3px 0 3px 22px}
-.plan-list li::before{content:"\2713";position:absolute;left:2px;top:3px;font-size:.85rem;color:var(--teal)}
 .product .btn-block{margin-top:8px;padding:1.15em 2em}
 .perk-buy{margin:16px 0 4px}
 .res-trust{margin-top:12px;text-align:center;font-size:.84rem;color:var(--muted)}
@@ -500,8 +496,14 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .jm-plain .jm-ref,.jm-plain .jm-perk{display:none} /* signed up for updates only: no rewards link */
 body:not(.pre-open) .cart-btn{display:none}
 @media(max-width:560px){body:not(.pre-open) .buybar .bb-price{display:none}body:not(.pre-open) .buybar .btn-lemon{flex:1 1 auto}} /* room for the longer button */
-.buy-ref{margin-top:26px}
-.plan-list{line-height:1.45}
+/* buddy rewards inside the Batch #1 preorder box (light version of .ref) */
+.plan-ref{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pr-h{text-wrap:balance;font-size:.95rem;font-weight:700;color:var(--ink)}
+.pr-sub{margin-top:4px;font-size:.84rem;line-height:1.45;color:var(--text)}
+.plan-ref .ref-tiers{margin-top:12px}
+.plan-ref .ref-tiers li{background:var(--deep-2)}
+.pr-fine{margin-top:10px;font-size:.74rem;line-height:1.45;color:var(--muted)}
+.pr-fine a{color:inherit;text-decoration:underline}
 .ref .ref-h{margin:0 auto;max-width:34ch;font-size:1rem;font-weight:700;line-height:1.4;color:var(--cream);text-wrap:balance}
 .ref .ref-link{margin:12px auto 0;max-width:none;padding:.6em 1em;border-radius:999px;background:rgba(243,235,211,.1);border:1px dashed rgba(243,235,211,.35);
   font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--lemon);word-break:break-all}
@@ -795,7 +797,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
-        <p class="pi-proof">Gut health drink mix for men &middot; Batch #1 ships <span class="js-ships">early next year</span></p>
         <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
         <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Founders price: $30 a pouch.</b> Plus <strong>20% off for life</strong> after.</span></span>
 
@@ -821,11 +822,16 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             </div>
             <div class="plan-body">
               <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
-              <ul class="plan-list">
-                <li>You pay when you order. It ships <span class="js-ships">early next year</span>.</li>
-                <li>Price goes to $45 a pouch after preorders.</li>
-                <li>You lock in 20% off every order after this one.</li>
-              </ul>
+              <div class="plan-ref">
+                <p class="pr-h">Bring your buddies. Earn your rewards.</p>
+                <p class="pr-sub">When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:</p>
+                <ul class="ref-tiers">
+                  <li><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
+                  <li><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> A free pouch with your Batch #1 order</span></li>
+                  <li><i aria-hidden="true">&#128293;</i><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
+                </ul>
+                <p class="pr-fine">Buddies must use their own email. Canceled orders don't count. Rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
+              </div>
             </div>
           </div>
 
@@ -833,16 +839,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
           <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
-          <div class="ref buy-ref">
-            <p class="ref-h">Bring your buddies. Earn your rewards.</p>
-            <p class="ref-sub">When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:</p>
-            <ul class="ref-tiers">
-              <li data-at="1"><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
-              <li data-at="5"><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> A free pouch with your Batch #1 order</span></li>
-              <li data-at="15"><i aria-hidden="true">&#128293;</i><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
-            </ul>
-            <p class="ref-fine">Rewards count when a buddy preorders with your link using their own email. Canceled orders don't count. Free pouch and Founding Member rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
-          </div>
         </div>
 
         <div class="pi-acc">

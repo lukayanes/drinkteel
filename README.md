@@ -207,7 +207,7 @@ both signup buttons, and from the text-message consent wording. Both say "Effect
 2026"; update that date whenever the wording changes. They were drafted, not lawyer-reviewed:
 add the legal business name and mailing address, and decide on governing law, before launch.
 
-## Referrals ("5 buddies on the list = first pouch free")
+## Referrals (1 buddy = giveaway entry, 5 = free pouch, 15 = Founding Member)
 
 - After joining, the "You're in" window and cards show the person's link (drinkteel.com/?ref=CODE)
   with "Copy your link" and "Share to story" (phone share sheet with a 1080x1920 story image the
@@ -218,6 +218,10 @@ add the legal business name and mailing address, and decide on governing law, be
 - A referred buddy with a new email gets a "Confirm your email" message from the script (sent from
   aubreyevans1721@gmail.com as "teel.", replies to hello@drinkteel.com). Its link opens
   drinkteel.com/?confirm=TOKEN, which calls the script. Only confirmed buddies count.
-- Each confirmation updates the referrer's count and Shopify tags (referrer, referrals-N). At 5 they
-  get the free-pouch tag (Shopify segment "Free pouch earned (5 referrals)") and hello@drinkteel.com
-  gets an email. Rules are in terms.html#referrals.
+- Each confirmation updates the referrer's count, Shopify tags and customer fields. Tiers are in TIERS in
+  Code.gs: referral-1-giveaway, referral-5-free-pouch, referral-15-founding-member. hello@drinkteel.com
+  gets an email at 5 and 15. Rules: terms.html#referrals and rules.html (giveaway; drafted, not lawyer-reviewed).
+- 20% off for life is separate: 20-off-eligible (everyone on the wait list) and 20-off-earned (ordered from
+  Batch #1; needs a Shopify Flow at launch).
+- People check progress with "See your rewards" under the form, or drinkteel.com/?my=CODE on any device.
+- After deploying a new Code.gs, run setupReferrals once (adds fields and segments, swaps old tags, recounts).

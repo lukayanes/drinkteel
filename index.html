@@ -498,7 +498,7 @@ details .ans{padding:0 0 22px;max-width:66ch}
   .jm-has-ig .jm-ig{grid-area:ig;max-width:none;margin:0}
   .jm-has-ig .jm-x{top:10px;right:10px;width:34px;height:34px}
 }
-/* referral box ("get 5 buddies, first pouch free") in the "you're in" window and cards */
+/* referral box (1, 5 and 15 buddy rewards, link, live progress) in the "you're in" window and cards */
 .ref{margin-top:22px;padding:18px 18px 16px;border-radius:16px;background:var(--deep-2);text-align:center}
 .wl-done .ref{background:rgba(243,235,211,.07)}
 .final .wl-done .ref{background:var(--deep-2)}
@@ -509,7 +509,22 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .ref-btns .btn{flex:1 1 0;min-width:140px;max-width:210px;padding:.95em 1.1em;font-size:.78rem}
 .ref-share{background:transparent;color:var(--cream);border:1.5px solid rgba(243,235,211,.55);border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.045em}
 .ref-share:hover{border-color:var(--cream);color:#fff}
-.ref .ref-fine{margin:10px auto 0;max-width:40ch;font-size:.72rem;line-height:1.45;color:rgba(243,235,211,.72);text-wrap:balance}
+.ref .ref-sub{margin:6px auto 0;max-width:40ch;font-size:.88rem;line-height:1.45;text-wrap:balance;color:rgba(243,235,211,.88)}
+.ref-tiers{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.ref-tiers li{display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:12px;background:rgba(243,235,211,.08);border:1.5px solid transparent;font-size:.88rem;line-height:1.4;color:rgba(243,235,211,.92)}
+.ref-tiers i{flex:0 0 auto;font-style:normal;font-size:1.25rem;line-height:1}
+.ref-tiers span{text-wrap:balance}
+.ref-tiers b{color:var(--lemon);font-weight:800;white-space:nowrap}
+.ref-tiers li.got{border-color:var(--lemon)}
+.ref-tiers li.got::after{content:"\2713";margin-left:auto;font-weight:800;color:var(--lemon)}
+.ref .ref-prog p{margin:14px auto 0;max-width:none;font-size:.92rem;font-weight:600;color:var(--cream)}
+.ref-prog b{color:var(--lemon);font-weight:800}
+.ref-bar{display:block;height:8px;margin-top:8px;border-radius:999px;background:rgba(243,235,211,.16);overflow:hidden}
+.ref-bar span{display:block;height:100%;width:0;border-radius:999px;background:var(--lemon);transition:width .5s ease}
+.ref .ref-fine a{color:inherit;text-decoration:underline}
+.ref-mine{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
+.ref-mine button{padding:4px;border:none;background:none;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline;cursor:pointer}
+.ref .ref-fine{margin:12px auto 0;max-width:46ch;font-size:.72rem;line-height:1.45;color:rgba(243,235,211,.72);text-wrap:balance}
 .toast{position:fixed;left:50%;top:18px;z-index:300;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 20px;border-radius:14px;
   background:var(--deep-2);color:var(--cream);font-weight:600;font-size:.95rem;box-shadow:0 14px 40px rgba(5,20,28,.35);animation:rise .4s ease both}
 html.jm-lock body{overflow:hidden} /* on body, not html: html overflow would break the sticky nav */
@@ -821,19 +836,27 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <div class="wl-done js-wait-ok" tabindex="-1">
             <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
             <h3 class="js-done-h">You're in.</h3>
-            <p class="js-done-p">Watch your inbox for a hello from us.</p>
+            <p class="js-done-p">Thanks for joining the teel. wait list. Batch #1 is limited, and you'll hear about it first.</p>
             <div class="ref done-ref">
-              <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+              <p class="ref-h">Bring your buddies. Earn your rewards.</p>
+              <p class="ref-sub">Share your link. Every buddy who joins the wait list through it counts toward:</p>
+              <ul class="ref-tiers">
+                <li data-at="1"><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
+                <li data-at="5"><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> Your first pouch of Batch #1 is on us</span></li>
+                <li data-at="15"><i aria-hidden="true">&#128293;</i><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
+              </ul>
               <p class="ref-link js-ref-url">drinkteel.com</p>
-              <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
-              <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+              <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share</button></div>
+              <div class="ref-prog"><p>Your progress: <b class="js-prog">0 / 5 buddies</b></p><span class="ref-bar" aria-hidden="true"><span class="js-prog-bar"></span></span></div>
+              <p class="ref-fine">Rewards count when a buddy joins with your link using their own email and confirms it. Free pouch and Founding Member rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
             </div>
             <div class="done-follow">
-              <p><b>Follow along the journey.</b> It's the best way to keep getting updates.</p>
+              <p><b>Follow @drinkteel</b> for the Batch #1 drop and behind-the-scenes updates.</p>
               <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
             </div>
           </div>
           <p class="res-trust">No card. No spam. Unsubscribe anytime.</p>
+          <p class="ref-mine js-mine" hidden>Already joined? <button type="button" class="js-mine-btn">See your rewards</button></p>
         </div>
 
         <div class="pi-acc">
@@ -1071,15 +1094,22 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <div class="wl-done js-wait-ok" tabindex="-1">
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
           <h3 class="js-done-h">You're in.</h3>
-          <p class="js-done-p">Watch your inbox for a hello from us.</p>
+          <p class="js-done-p">Thanks for joining the teel. wait list. Batch #1 is limited, and you'll hear about it first.</p>
           <div class="ref done-ref">
-            <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+            <p class="ref-h">Bring your buddies. Earn your rewards.</p>
+            <p class="ref-sub">Share your link. Every buddy who joins the wait list through it counts toward:</p>
+            <ul class="ref-tiers">
+              <li data-at="1"><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
+              <li data-at="5"><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> Your first pouch of Batch #1 is on us</span></li>
+              <li data-at="15"><i aria-hidden="true">&#128293;</i><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
+            </ul>
             <p class="ref-link js-ref-url">drinkteel.com</p>
-            <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
-            <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+            <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share</button></div>
+            <div class="ref-prog"><p>Your progress: <b class="js-prog">0 / 5 buddies</b></p><span class="ref-bar" aria-hidden="true"><span class="js-prog-bar"></span></span></div>
+            <p class="ref-fine">Rewards count when a buddy joins with your link using their own email and confirms it. Free pouch and Founding Member rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
           </div>
           <div class="done-follow">
-            <p><b>Follow along the journey.</b> It's the best way to keep getting updates.</p>
+            <p><b>Follow @drinkteel</b> for the Batch #1 drop and behind-the-scenes updates.</p>
             <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
           </div>
         </div>
@@ -1162,18 +1192,25 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="jm-top">
       <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
       <h2 id="jmTitle">You're in.</h2>
-      <p class="jm-line" id="jmLine">Watch your inbox for a hello from us.</p>
+      <p class="jm-line" id="jmLine">Thanks for joining the teel. wait list. Batch #1 is limited, and you'll hear about it first.</p>
       <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Get <strong>20% off for life</strong> when you order at launch.</span></p>
     </div>
     <div class="ref jm-ref">
-      <p class="ref-h">Get 5 of your buddies on the list and your first pouch of Batch #1 is free.</p>
+      <p class="ref-h">Bring your buddies. Earn your rewards.</p>
+      <p class="ref-sub">Share your link. Every buddy who joins the wait list through it counts toward:</p>
+      <ul class="ref-tiers">
+        <li data-at="1"><i aria-hidden="true">&#127903;&#65039;</i><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
+        <li data-at="5"><i aria-hidden="true">&#129380;</i><span><b>5 buddies:</b> Your first pouch of Batch #1 is on us</span></li>
+        <li data-at="15"><i aria-hidden="true">&#128293;</i><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
+      </ul>
       <p class="ref-link js-ref-url">drinkteel.com</p>
-      <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share to story</button></div>
-      <p class="ref-fine">One free pouch per person. Each buddy must confirm his email to count. Free pouch ships with Batch #1. US only.</p>
+      <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share</button></div>
+      <div class="ref-prog"><p>Your progress: <b class="js-prog">0 / 5 buddies</b></p><span class="ref-bar" aria-hidden="true"><span class="js-prog-bar"></span></span></div>
+      <p class="ref-fine">Rewards count when a buddy joins with your link using their own email and confirms it. Free pouch and Founding Member rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
     </div>
     <div class="jm-follow">
-      <h3>Follow along the journey</h3>
-      <p>It's the best way to keep getting updates.</p>
+      <h3>Follow @drinkteel</h3>
+      <p>For the Batch #1 drop and behind-the-scenes updates.</p>
     </div>
     <!-- Instagram's own embed of this post (the code from its link), added only after someone joins -->
     <div class="jm-ig" data-post="Dg792fAxnE-"></div>
@@ -1436,7 +1473,34 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     myLink='https://drinkteel.com/?ref='+code; keep('teel_mycode',code);
     document.querySelectorAll('.js-ref-url').forEach(function(el){ el.textContent='drinkteel.com/?ref='+code; });
     makeStory().then(function(f){ storyFile=f; }).catch(function(){});
+    setProgress(0);
   }
+  /* confirmed buddies so far: counts toward 5 first, then 15 */
+  function setProgress(n){
+    var goal=n<5?5:15;
+    document.querySelectorAll('.js-prog').forEach(function(el){ el.textContent=n+' / '+goal+' buddies'; });
+    document.querySelectorAll('.js-prog-bar').forEach(function(el){ el.style.width=Math.min(100,n/goal*100)+'%'; });
+    document.querySelectorAll('.ref-tiers li').forEach(function(li){ li.classList.toggle('got',n>=+li.getAttribute('data-at')); });
+  }
+  /* someone coming back to check: "See your rewards" (same phone or computer) or drinkteel.com/?my=CODE (any device) */
+  function showMine(code){
+    var url=((window.TEEL_WAITLIST||{}).url||'').trim(), line=document.getElementById('jmLine');
+    if(!jm||!url||!REF_RE.test(code)) return;
+    setReferral(code);
+    document.getElementById('jmTitle').textContent='Your rewards.';
+    line.textContent='Checking your buddies...';
+    document.querySelectorAll('.js-prog').forEach(function(el){ el.textContent='...'; });
+    openJoined(null);
+    fetch(url+'?progress='+code).then(function(r){ return r.json(); }).then(function(d){
+      if(!d||!d.ok) throw 0;
+      setProgress(d.buddies); line.textContent="Here's where you stand.";
+    }).catch(function(){ line.textContent="We couldn't load your progress just now. Try again in a minute."; });
+  }
+  (function(){
+    var mine=document.querySelector('.js-mine'), code=kept('teel_mycode'), q=new URLSearchParams(location.search), asked=(q.get('my')||'').toUpperCase();
+    if(mine && REF_RE.test(code)){ mine.hidden=false; mine.querySelector('.js-mine-btn').addEventListener('click',function(){ showMine(code); }); }
+    if(REF_RE.test(asked)) showMine(asked);
+  })();
   document.addEventListener('click',function(e){
     var b=e.target.closest('.js-ref-copy, .js-ref-share'); if(!b||!myLink) return;
     if(b.classList.contains('js-ref-copy')){ copyText(myLink).then(function(){ flash(b,'Copied!'); },function(){ flash(b,'Copy failed'); }); return; }
@@ -1450,7 +1514,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     } else { flash(b,'Link copied'); }
   });
   function showJoined(name,where,form,code){
-    var title="You're in, "+name+".", line=where==='texts'?"We'll text you when Batch #1 drops.":"Watch your inbox for a hello from us.";
+    var title="You're in, "+name+".", line="Thanks for joining the teel. wait list. Batch #1 is limited, and you'll hear about it first.";
+    if(where==='confirm') line+=' Check your inbox and confirm your email so your buddy gets credit.';
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
       ok.querySelector('.js-done-p').textContent=line;
@@ -1489,7 +1554,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var myCode=newCode(), by=kept('teel_ref'); if(by===myCode||!REF_RE.test(by)) by='';
       function done(){
         btn.disabled=false; btn.textContent=label;
-        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), ev?'inbox':'texts', form, myCode);
+        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), (by&&ev)?'confirm':'', form, myCode);
       }
       /* save it to the Google Sheet (assets/config.js -> TEEL_WAITLIST.url) */
       var url=((window.TEEL_WAITLIST||{}).url||'').trim();

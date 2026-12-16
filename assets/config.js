@@ -36,7 +36,7 @@ window.TEEL_SHOPIFY = {
    teel. preorders
    ------------------------------------------------------------
    open: false = nobody can order from the site; the buttons go to
-   the "tell me when preorders open" signup. Before setting it to
+   the "Join the preorder list" signup. Before setting it to
    true, also turn "Sell when out of stock" back on for all three
    packs in Shopify, and do the README's Preorders list.
 

@@ -213,7 +213,7 @@ add the legal business name and mailing address, and decide on governing law, be
 - Ordering is off in two places: TEEL_PREORDER.open = false in assets/config.js, and "Sell when out of stock" is off
   for all three packs in Shopify (0 in stock). Turn both on to open.
 - The page's HTML is worded for "closed"; data-open attributes hold the wording used when open. When opening, also
-  update the share title/picture, the first Preorders line in terms.html, the "Get notified" links on the legal pages, and the start date in rules.html.
+  update the share title/picture, the first Preorders line in terms.html, the "Join the preorder list" links on the legal pages, and the start date in rules.html.
 - Pack prices are in index.html (PACK and the #qtyRow buttons) and must match Shopify: $30, $56, $81.
 - Ship date: TEEL_PREORDER.ships in assets/config.js (whole page + checkout line), and the Preorders section of terms.html.
 - Checkout saves "Referral code" (buyer's own) and "Referred by" on each order.

@@ -499,6 +499,7 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .ref{margin-top:22px;padding:18px 18px 16px;border-radius:16px;background:var(--deep-2);text-align:center}
 .jm-plain .jm-ref,.jm-plain .jm-perk{display:none} /* signed up for updates only: no rewards link */
 body:not(.pre-open) .cart-btn{display:none}
+@media(max-width:560px){body:not(.pre-open) .buybar .bb-price{display:none}body:not(.pre-open) .buybar .btn-lemon{flex:1 1 auto}} /* room for the longer button */
 .buy-ref{margin-top:26px}
 .plan-list{line-height:1.45}
 .ref .ref-h{margin:0 auto;max-width:34ch;font-size:1rem;font-weight:700;line-height:1.4;color:var(--cream);text-wrap:balance}
@@ -696,10 +697,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <a href="#faq">FAQ</a>
       <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" class="nav-social">Instagram</a>
       <a href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener" class="nav-social">TikTok</a>
-      <a href="#updates" class="mobile-only" data-open="Preorder" data-open-href="#reserve">Get notified</a>
+      <a href="#updates" class="mobile-only" data-open="Preorder" data-open-href="#reserve">Join the preorder list</a>
     </div>
     <div class="nav-right">
-      <a href="#updates" class="btn btn-primary btn-lemon" data-open="Preorder" data-open-href="#reserve">Get notified</a>
+      <a href="#updates" class="btn btn-primary btn-lemon" data-open="Preorder" data-open-href="#reserve">Join the preorder list</a>
       <button class="cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.57-1.26L21.6 7H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
       <button class="menu-btn" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -717,7 +718,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap hero-inner">
       <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
       <div class="hero-cta reveal d2">
-        <a href="#updates" class="btn btn-lemon" data-open-href="#reserve"><span data-open="Preorder Batch #1">Get notified</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#updates" class="btn btn-lemon" data-open-href="#reserve"><span data-open="Preorder Batch #1">Join the preorder list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>20% off for life</strong>.</span></p>
     </div>
@@ -828,7 +829,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             </div>
           </div>
 
-          <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Tell me when preorders open</button>
+          <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Join the preorder list</button>
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
           <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
@@ -1075,14 +1076,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <label class="wl-f"><span class="sr">Phone number</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"></label>
           <label class="wl-sms" hidden><input type="checkbox" name="sms"><span><b>Text me when Batch #1 drops.</b> <small>Plus early access and offers. By checking this box you agree to receive recurring automated marketing texts from teel. at the number above. Consent isn't a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html#texts" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</small></span></label>
           <p class="wl-err" role="alert" aria-live="polite"></p>
-          <button type="submit" class="btn btn-primary btn-block" data-open="Keep me posted">Tell me when preorders open</button>
+          <button type="submit" class="btn btn-primary btn-block" data-open="Keep me posted">Join the preorder list</button>
           <p class="wl-legal">By signing up, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         </form>
         <p class="form-note">Unsubscribe anytime.</p>
         <div class="wl-done js-wait-ok" tabindex="-1">
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
           <h3 class="js-done-h">You're in.</h3>
-          <p class="js-done-p">We'll tell you when Batch #1 preorders open.</p>
+          <p class="js-done-p">You're on the preorder list. We'll tell you when Batch #1 opens.</p>
           <div class="done-follow">
             <p><b>Follow @drinkteel</b> for the Batch #1 drop and behind-the-scenes updates.</p>
             <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
@@ -1112,7 +1113,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
         <h4>Connect</h4>
-        <a href="#updates" data-open="Preorder" data-open-href="#reserve">Get notified</a>
+        <a href="#updates" data-open="Preorder" data-open-href="#reserve">Join the preorder list</a>
         <div class="foot-social">
           <a href="https://instagram.com/drinkteel" target="_blank" rel="noopener" aria-label="teel. on Instagram (@drinkteel)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 8.74a3.44 3.44 0 1 0 0-6.88 3.44 3.44 0 0 0 0 6.88zm6.75-8.94a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0z"/></svg>
@@ -1157,7 +1158,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">early next year</span></div>
     <span class="bb-price" id="bbPrice">$56</span>
-    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Get notified</button>
+    <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Join the preorder list</button>
   </div>
 </div>
 
@@ -1168,7 +1169,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="jm-top">
       <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
       <h2 id="jmTitle">You're in.</h2>
-      <p class="jm-line" id="jmLine">We'll tell you when Batch #1 preorders open.</p>
+      <p class="jm-line" id="jmLine">You're on the preorder list. We'll tell you when Batch #1 opens.</p>
       <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Preorders lock in <strong>20% off for life</strong>.</span></p>
     </div>
     <div class="ref jm-ref">
@@ -1283,7 +1284,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
 
   /* preorders on/off: TEEL_PREORDER.open in assets/config.js. While it's off, the preorder buttons go to the
-     "tell me when preorders open" signup and nothing can be added to the cart. */
+     "Join the preorder list" signup and nothing can be added to the cart. */
   var open=(window.TEEL_PREORDER||{}).open===true;
   if(open){
     document.body.classList.add('pre-open');
@@ -1511,7 +1512,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     } else { flash(b,'Link copied'); }
   });
   function showJoined(name,form){
-    var title="You're in, "+name+".", line=open?"We'll keep you posted on Batch #1.":"We'll tell you when Batch #1 preorders open.";
+    var title="You're in, "+name+".", line=open?"We'll keep you posted on Batch #1.":"You're on the preorder list. We'll tell you when Batch #1 opens.";
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
       ok.querySelector('.js-done-p').textContent=line;

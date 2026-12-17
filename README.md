@@ -234,12 +234,15 @@ Shopify emails are the `.liquid` files in google-sheet/emails/, saved in Shopify
 - `welcome.liquid`: live in the Flow "teel. Welcome email (new design)". The old one, "New Workflow", is off.
 - `buddies.liquid`: one design for all five; line 4 sets the number (1, 4, 5, 14, 15). Templates "teel. 1 buddy" and so on.
 - `batch-1-open.liquid`: the drop. Says pouches ship "early next year": update it before sending to the wait-list segment.
-- `first-month.liquid`: five emails after a customer's first order is delivered, one design; the `assign n` line picks the day
-  (0, 4, 8, 18, 27 days after delivery). DRAFT until approved. Flow: trigger "Fulfillment event created" > condition
-  fulfillmentEvent status = DELIVERED and it's the customer's first order > email, Wait, email... Subjects: "It's here. Start
-  with half.", "A little gassy? That's normal.", "Week two. Time for the full scoop.", "Week three. Don't quit now.",
-  "One month in. How do you feel?" Claims stay to regularity and feeding good bacteria. Don't add bloating, IBS, skin or brain
-  fog claims without a lawyer, and don't quote the probiotic study unless teel.'s dose matches it (2 billion spores a day).
+- `first-month.liquid` (days 0, 4, 8, 18, 27 after delivery) and `reorder.liquid` (days 31, 38, 50): one design each; the `assign n`
+  line picks the day. All eight are loaded in one Shopify Flow, "teel. First month + reorder (after delivery)", which is OFF. Turn it
+  on before the first orders ship. It starts on "Fulfillment event created" with status DELIVERED, once per customer (it adds the tag
+  first-month-started and skips anyone who has it). Reorder emails go only to people with one order, of one pouch, and stop once they
+  order again. Buyers of 2+ pouches get no reorder emails yet. In reorder.liquid, `assign subs = "on"` adds a Subscribe card: only
+  after subscriptions exist in Shopify. The 25% card shows only for customers tagged 25-off-earned, so the 25% discount itself must
+  be set up in Shopify first. Claims stay to regularity and feeding good bacteria: no bloating, IBS, skin or brain fog claims
+  without a lawyer, and don't quote the probiotic study unless teel.'s dose matches it (2 billion spores a day).
+- The sign-up confirmation shows the person's buddy link even while preorders are closed. Their code is saved with the sign-up.
 When opening, after setupReferrals makes the segments: one Flow per buddy email. Trigger: Customer joined segment (the matching
 "Referral" one). Action: Send marketing email > Your templates. Subjects: "You're in the drawing.", "You're one buddy away.",
 "You earned a free pouch.", "One. More. Buddy.", "Welcome, Founding Member."

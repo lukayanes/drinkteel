@@ -510,7 +510,9 @@ details .ans{padding:0 0 22px;max-width:66ch}
 }
 /* referral box (1, 5 and 15 buddy rewards, link, live progress) in the "you're in" window and cards */
 .ref{margin-top:22px;padding:18px 18px 16px;border-radius:16px;background:var(--deep-2);text-align:center}
-.jm-plain .jm-ref,.jm-plain .jm-perk{display:none} /* signed up for updates only: no rewards link */
+.jm-plain .jm-perk{display:none} /* joining the list alone doesn't earn the 25% */
+.jm-nolink .jm-ref,body:not(.pre-open) .ref-prog{display:none} /* no link made; or preorders closed, so nothing to count yet */
+.wl-done .ref{text-align:center}.wl-done .ref .ref-link{font-size:.84rem;padding:.65em .6em}
 body:not(.pre-open) .cart-btn{display:none}
 @media(max-width:560px){body:not(.pre-open) .buybar .bb-price{display:none}body:not(.pre-open) .buybar .btn-lemon{flex:1 1 auto}} /* room for the longer button */
 /* buddy rewards inside the Batch #1 preorder box (light version of .ref) */
@@ -543,7 +545,7 @@ body:not(.pre-open) .cart-btn{display:none}
 .ref-mine{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
 .ref-mine button{padding:4px;border:none;background:none;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline;cursor:pointer}
 .ref .ref-fine{margin:12px auto 0;max-width:46ch;font-size:.72rem;line-height:1.45;color:rgba(243,235,211,.72);text-wrap:balance}
-.toast{position:fixed;left:50%;top:18px;z-index:300;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 20px;border-radius:14px;
+.toast{position:fixed;left:16px;right:16px;margin:0 auto;top:18px;z-index:300;width:fit-content;padding:14px 20px;border-radius:14px;
   background:var(--deep-2);color:var(--cream);font-weight:600;font-size:.95rem;box-shadow:0 14px 40px rgba(5,20,28,.35);animation:rise .4s ease both}
 html.jm-lock body{overflow:hidden} /* on body, not html: html overflow would break the sticky nav */
 @keyframes jm-fade{from{opacity:0}}
@@ -831,7 +833,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
               <p class="price-per" id="pricePer">30 servings &middot; $0.87 / serving</p>
               <div class="plan-ref">
                 <p class="pr-h">Bring your buddies. Earn your rewards.</p>
-                <p class="pr-sub">When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:</p>
+                <p class="pr-sub" data-open="When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:">Join the preorder list to get your own link. Every buddy who preorders through it counts toward:</p>
                 <ul class="ref-tiers">
                   <li><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
                   <li><span><b>5 buddies:</b> A free pouch with your Batch #1 order</span></li>
@@ -1091,6 +1093,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
           <h3 class="js-done-h">You're in.</h3>
           <p class="js-done-p">You're on the preorder list. We'll tell you when Batch #1 opens.</p>
+          <div class="ref js-done-ref" hidden>
+            <p class="ref-h">Bring your buddies. Earn your rewards.</p>
+            <p class="ref-link js-ref-url">drinkteel.com</p>
+            <div class="ref-btns"><button type="button" class="btn btn-lemon js-ref-copy">Copy your link</button><button type="button" class="btn ref-share js-ref-share">Share</button></div>
+          </div>
           <div class="done-follow">
             <p><b>Follow @drinkteel</b> for the Batch #1 drop and behind-the-scenes updates.</p>
             <div class="done-social"><a class="btn btn-lemon" href="https://instagram.com/drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn btn-lemon" href="https://www.tiktok.com/@drinkteel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a></div>
@@ -1462,11 +1469,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       x.save(); x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+pw,py,px+pw,py+ph,r); x.arcTo(px+pw,py+ph,px,py+ph,r); x.arcTo(px,py+ph,px,py,r); x.arcTo(px,py,px+pw,py,r); x.closePath(); x.clip();
       x.drawImage(a[1],px,py,pw,ph); x.restore();
       var ty=py+ph+115;
-      x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 88px "Young Serif", Georgia, serif'; x.fillText("I preordered teel.",540,ty);
+      x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 88px "Young Serif", Georgia, serif'; x.fillText(open?"I preordered teel.":"I'm on the teel. list.",540,ty);
       x.font='500 40px Montserrat, Arial, sans-serif'; x.fillStyle='rgba(243,235,211,.88)';
       x.fillText('Gut health drink for men.',540,ty+70); x.fillText('Batch #1 ships '+(((window.TEEL_PREORDER||{}).ships||'').trim()||'early next year')+'.',540,ty+122);
       x.fillStyle='#F2D43D'; var w=660,h=112,l=(1080-w)/2,t=ty+175; x.beginPath(); x.moveTo(l+h/2,t); x.arcTo(l+w,t,l+w,t+h,h/2); x.arcTo(l+w,t+h,l,t+h,h/2); x.arcTo(l,t+h,l,t,h/2); x.arcTo(l,t,l+w,t,h/2); x.fill();
-      x.fillStyle='#1F6384'; x.font='800 40px Montserrat, Arial, sans-serif'; x.fillText('PREORDER WITH MY LINK',540,t+h/2+14);
+      x.fillStyle='#1F6384'; x.font='800 40px Montserrat, Arial, sans-serif'; x.fillText(open?'PREORDER WITH MY LINK':'JOIN WITH MY LINK',540,t+h/2+14);
       x.fillStyle='rgba(243,235,211,.75)'; x.font='500 34px Montserrat, Arial, sans-serif'; x.fillText('drinkteel.com',540,1862);
       return new Promise(function(ok){ cv.toBlob(function(b){ ok(new File([b],'teel-preorder.png',{type:'image/png'})); },'image/png'); });
     });
@@ -1490,7 +1497,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     var url=((window.TEEL_WAITLIST||{}).url||'').trim(), line=document.getElementById('jmLine');
     if(!jm||!url||!REF_RE.test(code)) return;
     setReferral(code);
-    jmCard.classList.remove('jm-plain');
+    jmCard.classList.remove('jm-plain','jm-nolink');
     document.getElementById('jmTitle').textContent='Your rewards.';
     line.textContent='Checking your buddies...';
     document.querySelectorAll('.js-prog').forEach(function(el){ el.textContent='...'; });
@@ -1519,15 +1526,16 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       toast('Story image saved and your link copied. Post it and add the link sticker.');
     } else { flash(b,'Link copied'); }
   });
-  function showJoined(name,form){
+  function showJoined(name,form,code){
+    setReferral(code);
     var title="You're in, "+name+".", line=open?"We'll keep you posted on Batch #1.":"You're on the preorder list. We'll tell you when Batch #1 opens.";
     document.querySelectorAll('.js-wait-ok').forEach(function(ok){
       ok.querySelector('.js-done-h').textContent=title;
       ok.querySelector('.js-done-p').textContent=line;
-      ok.classList.add('on'); ok.parentNode.classList.add('wl-joined');
+      ok.querySelector('.js-done-ref').hidden=!code; ok.classList.add('on'); ok.parentNode.classList.add('wl-joined');
     });
     document.body.classList.add('has-joined');
-    if(jm){ jmCard.classList.add('jm-plain'); document.getElementById('jmTitle').textContent=title; document.getElementById('jmLine').textContent=line; }
+    if(jm){ jmCard.classList.add('jm-plain'); jmCard.classList.toggle('jm-nolink',!code); document.getElementById('jmTitle').textContent=title; document.getElementById('jmLine').textContent=line; }
     openJoined(form.parentNode.querySelector('.js-wait-ok'));
   }
   document.querySelectorAll('form.js-wait').forEach(function(form){
@@ -1558,7 +1566,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var myCode=open?'':newCode(), by=open?'':kept('teel_ref'); if(!REF_RE.test(by)) by='';
       function done(){
         btn.disabled=false; btn.textContent=label;
-        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), form);
+        showJoined(fv.charAt(0).toUpperCase()+fv.slice(1), form, myCode);
       }
       /* save it to the Google Sheet (assets/config.js -> TEEL_WAITLIST.url) */
       var url=((window.TEEL_WAITLIST||{}).url||'').trim();

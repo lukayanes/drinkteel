@@ -189,6 +189,7 @@ section,#reserve{scroll-margin-top:88px}
 .fb-mini .fb-ink{color:var(--teal);fill:var(--teal)}
 .fb-mini b{font-size:.92rem;font-weight:700;color:var(--ink)}
 .fb-mini span{display:block;font-size:.84rem;line-height:1.35}
+.fb-mini strong{font-weight:700;color:var(--ink)}
 .fb-mini .fb-track{display:block;height:7px;margin:6px 0;background:rgba(31,99,132,.16)}
 .fb-mini .fb-track i{background:var(--teal)}
 /* once all 1,000 are claimed, the 25% lines come down by themselves */
@@ -257,7 +258,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .radio{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;flex:0 0 auto}
 .pill.sel,.plan.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sel > .radio,.sel .plan-top > .radio{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
-.res-help{font-size:.84rem;color:var(--muted);margin:0 0 22px}
 .plan{border:1px solid var(--line-2);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:10px}
 .plan.disabled{opacity:.55}
 .plan-top{display:flex;align-items:center;gap:12px}
@@ -267,6 +267,10 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .price-now{font-family:var(--serif);font-size:1.7rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .price-was{font-size:.95rem;color:var(--muted);text-decoration:line-through;margin-right:6px}
 .price-save{display:inline-block;margin-top:5px;background:var(--ink);color:#fff;font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.qty-row p{font-size:.95rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.qty-row .qty-step{margin:0;flex:0 0 auto}
+.qty-row .qty-step button{width:46px;height:44px}
 .plan-body{margin:12px 0 0 27px;padding-top:12px;border-top:1px solid var(--line)}
 .price-per{font-size:.88rem;font-weight:500;color:var(--ink)}
 .product .btn-block{margin-top:8px;padding:1.15em 2em}
@@ -831,17 +835,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
         <div class="reserve" id="reserve">
           <p class="res-label res-flavor">Flavor</p>
-          <div class="pill-row pill-flavor">
+          <div class="pill-row pill-flavor" style="margin-bottom:20px">
             <span class="pill sel" data-static><i class="radio"></i>Lemon Ginger<small>&middot; more flavors soon</small></span>
           </div>
-
-          <p class="res-label" style="margin-top:20px">How many pouches?</p>
-          <div class="qty-step" id="qtyStep">
-            <button type="button" data-step="-1" aria-label="One less pouch">&minus;</button>
-            <output id="qtyNow" aria-live="polite">1</output>
-            <button type="button" data-step="1" aria-label="One more pouch">+</button>
-          </div>
-          <p class="res-help">Each pouch is 30 servings, about a month.</p>
 
           <div class="plan sel wl-card">
             <div class="plan-top">
@@ -850,6 +846,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
               <div class="plan-price"><span class="price-was" id="priceWas">$45</span><span class="price-now" id="priceNow">$25.99</span><br><span class="price-save" id="priceSave">Save $19.01</span></div>
             </div>
             <div class="plan-body">
+              <div class="qty-row">
+                <p id="qtyLabel">How many pouches?</p>
+                <div class="qty-step" id="qtyStep" role="group" aria-labelledby="qtyLabel">
+                  <button type="button" data-step="-1" aria-label="One less pouch">&minus;</button>
+                  <output id="qtyNow" aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="One more pouch">+</button>
+                </div>
+              </div>
               <p class="price-per" id="pricePer">30 servings &middot; $0.87 / serving</p>
               <!-- small copy of the founders list logo below; filled by the same count -->
               <a class="fb-mini" id="fbMini" href="#founders-list">
@@ -859,7 +863,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
                   <g clip-path="url(#fbClipS)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
                   <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
                 </svg>
-                <span><b id="fbMiniNum">1,000 founders pouches</b><i class="fb-track" aria-hidden="true"><i></i></i><span id="fbMiniTxt">Each one fills in the logo.</span></span>
+                <span><b id="fbMiniNum">1,000 founders pouches</b><i class="fb-track" aria-hidden="true"><i></i></i><span id="fbMiniTxt">Each one locks in <strong>25% off for life</strong>.</span></span>
               </a>
             </div>
           </div>
@@ -1367,9 +1371,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     function show(n){
       n=Math.max(0,Math.min(goal,n)); share=n/goal;
       num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' pouches claimed';
-      var pct=(n&&share<.01?'<1':Math.floor(share*100))+'%';
-      document.getElementById('fbPct').textContent=pct;
-      document.getElementById('fbMiniNum').textContent=num.textContent+' '+txt.textContent; document.getElementById('fbMiniTxt').textContent=pct+' filled';
+      document.getElementById('fbPct').textContent=(n&&share<.01?'<1':Math.floor(share*100))+'%';
+      document.getElementById('fbMiniNum').textContent=num.textContent+' '+txt.textContent;
       if(n>=goal){
         box.classList.add('fb-full'); mini.classList.add('fb-full'); document.getElementById('fbMiniTxt').textContent='Logo finished.'; document.body.classList.add('founders-full');
         document.getElementById('fbTitle').textContent='Logo finished.';

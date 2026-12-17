@@ -221,18 +221,18 @@ section,#reserve{scroll-margin-top:88px}
 /* benefits strip: runs right to left where organised.co runs its press logos.
    Two identical lists; the track slides by exactly one so the loop is seamless. */
 .marquee{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
-.mq-track{display:flex;width:max-content;animation:mq 50s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mq-track{display:flex;width:max-content;animation:mq 85s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media(hover:hover) and (pointer:fine){.marquee:hover .mq-track{animation-play-state:paused}}
 .marquee-dark{background:var(--deep-2);border-bottom:none}
-.marquee-dark .mq-track{animation-duration:42s}
-.marquee-dark .mq-list li{color:var(--cream);font-size:1.2rem;gap:30px;padding:18px 0 18px 30px}
-.marquee-dark .mq-list li::after{box-shadow:none;width:6px;height:6px}
-.mq-list{display:flex;align-items:center;flex:0 0 auto;margin:0;padding:0;list-style:none}
-.mq-list li{display:flex;align-items:center;gap:34px;padding:22px 0 22px 34px;white-space:nowrap;font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:var(--teal)}
-.mq-list li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep);flex:0 0 auto}
+.marquee-dark .mq-track{animation-duration:76s}
+.marquee-dark .mq-list li{color:var(--cream);font-size:.98rem;gap:24px;padding:10px 0 10px 24px}
+.marquee-dark .mq-list li::after{box-shadow:none;width:5px;height:5px}
+.mq-list{display:flex;align-items:center;justify-content:space-around;min-width:100vw;flex:0 0 auto;margin:0;padding:0;list-style:none}
+.mq-list li{display:flex;align-items:center;gap:26px;padding:12px 0 12px 26px;white-space:nowrap;font-family:var(--serif);font-size:1.08rem;line-height:1.2;color:var(--teal)}
+.mq-list li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep);flex:0 0 auto}
 @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media(max-width:560px){.mq-list li{font-size:1.15rem;gap:24px;padding:16px 0 16px 24px}.mq-track{animation-duration:40s}}
-@media(prefers-reduced-motion:reduce){.mq-track{animation-duration:110s!important}}
+@media(max-width:560px){.mq-list li{font-size:.98rem;gap:20px;padding:10px 0 10px 20px}.mq-track{animation-duration:76s}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation-duration:170s!important}}
 
 /* shared section bits */
 section{padding:clamp(48px,5.5vw,72px) 0}
@@ -292,6 +292,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .plan-body{margin:12px 0 0 27px;padding-top:12px;border-top:1px solid var(--line)}
 .price-per{font-size:.88rem;font-weight:500;color:var(--ink)}
 .product .btn-block{margin-top:8px;padding:1.15em 2em}
+.pay{display:block;width:min(100%,360px);height:auto;margin:14px auto 0}
 .res-trust{margin-top:12px;text-align:center;font-size:.84rem;color:var(--muted)}
 /* preorder card */
 .wl-free{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--teal)}
@@ -886,6 +887,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           </div>
 
           <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Join the preorder list</button>
+          <img class="pay" src="assets/pay.svg" width="394" height="28" alt="Apple Pay, Google Pay, Shop Pay, PayPal, Visa, Mastercard, American Express and Discover" loading="lazy">
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
 
         </div>
@@ -1224,6 +1226,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
     <div class="ticket js-offer tk-cart"><div class="tk-in"><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p></div></div>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
+    <img class="pay" src="assets/pay.svg" width="394" height="28" alt="Apple Pay, Google Pay, Shop Pay, PayPal, Visa, Mastercard, American Express and Discover" loading="lazy">
   </div>
 </aside>
 

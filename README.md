@@ -260,3 +260,5 @@ Then deploy google-sheet/Code.gs as a new version and run setupReferrals once. H
 of Code.gs. People check progress with "See your rewards" or drinkteel.com/?my=CODE. The giveaway has its own
 rules page (rules.html; drafted, not lawyer-reviewed) with a free email entry: those entries are by hand, so tag
 them referral-1-giveaway in Shopify or keep a list for the drawing.
+
+Payment logos (`assets/pay.svg`, under the order and checkout buttons) match what's on in Shopify > Settings > Payments (Dec 17, 2026). If you turn a method on or off there, update the picture and its alt text.

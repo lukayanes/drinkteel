@@ -252,6 +252,9 @@ Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/
 
 Shopify runs the sign-in: people type their email, Shopify emails a 6-digit code, and they land back on account.html. There are no
 passwords (Shopify retired them for new stores in Feb 2026). The page shows orders, the 25% status and buddy rewards.
+- Addresses: sign-in is account.drinkteel.com (Shopify > Domains, target Customer Accounts, primary) and the Shopify store
+  is shop.drinkteel.com (primary for Online Store). GoDaddy has a CNAME for each to shops.myshopify.com. drinkteel.com stays on GitHub.
+  The code page and checkout use the teal logo, cream, Young Serif and Montserrat (the code page stays white: Shopify's choice).
 - Settings: TEEL_ACCOUNT in assets/config.js, and Shopify > Headless > My Store Headless > Customer Account API > Application setup
   (callback https://drinkteel.com/account.html, origin https://drinkteel.com, logout = the callback). Change both if the domain changes.
 - Orders, name and buddy tags come from Shopify (ref-CODE, referrals-N, the reward tags, 25-off-eligible / 25-off-earned).

@@ -64,10 +64,12 @@ window.TEEL_WAITLIST = {
    is public. It comes from Shopify > Headless > My Store Headless
    > Customer Account API, where drinkteel.com is also listed as
    an allowed address. Change the domain there if it ever changes.
+   Sign-in lives at account.drinkteel.com (Shopify > Domains, target
+   Customer Accounts); the Shopify store itself is shop.drinkteel.com.
    ============================================================ */
 window.TEEL_ACCOUNT = {
   clientId: "db6f8b50-4c2a-435c-95cb-a6696aee336b",
-  auth: "https://shopify.com/authentication/82625265687",
-  api: "https://shopify.com/82625265687/account/customer/api/2026-10/graphql",
-  profile: "https://shopify.com/82625265687/account/profile"
+  auth: "https://account.drinkteel.com/authentication",
+  api: "https://account.drinkteel.com/customer/api/2026-10/graphql",
+  profile: "https://account.drinkteel.com/profile"
 };

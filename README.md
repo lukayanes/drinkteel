@@ -230,11 +230,14 @@ on the page (class `js-offer`) hides by itself. When opening:
 
 ## Emails
 
-Designs live in google-sheet/emails/: `welcome.liquid`, `batch-1-open.liquid` and `buddies.liquid` (one design for all five
-buddy emails; only the number on line 1 changes: 1, 4, 5, 14 or 15). They are saved in Shopify under Messaging > Templates.
-Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/, so publish before using new ones.
-Shopify's code box doesn't accept pasting from Claude's browser; the code is short so it can be typed in.
-When opening: turn on the five buddy Flows, and replace SHIP_DATE in the drop email before sending it.
+Shopify emails are the `.liquid` files in google-sheet/emails/, saved in Shopify under Messaging > Templates:
+- `welcome.liquid`: live in the Flow "teel. Welcome email (new design)". The old one, "New Workflow", is off.
+- `buddies.liquid`: one design for all five; line 4 sets the number (1, 4, 5, 14, 15). Templates "teel. 1 buddy" and so on.
+- `batch-1-open.liquid`: the drop. Says pouches ship "early next year": update it before sending to the wait-list segment.
+When opening, after setupReferrals makes the segments: one Flow per buddy email. Trigger: Customer joined segment (the matching
+"Referral" one). Action: Send marketing email > Your templates. Subjects: "You're in the drawing.", "You're one buddy away.",
+"You earned a free pouch.", "One. More. Buddy.", "Welcome, Founding Member."
+Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/. `build.py` writes the confirm email into Code.gs.
 
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 

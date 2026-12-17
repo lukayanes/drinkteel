@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"><title>teel.</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');</style></head>
+<body style="margin:0;background:#F3EBD3">
+{% assign n = 31 %}
+{% assign subs = "off" %}
+{% case n %}
+{% when 31 %}{% assign strip = "TIME TO RESTOCK" %}{% assign head = "Almost out? Stay on it." %}{% assign sub = "Your pouch runs out in a few days." %}{% assign body = "You did half scoops the first week, so you have a few days left. Order now and you won't miss one." %}{% assign btn = "Order your next pouch" %}{% assign link = "https://drinkteel.com/#reserve" %}
+{% assign t1 = "keep|Why keep going." %}{% assign c1 = "It works while you take it|Fiber helps keep you regular on the days you get it. Without it, most guys are back to about half of what they need.;The hard part is over|Week one is the gassy one. You're past it.;You already have the habit|One scoop, same time, every day. Keep it." %}
+{% assign t2 = "again|Ordering again." %}{% assign c2 = "Stay at a full scoop|No need to go back to half. Your gut is used to it.;Order a few days early|That gives it time to get to you." %}
+{% when 38 %}{% assign strip = "DON'T LOSE THE HABIT" %}{% assign head = "Ran out? Pick it back up." %}{% assign sub = "You already did the hard part." %}{% assign body = "You put in a full month. If life got in the way, no big deal. One scoop and you're back on it." %}{% assign btn = "Get back on it" %}{% assign link = "https://drinkteel.com/#reserve" %}
+{% assign t1 = "pickup|Picking it back up." %}{% assign c1 = "Off a week or two?|Go right back to a full scoop.;Off longer than that?|Do half a scoop for a few days first.;Keep the water up|14 oz with your scoop, plus an extra glass or two a day." %}
+{% assign t2 = "back|What you get back." %}{% assign c2 = "8g of fiber a day|About a fifth of what a man under 50 needs.;Staying regular|Fiber helps keep you on a schedule.;A fed gut|Good gut bacteria use our fiber as food." %}
+{% when 50 %}{% assign strip = "ONE LAST THING" %}{% assign head = "Not for you? Tell us why." %}{% assign sub = "Hit reply. We read every one." %}{% assign body = "This is the last time we'll ask about your next pouch. If teel. wasn't for you, we want to know what went wrong." %}{% assign btn = "Tell us what happened" %}{% assign link = "mailto:hello@drinkteel.com?subject=My%20first%20month" %}
+{% assign t1 = "was|Was it one of these?" %}{% assign c1 = "The taste|Try it colder, or with a little more water.;The gas|Go back to half a scoop and stay there longer.;I kept forgetting|Leave the pouch next to your coffee or your gym bag." %}
+{% assign t2 = "still|Still want it?" %}{% assign c2 = "Your next pouch|It's at drinkteel.com whenever you're ready." %}
+{% endcase %}
+{% assign tg = customer.tags | join: "," %}{% if tg contains "25-off-earned" %}{% assign c2 = "Your 25% off|It's locked in for life. Order with this same email.;" | append: c2 %}{% endif %}
+{% if subs == "on" %}{% assign c2 = c2 | append: ";Never run out|Subscribe and a pouch shows up every month. Skip or cancel any time." %}{% endif %}
+{% assign F = "font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;" %}{% assign U = "https://drinkteel.com/assets/email/" %}
+{% assign W = "background:#FFFFFF;" | append: F | append: "padding:" %}{% assign Y = W | replace: "FFFFFF", "F2D43D" %}{% assign T = W | replace: "FFFFFF", "1F6384" %}{% assign N = W | replace: "FFFFFF", "173A4C" %}
+{% assign I = "display:block;width:100%;height:auto;border:0" %}
+{% assign B = "display:block;max-width:380px;margin:0 auto;color:#173A4C;font-size:17px;font-weight:800;text-decoration:none;padding:17px 20px;border-radius:99px;border:2px solid #173A4C;border-right-width:5px;border-bottom-width:6px;background:" %}
+{% assign K = "margin:0 0 12px;border-radius:16px;background:" %}{% assign P = "margin:0;font-size:17px;line-height:1.55;color:#36464F;font-weight:" %}
+{% assign S = "margin:0 0 14px;font-size:12px;line-height:1.6;color:#F3EBD3" %}{% assign H = "display:block;font-size:19px;line-height:1.3;font-weight:800;color:" %}
+<div style="display:none;max-height:0;overflow:hidden">{{sub}}{% for i in (1..60) %}&nbsp;&zwnj;{% endfor %}</div>
+<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
+<tr><td align="center" style="{{N}}12px"><b style="font-size:13px;letter-spacing:.06em;color:#F2D43D">{{strip}}</b></td></tr>
+<tr><td align="center" style="{{W}}24px 0 8px"><div style="max-width:150px"><img width="150" style="{{I}}" src="{{U}}logo.png" alt="teel."></div></td></tr>
+<tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}h-r{{n}}.png" alt="{{head}}"></td></tr>
+<tr><td align="center" style="{{W}}6px 40px 0"><p style="{{P}}600">{{sub}}</p></td></tr>
+<tr><td align="center" style="{{W}}20px 40px 24px"><a href="{{link}}" style="{{B}}#F2D43D">{{btn}}</a></td></tr>
+<tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}p-r{{n}}.jpg" alt="teel."></td></tr>
+<tr><td align="center" style="{{W}}20px 48px 14px"><p style="{{P}}500">Hey {{ customer.first_name | default: "there" }}. {{body}}</p></td></tr>
+<tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}w-lemon.png" alt=""></td></tr>
+{% assign x = t1 | split: "|" %}<tr><td align="center" style="{{Y}}0"><img width="600" style="{{I}}" src="{{U}}s-{{x[0]}}.png" alt="{{x[1]}}"></td></tr>
+<tr><td align="center" style="{{Y}}6px 32px 8px">{% assign cs = c1 | split: ";" %}{% for c in cs %}{% assign x = c | split: "|" %}<table width="100%" cellpadding="0" cellspacing="0" style="{{K}}#FBF6EA"><tr><td align="left" style="padding:16px 20px;{{F}}font-size:15px;line-height:1.5;color:#36464F"><b style="{{H}}#1F6384">{{x[0]}}</b>{{x[1]}}</td></tr></table>{% endfor %}</td></tr>
+<tr><td align="center" style="{{Y}}0"><img width="600" style="{{I}}" src="{{U}}w-lemon-teal.png" alt=""></td></tr>
+{% assign x = t2 | split: "|" %}<tr><td align="center" style="{{T}}0"><img width="600" style="{{I}}" src="{{U}}s-{{x[0]}}.png" alt="{{x[1]}}"></td></tr>
+<tr><td align="center" style="{{T}}6px 32px 8px">{% assign cs = c2 | split: ";" %}{% for c in cs %}{% assign x = c | split: "|" %}<table width="100%" cellpadding="0" cellspacing="0" style="{{K}}#173A4C"><tr><td align="left" style="padding:16px 20px;{{F}}font-size:15px;line-height:1.5;color:#FFFFFF"><b style="{{H}}#F2D43D">{{x[0]}}</b>{{x[1]}}</td></tr></table>{% endfor %}</td></tr>
+<tr><td style="{{T}}0 0 18px;font-size:1px;line-height:1px">&nbsp;</td></tr>
+<tr><td align="center" style="{{N}}26px 40px 30px"><p style="{{S}}">Pregnant or nursing, on medication, or have a medical condition? Talk to your doctor first.<br><br><i>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease.</i></p>
+<div style="max-width:150px"><img width="150" style="{{I}}" src="{{U}}logo-foot.png" alt="teel."></div>
+<p style="font-size:15px;font-weight:700;color:#F3EBD3"><a href="https://instagram.com/drinkteel" style="color:#F2D43D;text-decoration:none">Instagram</a> &nbsp;&middot;&nbsp; <a href="https://www.tiktok.com/@drinkteel" style="color:#F2D43D;text-decoration:none">TikTok</a></p>
+<p style="{{S}}">Teel Nutrition LLC<br>260 1st Ave S, Ste 200 #120, St. Petersburg, FL 33701<br><a href="{{ unsubscribe_url }}" style="color:#F3EBD3">Unsubscribe</a></p></td></tr>
+</table></td></tr></table>{{ open_tracking_block }}</body></html>

@@ -27,7 +27,8 @@
     var hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.verifier));
     location.href = cfg.auth + '/oauth/authorize?' + new URLSearchParams({
       client_id: cfg.clientId, response_type: 'code', scope: 'openid email customer-account-api:full', redirect_uri: BACK,
-      state: t.state, nonce: t.nonce, code_challenge: b64(hash), code_challenge_method: 'S256', login_hint: email });
+      state: t.state, nonce: t.nonce, code_challenge: b64(hash), code_challenge_method: 'S256', login_hint: email,
+      login_hint_mode: 'submit' });   /* straight to "Enter code", past Shopify's page with the Shop app button */
   }
   async function token(body) {
     body.client_id = cfg.clientId;
@@ -158,10 +159,10 @@
     e.preventDefault();
     var v = $('inEmail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('inErr').textContent = v ? "That email doesn't look right." : 'Add your email.'; $('inEmail').focus(); return; }
-    $('inErr').textContent = ''; $('inBtn').disabled = true; $('inBtn').textContent = 'One second...';
+    $('inErr').textContent = ''; $('inBtn').disabled = true; $('inBtn').textContent = 'Sending...';
     signIn(v).catch(function () { reset(); $('inErr').textContent = 'Something went wrong. Please try again.'; });
   });
-  function reset() { $('inBtn').disabled = false; $('inBtn').textContent = 'Continue'; }
+  function reset() { $('inBtn').disabled = false; $('inBtn').textContent = 'Email me a code'; }
   window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
   $('retry').addEventListener('click', load);
   $('out').addEventListener('click', function () {

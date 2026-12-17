@@ -158,25 +158,30 @@ section,#reserve{scroll-margin-top:88px}
 }
 
 /* founders list: the logo is the progress bar. JS sets the fill from the real pouch count (assets/shopify.js). */
-.founders-bar{background:var(--deep-2);color:#fff;padding:22px 0}
-.fb-row{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}
-.fb-logo{flex:0 0 clamp(150px,15vw,190px)}
+.fb-row{display:grid;grid-template-columns:clamp(190px,20vw,250px) 1fr auto;align-items:center;gap:clamp(22px,4vw,56px)}
 .fb-logo svg{display:block;width:100%;height:auto;overflow:visible}
 .fb-ghost{color:#fff;fill:#fff;opacity:.16;filter:grayscale(1) brightness(3)}
 .fb-ink{color:var(--cream);fill:var(--cream)}
 .fb-dot{fill:var(--lemon);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .4s 1.5s,transform .6s 1.5s cubic-bezier(.3,1.6,.5,1)}
 .fb-full .fb-dot{opacity:1;transform:none}
 #fbFill{transform-origin:111px 0;transform:scaleX(var(--p,0));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.fb-copy{flex:1;min-width:0}
-.fb-copy h2{color:#fff;font:600 1.05rem/1.3 var(--body);letter-spacing:0}
-.fb-copy h2 b{font:400 1.75rem/1 var(--serif);color:var(--lemon);font-variant-numeric:lining-nums tabular-nums;margin-right:4px}
-.fb-copy p{margin-top:4px;font-size:.95rem;color:#E5D9BD}
-.fb-copy strong{color:var(--lemon)}
-/* phones: logo and count only; the button is already in the bar at the bottom of the screen */
-@media(max-width:700px){.founders-bar{padding:18px 0}.fb-row{gap:16px}.fb-logo{flex-basis:104px}.fb-row .btn{display:none}.fb-copy h2{font-size:.9rem}.fb-copy h2 b{font-size:1.4rem}.fb-copy p{font-size:.82rem;line-height:1.4}}
-@media(prefers-reduced-motion:reduce){#fbFill,.fb-dot{transition:none}}
+.fb-track{height:10px;margin-top:12px;border-radius:99px;background:rgba(243,235,211,.18);overflow:hidden}
+.fb-track i{display:block;height:100%;border-radius:99px;background:var(--lemon);width:calc(var(--p,0)*100%);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.fb-pct{margin-top:6px;font-size:.86rem;font-weight:600;line-height:1.2;color:#E5D9BD}
+.fb-pct b{color:var(--lemon);font-variant-numeric:tabular-nums}
+.fb-kick{font-size:.92rem;font-weight:700;color:var(--lemon)}
+.fb-copy h2{color:#fff;font-size:clamp(1.5rem,2.3vw,2rem);margin:2px 0 4px}
+.fb-sub{font-size:.98rem;color:#E5D9BD}
+.fb-sub strong{color:var(--lemon)}
+.fb-go{display:flex;flex-direction:column;gap:10px}
+.fb-go .btn{justify-content:center}
+.fb-count{display:flex;align-items:center;gap:10px;max-width:270px;font-size:.92rem;font-weight:600;line-height:1.3}
+.fb-count b{font:400 2rem/1 var(--serif);color:var(--lemon);font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:960px){.fb-row{grid-template-columns:200px 1fr}.fb-go{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
+/* phones: the button is already in the bar at the bottom of the screen */
+@media(max-width:700px){.founders-bar{padding:22px 0}.fb-row{grid-template-columns:118px 1fr;gap:14px 18px}.fb-go .btn{display:none}.fb-track{height:8px;margin-top:8px}.fb-pct,.fb-kick{font-size:.78rem}.fb-copy h2{font-size:1.25rem;line-height:1.15}.fb-sub{font-size:.84rem;line-height:1.4}.fb-count{max-width:none;font-size:.86rem}.fb-count b{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){#fbFill,.fb-dot,.fb-track i{transition:none}}
 /* once all 1,000 are claimed, the 25% lines come down by themselves */
-.founders-full .js-offer{display:none!important}
 
 /* benefits strip: runs right to left where organised.co runs its press logos.
    Two identical lists; the track slides by exactly one so the loop is seamless. */
@@ -395,34 +400,25 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 @media(max-width:520px){.month{grid-template-columns:1fr}.month .when{min-height:0;padding-top:28px}}
 
 /* founders */
-.founders{}
-.founders-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:start}
-.f-photo{margin:0;position:sticky;top:96px;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tile)}
-.f-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.f-kicker{display:block;font-size:.9rem;font-weight:500;color:var(--muted);margin-bottom:10px}
-.f-copy h2{font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:18px}
-.f-copy p{max-width:56ch;margin-bottom:14px}
-.f-copy .f-lead{font-family:var(--serif);font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.35;color:var(--ink)}
-.f-symptoms{margin:24px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px 10px}
-.f-label{display:block;font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:6px}
-.f-tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.f-tags li{padding:9px 0;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
-.f-tags li:nth-child(-n+2){border-top:none}
-.f-chapter{margin-top:30px}
-.f-copy .f-story{margin:22px 0 0;color:var(--text)}
-.f-copy .f-story + .f-story{margin-top:14px;font-weight:600;color:var(--ink)}
-.f-chapter h3{font-size:1.45rem;margin-bottom:8px}
-.f-copy .f-chapter p{margin:0}
-.f-hurdles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.f-hurdle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.f-hurdle h4{font-size:1.15rem;margin-bottom:4px}
-.f-copy .f-hurdle p{margin:0;font-size:.9rem}
-.f-quote{margin:36px 0 0;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.3;color:var(--teal);max-width:28ch}
-.f-copy .f-note{margin-top:22px;font-size:.92rem;color:var(--muted)}
-.f-sign{margin-top:26px;font-family:var(--serif);font-size:1.3rem;color:var(--teal)}
-.f-sign span{display:block;font-family:var(--body);font-size:.86rem;color:var(--muted)}
-@media(max-width:900px){.founders-grid{grid-template-columns:1fr}.f-photo{position:relative;top:auto}}
-@media(max-width:520px){.f-tags{grid-template-columns:1fr}.f-tags li:nth-child(2){border-top:1px solid var(--line)}.f-hurdles{grid-template-columns:1fr}}
+.founders-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,5.5vw,80px);align-items:center}
+.f-photo{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.7}
+.f-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.f-copy h2{font-size:clamp(2.3rem,4vw,3.3rem)}
+.f-lead{margin-top:12px;font-size:1.12rem;font-weight:600;color:var(--ink)}
+.f-run{margin:22px 0 24px;padding:22px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-family:var(--serif);font-size:clamp(1.55rem,2.75vw,2.3rem);line-height:1.22;letter-spacing:-.01em;color:var(--teal)}
+.f-run span{white-space:nowrap}
+.f-run span:nth-child(even){color:#8A6F0E}
+.f-story{max-width:56ch;font-size:1.02rem;line-height:1.65}
+.f-story+.f-story{margin-top:14px}
+.f-story b{font-weight:700;color:var(--ink)}
+.f-sign{margin-top:16px;font-family:var(--serif);font-size:1.25rem;color:var(--teal)}
+.f-why{margin-top:clamp(32px,4.4vw,56px);background:var(--deep-2);color:#fff;border-radius:var(--r);padding:clamp(24px,3vw,36px)}
+.f-why h3{color:#fff;font-size:clamp(1.4rem,2.2vw,1.8rem)}
+.f-why ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,34px)}
+.f-why li{font-size:.95rem;line-height:1.45;color:#E5D9BD}
+.f-why b{display:block;margin-bottom:3px;font-size:1.05rem;font-weight:700;color:var(--lemon)}
+.f-note{margin-top:18px;font-size:.88rem;color:var(--muted);text-align:center}
+@media(max-width:900px){.founders-grid{grid-template-columns:1fr}.f-photo{aspect-ratio:1/1;max-width:560px}.f-why ul{grid-template-columns:1fr 1fr}}
 
 /* faq: plain rows, square +/- buttons */
 .faq-wrap{max-width:920px}
@@ -665,16 +661,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   .month h3{font-size:1.15rem}
   .ritual-note{margin-top:24px}
   /* founders: square photo, symptoms in two columns, hurdles as plain rows */
-  .f-photo{aspect-ratio:1/1}
-  .f-photo img{object-position:50% 22%}
-  .f-symptoms{padding:14px 16px 8px}
-  .f-tags{grid-template-columns:1fr 1fr;column-gap:16px}
-  .f-tags li{font-size:.9rem}
-  .f-tags li:nth-child(2){border-top:none}
-  .f-hurdles{gap:0;margin-top:10px;border-top:1px solid var(--line)}
-  .f-hurdle{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
-  .f-hurdle h4{font-size:1.05rem;margin-bottom:2px}
-  .f-quote{margin-top:30px}
 }
 
 /* motion: one quiet entrance on the hero, plus the benefits strip */
@@ -865,19 +851,27 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <!-- FOUNDERS LIST: the logo fills in as the first 1,000 pouches are claimed; the dot lights up last -->
   <section class="founders-bar" id="founders-list" aria-labelledby="fbTitle">
     <div class="wrap fb-row">
-      <div class="fb-logo" id="fbLogo" role="img" aria-label="The teel. logo, filling in as pouches are claimed">
+      <div class="fb-art">
+        <div class="fb-logo" id="fbLogo" role="img" aria-label="The teel. logo, filling in as pouches are claimed">
         <svg viewBox="111 60 3979 1610" aria-hidden="true">
           <defs><clipPath id="fbClip"><rect id="fbFill" x="111" y="0" width="3384" height="1751"/></clipPath></defs>
           <use href="#wm" width="4165.94" height="1751" class="fb-ghost"/>
           <g clip-path="url(#fbClip)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
           <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
         </svg>
+        </div>
+        <div class="fb-track" aria-hidden="true"><i></i></div>
+        <p class="fb-pct"><b id="fbPct">0%</b> filled</p>
       </div>
       <div class="fb-copy">
-        <h2 id="fbTitle"><b id="fbNum">1,000</b> <span id="fbTxt">founders pouches, opening soon</span></h2>
-        <p id="fbSub">The first 1,000 pouches lock in <strong>25% off for life</strong>.</p>
+        <p class="fb-kick">The founders list</p>
+        <h2 id="fbTitle">Help us finish the logo.</h2>
+        <p class="fb-sub" id="fbSub">The first 1,000 pouches lock in <strong>25% off for life</strong>.</p>
       </div>
-      <a href="#updates" class="btn btn-lemon" data-open="Claim yours" data-open-href="#reserve">Join the preorder list</a>
+      <div class="fb-go">
+        <p class="fb-count"><b id="fbNum">1,000</b><span id="fbTxt">pouches up for grabs. Preorders open soon.</span></p>
+        <a href="#updates" class="btn btn-lemon" data-open="Claim yours" data-open-href="#reserve">Join the preorder list</a>
+      </div>
     </div>
   </section>
 
@@ -1000,37 +994,30 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
   <!-- FOUNDERS: story, group photo and names from the founders (Dec 10 2026). -->
   <section class="founders" id="founders">
-    <div class="wrap founders-grid">
-      <figure class="f-photo">
-        <img src="assets/founders.jpg" alt="The three founders of teel. standing together outside" width="1000" height="1250" loading="lazy">
-      </figure>
-      <div class="f-copy">
-        <h2>Why we made teel<span class="dot">.</span></h2>
-        <p class="f-lead">For a long time, our guts ran our lives.</p>
-        <div class="f-symptoms">
-          <span class="f-label">Between the three of us</span>
-          <ul class="f-tags">
-            <li>Diarrhea 4&ndash;5x a day</li>
-            <li>Bloating</li>
-            <li>IBS</li>
-            <li>Hemorrhoids</li>
-            <li>Acne</li>
-            <li>Feeling sluggish</li>
-            <li>Brain fog</li>
-          </ul>
+    <div class="wrap">
+      <div class="founders-grid">
+        <figure class="f-photo">
+          <img src="assets/founders.jpg" alt="The three founders of teel. standing together outside" width="1000" height="1250" loading="lazy">
+        </figure>
+        <div class="f-copy">
+          <h2>Why we made teel<span class="dot">.</span></h2>
+          <p class="f-lead">For a long time, our guts ran our lives.</p>
+          <p class="f-run"><span>Diarrhea 4&ndash;5x a day.</span> <span>Bloating.</span> <span>IBS.</span> <span>Hemorrhoids.</span> <span>Acne.</span> <span>Brain fog.</span></p>
+          <p class="f-story">That was the three of us. Luka saw a GI specialist, and step one was several thousand dollars in tests. We didn't have it, so we started reading. Everything pointed back to the gut, and to the fiber most guys never get.</p>
+          <p class="f-story"><b>We couldn't find anything made for men that we'd actually want to drink every day. So we made it.</b></p>
+          <p class="f-sign">Luka, Aubrey and Brennen</p>
         </div>
-        <p class="f-story">Luka saw a GI specialist. Step one was several thousand dollars in tests. We didn't have it, so we started reading, and everything pointed back to the gut and to the fiber most guys never get.</p>
-        <p class="f-story">Why most guys never fix it:</p>
-        <div class="f-hurdles">
-          <div class="f-hurdle"><h4>Access</h4><p>Referrals, waitlists, time off work.</p></div>
-          <div class="f-hurdle"><h4>Price</h4><p>Thousands before you get an answer.</p></div>
-          <div class="f-hurdle"><h4>Knowledge</h4><p>Nobody explains how the gut works.</p></div>
-          <div class="f-hurdle"><h4>Nobody talks about it</h4><p>So you figure it's just you.</p></div>
-        </div>
-        <blockquote class="f-quote">&ldquo;We couldn't find anything made for men that we'd actually want to drink every day, so we made it.&rdquo;</blockquote>
-        <p class="f-note">teel. isn't a cure and doesn't replace a doctor. It's the starting point we wish we'd had.</p>
-        <p class="f-sign">Luka, Aubrey and Brennen<span>Founders, teel.</span></p>
       </div>
+      <div class="f-why">
+        <h3>Why most guys never fix it</h3>
+        <ul>
+          <li><b>Access</b>Referrals, waitlists, time off work.</li>
+          <li><b>Price</b>Thousands before you get an answer.</li>
+          <li><b>Knowledge</b>Nobody explains how the gut works.</li>
+          <li><b>Silence</b>Nobody talks about it, so you figure it's just you.</li>
+        </ul>
+      </div>
+      <p class="f-note">teel. isn't a cure and doesn't replace a doctor. It's the starting point we wish we'd had.</p>
     </div>
   </section>
 
@@ -1328,9 +1315,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     function draw(){ if(seen) box.style.setProperty('--p',share); }
     function show(n){
       n=Math.max(0,Math.min(goal,n)); share=n/goal;
-      num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' founders pouches claimed';
+      num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' pouches claimed';
+      document.getElementById('fbPct').textContent=(n&&share<.01?'<1':Math.floor(share*100))+'%';
       if(n>=goal){
         box.classList.add('fb-full'); document.body.classList.add('founders-full');
+        document.getElementById('fbTitle').textContent='Logo finished.';
         document.getElementById('fbSub').textContent='The founders list is full. You can still preorder Batch #1.';
       }
       draw();
@@ -1339,7 +1328,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     var test=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&(location.search.match(/[?&]claimed=(\d+)/)||[])[1];   /* try it locally: ?claimed=420 */
     if(test) return show(+test);
     if(!open) return;
-    txt.textContent='founders pouches up for grabs';
+    txt.textContent='pouches up for grabs. Claim yours.';
     if(window.TeelShop&&TeelShop.stock) TeelShop.stock().then(function(left){ if(typeof left==='number') show(goal-left); }).catch(function(){});
   })();
 

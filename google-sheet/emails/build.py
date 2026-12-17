@@ -52,7 +52,7 @@ def foot(stop, claims=False, fine=''):
 def page(title, peek, strip, body):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{title}</title>\n'
         "<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');body{margin:0;padding:0}a{color:#1F6384}</style></head>\n"
-        f'<body style="margin:0;padding:0;background:{CREAM}"><div style="display:none;max-height:0;overflow:hidden">{peek}{"&nbsp;&zwnj;" * 60}</div>\n'
+        f'<body style="margin:0;padding:0;background:{CREAM}"><div style="display:none;max-height:0;overflow:hidden">{peek}{{% for i in (1..60) %}}&nbsp;&zwnj;{{% endfor %}}</div>\n'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="{CREAM}"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">\n'
         + row(f'<p style="margin:0;font-size:13px;line-height:1.4;font-weight:800;letter-spacing:.06em;color:{LEMON}">{strip}</p>', NAVY, '12px 16px')
         + row(f'<a href="{SITE}">{img("logo.png", "teel.", 150, 66)}</a>', pad='24px 20px 8px') + body + '</table></td></tr></table></body></html>')
@@ -108,7 +108,38 @@ CONFIRM = page('Confirm your email for teel.', 'One tap and you count.', 'BATCH 
     wide('h-confirm.png', 'One tap, and you count.') + text('WHO. Confirm your email so it counts.', pad='6px 40px 0', weight=600) + button('Confirm my email', 'LINK', pad='20px 40px 34px') +
     FACTS + foot("Didn't sign up? Ignore this email."))
 
+def shrink(html):
+    """Same email, shorter code: anything repeated is named once with {% capture %} and reused. Checked by expanding it again."""
+    html = re.sub(r'>\n<', '><', html); names, out = iter('abcdfghjkmpquvwyzABCDEFGHJKMPQRSTUVWXYZ'), html
+    caps = []
+    while True:
+        best = (40, None)
+        for size in (400, 300, 220, 160, 120, 90, 70, 55, 45, 36, 30):
+            seen = {}
+            for i in range(0, len(out) - size):
+                t = out[i:i + size]
+                if '{' in t or '}' in t or '\n' in t: continue
+                if t in seen: continue
+                seen[t] = 1
+                if out.find(t, i + size) < 0: continue
+                # stretch it as far as it still repeats
+                e = i + size
+                while e < len(out) and out[e] not in '{}\n' and out.count(out[i:e + 1]) > 1: e += 1
+                t = out[i:e]; gain = (out.count(t) - 1) * len(t) - out.count(t) * 5 - 32
+                if gain > best[0]: best = (gain, t)
+            if best[1]: break
+        if not best[1]: break
+        try: n = next(names)
+        except StopIteration: break
+        out = out.replace(best[1], '{{%s}}' % n); caps.append((n, best[1]))
+    back = out
+    for n, t in caps: back = back.replace('{{%s}}' % n, t)
+    assert back == html
+    return ''.join('{%% capture %s %%}%s{%% endcapture %%}' % c for c in caps) + '\n' + out
+
 for name, (subject, peek, html) in EMAILS.items():
+    html = html.replace('</body>', '{{ open_tracking_block }}</body>')   # Shopify requires this and the unsubscribe link
+    html = shrink(html)
     open(f'{HERE}/{name}.liquid', 'w').write(html)
     print(f'{name:14} {len(html) // 1024:>3} KB  subject: {subject}  |  preview: {peek}')
 gs = os.path.join(HERE, '..', 'Code.gs'); s = open(gs).read()

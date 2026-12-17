@@ -230,11 +230,11 @@ on the page (class `js-offer`) hides by itself. When opening:
 
 ## Emails
 
-All designed in google-sheet/emails/ (`art.sh` draws the pictures, `build.py` writes the emails). Pictures load from
-drinkteel.com/assets/email/, so publish the site before using them. In Shopify: Messaging > Code your own > paste the file.
-- `welcome.liquid`: in the live welcome Flow.
-- `buddies-01/04/05/14/15.liquid`: one Flow each when opening. Trigger: customer joined the matching "Referral" segment.
-- `batch-1-open.liquid`: the drop. Replace SHIP_DATE, then send to the wait-list segment.
+Designs live in google-sheet/emails/: `welcome.liquid`, `batch-1-open.liquid` and `buddies.liquid` (one design for all five
+buddy emails; only the number on line 1 changes: 1, 4, 5, 14 or 15). They are saved in Shopify under Messaging > Templates.
+Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/, so publish before using new ones.
+Shopify's code box doesn't accept pasting from Claude's browser; the code is short so it can be typed in.
+When opening: turn on the five buddy Flows, and replace SHIP_DATE in the drop email before sending it.
 
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 

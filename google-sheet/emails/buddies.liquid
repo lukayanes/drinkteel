@@ -1,0 +1,41 @@
+{% assign n = 4 %}
+{% case n %}
+{% when 1 %}{% assign head = "That's one buddy. You're entered." %}{% assign sub = "You could win free teel. for a year." %}{% assign body = "Your first buddy came through, and that gets you one entry. Four more and a free pouch ships with your Batch #1 order." %}
+{% when 4 %}{% assign head = "One buddy away from a free pouch." %}{% assign sub = "Four down. Who's number five?" %}{% assign body = "Four buddies in. One more and we'll put a free pouch in with your Batch #1 order." %}
+{% when 5 %}{% assign head = "Free pouch. You earned it." %}{% assign sub = "It ships with your Batch #1 order." %}{% assign body = "Five buddies. That's a free pouch, and there's nothing you need to do. At 15 you're a Founding Member: teel. shaker, hat and a vote on our next flavor." %}
+{% when 14 %}{% assign head = "One. More. Buddy." %}{% assign sub = "Founding Member is right there." %}{% assign body = "Fourteen buddies. One more gets you the teel. shaker, the hat and a vote on our next flavor." %}
+{% when 15 %}{% assign head = "Welcome, Founding Member." %}{% assign sub = "Shaker, hat and a vote on our next flavor." %}{% assign body = "Fifteen buddies. Your shaker and hat ship with Batch #1, and we'll email you when it's time to vote. Thank you. Seriously. - Luka, Aubrey and Brennen" %}
+{% endcase %}
+{% assign code = "" %}{% assign tags = customer.tags | join: "," | split: "," %}{% for t in tags %}{% assign g = t | strip %}{% assign s = g | slice: 0, 4 %}{% if s == "ref-" %}{% assign code = g | remove: "ref-" %}{% endif %}{% endfor %}
+{% capture F %}font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif{% endcapture %}
+{% capture I %}<img border="0" width="600" style="display:block;width:100%;height:auto" src="https://drinkteel.com/assets/email/{% endcapture %}
+{% capture W %}<tr><td align="center" bgcolor="#FFFFFF" style="background:#FFFFFF;{{F}};padding:{% endcapture %}
+{% assign Y = W | replace: 'FFFFFF', 'F2D43D' %}{% assign T = W | replace: 'FFFFFF', '1F6384' %}{% assign N = W | replace: 'FFFFFF', '173A4C' %}
+{% capture B %}style="display:block;max-width:380px;margin:0 auto;color:#173A4C;font-size:17px;font-weight:800;text-decoration:none;padding:17px 20px;border-radius:99px;border:2px solid #173A4C;border-right-width:5px;border-bottom-width:6px;background:{% endcapture %}
+{% capture K %}<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;border-radius:16px;background:{% endcapture %}
+{% capture P %}<p style="margin:0;font-size:17px;line-height:1.55;color:#36464F;font-weight:{% endcapture %}
+{% capture S %}<p style="margin:0 0 14px;font-size:12px;line-height:1.6;color:#F3EBD3">{% endcapture %}
+{% capture H %}style="display:block;font-size:19px;line-height:1.3;font-weight:800;color:{% endcapture %}
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"><title>{{head}}</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');</style></head>
+<body style="margin:0;background:#F3EBD3"><div style="display:none;max-height:0;overflow:hidden">{{sub}}{% for i in (1..60) %}&nbsp;&zwnj;{% endfor %}</div>
+<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
+{{N}}12px"><b style="font-size:13px;letter-spacing:.06em;color:#F2D43D">BATCH #1 PREORDERS ARE OPEN</b></td></tr>
+{{W}}24px 0 8px"><div style="max-width:150px">{{I}}logo.png" alt="teel."></div></td></tr>
+{{W}}0">{{I}}h-b{{n}}.png" alt="{{head}}"></td></tr>
+{{W}}6px 40px 0">{{P}}600">{{sub}}</p></td></tr>
+{{W}}20px 40px 24px"><a href="https://drinkteel.com/?my={{code}}" {{B}}#F2D43D">{% if n == 4 or n == 14 %}Get your link{% else %}See your rewards{% endif %}</a></td></tr>
+{{W}}0">{{I}}p-b{{n}}.jpg" alt="teel."></td></tr>
+{{W}}20px 48px 14px">{{P}}500">Hey {{ customer.first_name | default: "there" }}. {{body}}</p></td></tr>
+{{W}}0">{{I}}w-lemon.png" alt=""></td></tr>
+{{Y}}0">{{I}}s-buddies.png" alt="Your buddies so far."></td></tr>
+{% assign rows = "1|buddy|Entered to win free teel. for a year;5|buddies|A free pouch with your Batch #1 order;15|buddies|Founding Member: shaker, hat and a vote on our next flavor" | split: ";" %}
+{{Y}}6px 32px 8px">{% for r in rows %}{% assign x = r | split: "|" %}{% assign at = x[0] | plus: 0 %}{% assign bg = "#FBF6EA" %}{% assign c1 = "#1F6384" %}{% assign c2 = "#36464F" %}{% assign left = at | minus: n | append: " to go" %}{% if n >= at %}{% assign bg = "#1F6384" %}{% assign c1 = "#F2D43D" %}{% assign c2 = "#FFFFFF" %}{% assign left = "Earned" %}{% endif %}{{K}}{{bg}}"><tr><td align="left" style="padding:16px 8px 16px 20px;{{F}};font-size:15px;line-height:1.45;color:{{c2}}"><b {{H}}{{c1}}">{{at}} {{x[1]}}</b>{{x[2]}}</td><td width="92" align="right" style="padding-right:18px;{{F}};font-size:15px;font-weight:800;color:{{c1}}">{{left}}</td></tr></table>{% endfor %}</td></tr>
+{{Y}}0">{{I}}w-lemon-teal.png" alt=""></td></tr>
+{{T}}0">{{I}}s-share.png" alt="Send this to your group chat."></td></tr>
+{{T}}8px 40px 30px"><a href="https://drinkteel.com/?ref={{code}}" style="display:block;background:#FFFFFF;border-radius:14px;padding:16px 12px;font-size:18px;font-weight:800;color:#1F6384;text-decoration:none">drinkteel.com/?ref={{code}}</a></td></tr>
+{{N}}26px 40px 30px">{{S}}Buddies must use their own email. Canceled orders don't count. Rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="https://drinkteel.com/rules" style="color:#F3EBD3">Official rules</a></p>
+<div style="max-width:150px">{{I}}logo-foot.png" alt="teel."></div>
+<p style="font-size:15px;font-weight:700;color:#F3EBD3"><a href="https://instagram.com/drinkteel" style="color:#F2D43D;text-decoration:none">Instagram</a> &nbsp;&middot;&nbsp; <a href="https://www.tiktok.com/@drinkteel" style="color:#F2D43D;text-decoration:none">TikTok</a></p>
+{{S}}Teel Nutrition LLC<br>260 1st Ave S, Ste 200 #120, St. Petersburg, FL 33701<br><a href="{{ unsubscribe_url }}" style="color:#F3EBD3">Unsubscribe</a></p></td></tr>
+</table></td></tr></table>{{ open_tracking_block }}</body></html>

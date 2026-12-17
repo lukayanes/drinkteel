@@ -343,12 +343,12 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .facts li:first-child{border-top:none}
 .facts b{color:var(--ink);font-weight:600}
 @media(max-width:860px){
-  /* phones/tablets: photo, then the buy box, then the two label cards */
+  /* phones/tablets: the buy box first (the hero photo is right above it), then this photo, then the two label cards */
   .prod-grid{display:flex;flex-direction:column;gap:0}
   .gallery{display:contents}
-  .g-main{order:1;margin-bottom:24px}
-  .prod-info{order:2}
-  .g-grid{order:3;margin-top:32px}
+  .prod-info{order:1}
+  .g-main{order:2;margin-top:36px}
+  .g-grid{order:3;margin-top:14px}
 }
 @media(max-width:520px){
   .g-grid{grid-template-columns:1fr}

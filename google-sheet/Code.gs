@@ -92,8 +92,7 @@ function doPost(e) {
       var seen = data.some(function (r) { return same_(r, person); });
       var self = referrer && (same_(referrer, person) || (digits && tel_(referrer[COL.phone - 1]) === tel_(digits)));
       if (!referrer || self) by = '';
-      // A buddy counts only if he's new to the list, once he confirms his email.
-      if (by && email && !seen) token = Utilities.getUuid().replace(/-/g, '');
+      // Only preorders count now (Dec 17, 2026): "Referred by" is saved, but nobody is asked to confirm and nothing is counted yet.
     }
     sheet.appendRow([
       new Date(),
@@ -409,7 +408,7 @@ function merge_(a, b) {
     a[COL.phone - 1] = b[COL.phone - 1]; a[6] = 'Yes'; a[7] = b[7];
   }
   a[COL.code - 1] = codes_(a).concat(codes_(b)).filter(function (c, i, all) { return all.indexOf(c) === i; }).join(', ');
-  if (!a[COL.by - 1] && b[COL.by - 1] && b[COL.token - 1]) {
+  if (!a[COL.by - 1] && b[COL.by - 1]) {
     [COL.by, COL.token, COL.confirmed].forEach(function (c) { a[c - 1] = b[c - 1]; });
   }
   if (b[COL.buddies - 1]) a[COL.buddies - 1] = Math.max(Number(a[COL.buddies - 1]) || 0, Number(b[COL.buddies - 1]) || 0);

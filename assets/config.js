@@ -56,3 +56,18 @@ window.TEEL_PREORDER = {
 window.TEEL_WAITLIST = {
   url: "https://script.google.com/macros/s/AKfycbwid3g89JCmqwi15jPRgj3Doujo2jzIKqZ2NNl4ZEZGEbby9mHUJmJoQHVumps_ofSz2w/exec"
 };
+
+/* ============================================================
+   teel. accounts (account.html)
+   ------------------------------------------------------------
+   Shopify emails people a 6-digit code to sign in. The client ID
+   is public. It comes from Shopify > Headless > My Store Headless
+   > Customer Account API, where drinkteel.com is also listed as
+   an allowed address. Change the domain there if it ever changes.
+   ============================================================ */
+window.TEEL_ACCOUNT = {
+  clientId: "db6f8b50-4c2a-435c-95cb-a6696aee336b",
+  auth: "https://shopify.com/authentication/82625265687",
+  api: "https://shopify.com/82625265687/account/customer/api/2026-10/graphql",
+  profile: "https://shopify.com/82625265687/account/profile"
+};

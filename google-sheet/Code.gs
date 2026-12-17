@@ -150,6 +150,8 @@ function doPost(e) {
 function doGet(e) {
   var mine = clip_((e && e.parameter && e.parameter.progress) || '', 6).toUpperCase();
   if (mine) return json_(progress_(mine));
+  var joined = clip_((e && e.parameter && e.parameter.joined) || '', 6).toUpperCase();   // the account page
+  if (joined) return json_(joined_(joined));
   return ContentService.createTextOutput('teel. wait list is connected.');
 }
 
@@ -159,6 +161,13 @@ function progress_(code) {
   var s = shopifySettings_(), person = s && byCode_(s, code);
   if (!person) return { ok: false, status: 'none' };
   return { ok: true, buddies: countBuddies_(s, person, sheetRows_()) };
+}
+
+// How many people joined the list through this person's links. The number only, never names or emails.
+function joined_(code) {
+  if (!CODE_RE.test(code)) return { ok: false };
+  var rows = sheetRows_(), own = rows.filter(function (r) { return hasCode_(r, code); })[0], codes = own ? codes_(own) : [code];
+  return { ok: true, joined: rows.filter(function (r) { return r !== own && codes.indexOf(String(r[COL.by - 1] || '')) >= 0; }).length };
 }
 
 function sheetRows_() {

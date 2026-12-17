@@ -248,6 +248,18 @@ When opening, after setupReferrals makes the segments: one Flow per buddy email.
 "You earned a free pouch.", "One. More. Buddy.", "Welcome, Founding Member."
 Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/.
 
+## Accounts (account.html, "Sign in" in the header)
+
+Shopify runs the sign-in: people type their email, Shopify emails a 6-digit code, and they land back on account.html. There are no
+passwords (Shopify retired them for new stores in Feb 2026). The page shows orders, the 25% status and buddy rewards.
+- Settings: TEEL_ACCOUNT in assets/config.js, and Shopify > Headless > My Store Headless > Customer Account API > Application setup
+  (callback https://drinkteel.com/account.html, origin https://drinkteel.com, logout = the callback). Change both if the domain changes.
+- Orders, name and buddy tags come from Shopify (ref-CODE, referrals-N, the reward tags, 25-off-eligible / 25-off-earned).
+  "Joined the list" comes from the sheet script: ?joined=CODE returns a number only (live since Apps Script version 9).
+- Preview with made-up data on localhost: account.html?demo=orders, ?demo=new or ?demo=nolink.
+- Sign-in only works on drinkteel.com, not on localhost.
+- "Your first month" on the home page is a calendar that starts from today's date. Once Batch #1 ships, drop "Batch #1 ships..." from its intro.
+
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 
 Needs these in Shopify before going live:

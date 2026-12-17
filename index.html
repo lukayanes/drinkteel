@@ -197,7 +197,23 @@ section,#reserve{scroll-margin-top:88px}
 .fb-count b{font:400 2rem/1 var(--serif);color:var(--lemon);font-variant-numeric:lining-nums tabular-nums}
 @media(max-width:960px){.fb-row{grid-template-columns:200px 1fr}.fb-go{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 /* phones: the button is already in the bar at the bottom of the screen */
-@media(max-width:700px){.founders-bar{padding:22px 0}.fb-row{grid-template-columns:118px 1fr;gap:14px 18px}.fb-go .btn{display:none}.fb-track{height:8px;margin-top:8px}.fb-pct,.fb-kick{font-size:.78rem}.fb-copy h2{font-size:1.25rem;line-height:1.15}.fb-sub{font-size:.84rem;line-height:1.4}.fb-count{max-width:none;font-size:.86rem}.fb-count b{font-size:1.5rem}}
+@media(max-width:700px){
+  .founders-bar{padding:44px 0 40px}
+  .fb-row{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center}
+  .fb-copy{order:1}
+  .fb-kick{font-size:.86rem}
+  .fb-copy h2{margin:6px 0 8px;font-size:1.75rem;line-height:1.1}
+  .fb-sub{font-size:.98rem;line-height:1.45;text-wrap:balance}
+  .fb-sub strong{white-space:nowrap}
+  .fb-art{order:2;margin-top:30px;display:grid;grid-template-columns:1fr auto;gap:22px 12px;align-items:center}
+  .fb-logo{grid-column:1/-1;width:min(62%,230px);margin:0 auto}
+  .fb-track{height:9px;margin:0}
+  .fb-pct{margin:0;font-size:.86rem}
+  .fb-go{order:3;margin-top:18px;display:block}
+  .fb-go .btn{display:none}
+  .fb-count{max-width:none;flex-direction:column;gap:5px;font-size:.92rem}
+  .fb-count b{font-size:2.3rem}
+}
 @media(prefers-reduced-motion:reduce){.fb-fill,.fb-dot,.fb-track i{transition:none}}
 /* small copy in the order box */
 .fb-mini{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);text-decoration:none}

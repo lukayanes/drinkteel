@@ -158,9 +158,9 @@ The "Why we made teel." section is live with the founders' story and group photo
   `ing-lemon-ginger.jpg` (ingredient tile), all square crops of `scoop-30.jpg`, `pour.jpg` and
   the top-down photo. `pour.jpg` still shows the old 5-serving label.
 - `assets/founders.jpg` — the founders' group photo.
-- `assets/video/` — the hero loop (`hero-3.mp4` desktop, `hero-mobile-3.mp4` phone crop) and
-  its poster stills (`hero-poster-3.jpg`, `hero-poster-mobile-3.jpg`). Bump the number in the
-  file name when replacing them so browsers don't keep a cached copy.
+- `assets/video/`: the hero loop (`hero-4.mp4`, one file for desktop and phone) and its first frame
+  (`hero-poster-4.jpg`). Cut from the photoshoot clip IMG_3183.mov; label lines "5 servings" and
+  "Prototype sample" removed. Bump the number in the names when replacing them, because browsers cache.
 
 Page order (modeled on organised.co): floating nav card over the hero video → scrolling
 benefits strip (`.marquee`; edit both `<ul class="mq-list">` copies, they must match) →

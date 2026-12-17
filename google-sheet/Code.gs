@@ -21,7 +21,8 @@
  *   and updates their Shopify tags (referrer, referrals-N, the tag of every tier reached) and Referral fields.
  *   hello@drinkteel.com gets an email when someone reaches 5 or 15. The person gets one from Shopify at 1, 5 and 15
  *   buddies and when they're one away from 5 and 15 (Flows on the "Referral" segments; designs in google-sheet/emails/).
- *   Buddies who confirmed their email back when the wait list was free still count for whoever brought them.
+ *   Joining the list through a link isn't enough. But the sheet remembers who sent each person ("Referred by"), so
+ *   if he joined through a link and later preorders on another phone or browser, his friend still gets the credit.
  *   drinkteel.com/?my=CODE shows a person their own progress (doGet ?progress=CODE returns only the count).
  *   After deploying, run "setupReferrals" once: it adds the Shopify fields and segments, swaps the old tags
  *   for the new ones, starts the 15-minute check, and fills everything in. Safe to run again any time.
@@ -50,7 +51,7 @@ var HEADERS = ['Signed up', 'First name', 'Last name', 'Email', 'Phone', 'Instag
                'Form', 'Page', 'Referrer', 'UTM source', 'UTM medium', 'UTM campaign', 'Device', 'Shopify',
                'Referral code', 'Referred by', 'Confirm token', 'Confirmed', 'Buddies confirmed'];
 var SHOPIFY_COLUMN = 16;
-// Referral columns (17-21)
+// Referral columns (17-21). 19 to 21 are from the old email-confirm step and stay empty now.
 var COL = { email: 4, phone: 5, first: 2, code: 17, by: 18, token: 19, confirmed: 20, buddies: 21 };
 // Rewards, lowest first. "until" = last moment a new entry counts (Feb 28, 2027, 11:59 pm ET). Keep in step with rules.html.
 var TIERS = [
@@ -95,7 +96,7 @@ function doPost(e) {
   person[COL.email - 1] = email; person[COL.phone - 1] = phone; person[5] = insta;
 
   // 1) Save the row first, so nothing is lost if Shopify has a problem.
-  var sheet, token = '', referrer = null;
+  var sheet, referrer = null;
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -104,11 +105,8 @@ function doPost(e) {
     if (code && data.some(function (r) { return hasCode_(r, code); })) code = '';   // already taken
     if (by) {
       referrer = data.filter(function (r) { return hasCode_(r, by); })[0] || null;
-      var seen = data.some(function (r) { return same_(r, person); });
       var self = referrer && (same_(referrer, person) || (digits && tel_(referrer[COL.phone - 1]) === tel_(digits)));
       if (!referrer || self) by = '';
-      // A buddy counts only if he's new to the list, once he confirms his email.
-      if (by && email && !seen) token = Utilities.getUuid().replace(/-/g, '');
     }
     sheet.appendRow([
       new Date(),
@@ -127,7 +125,7 @@ function doPost(e) {
       safe_(clip_(p.utm_campaign, 100)),
       safe_(clip_(p.ua, 300)),
       'sending...',
-      code, by, token, '', ''
+      code, by, '', '', ''
     ]);
     // Already on the list? Fold this signup into his first row. If that ever fails, the signup stays as its own row.
     try { SpreadsheetApp.flush(); dedupe_(sheet); } catch (err) { Logger.log('dedupe: ' + err); }
@@ -145,23 +143,14 @@ function doPost(e) {
   }
   try { setFor_(person, SHOPIFY_COLUMN, result); } catch (err) {}
 
-  // 3) Referred buddy with a new email: ask him to confirm it, so the referral counts.
-  if (token) {
-    try { sendConfirm_(email, first, String(referrer[COL.first - 1] || ''), token); }
-    catch (err) { try { setFor_(person, COL.confirmed, 'email error: ' + String(err.message || err).slice(0, 120)); } catch (e2) {} }
-  }
-
   return reply_(true, result);
 }
 
-// drinkteel.com/?confirm=TOKEN calls this with the token from the confirm email.
-// Opening the Web app URL with nothing after it shows a short "connected" message.
+// drinkteel.com/?my=CODE calls this with ?progress=CODE. Opening the Web app URL with nothing after it shows a short message.
 function doGet(e) {
   var mine = clip_((e && e.parameter && e.parameter.progress) || '', 6).toUpperCase();
   if (mine) return json_(progress_(mine));
-  var t = clip_((e && e.parameter && e.parameter.confirm) || '', 64);
-  if (!t) return ContentService.createTextOutput('teel. wait list is connected.');
-  return json_(confirm_(t));
+  return ContentService.createTextOutput('teel. wait list is connected.');
 }
 
 // How many buddies a referral code has. Returns the number only, never names or emails.
@@ -177,22 +166,27 @@ function sheetRows_() {
   return sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues() : [];
 }
 
-// Buddies who preordered through any of this person's links, plus the ones who confirmed their email on the
-// free wait list. Each buddy counts once, even if he did both.
+// Buddies who preordered through any of this person's links: the link on the order, or, if the order has none,
+// the link he joined the list through. Each buddy counts once, and never the person themselves.
 function countBuddies_(s, person, rows) {
   var codes = person.tags.filter(function (t) { return /^ref-/.test(t); }).map(function (t) { return t.slice(4); });
   if (!codes.length) return 0;
-  var mine = String(person.email || '').toLowerCase(), seen = {};
-  rows.forEach(function (r) {
-    var email = String(r[COL.email - 1]).toLowerCase();
-    if (codes.indexOf(r[COL.by - 1]) >= 0 && r[COL.confirmed - 1] instanceof Date && email && email !== mine) seen[email] = true;
-  });
-  codes.forEach(function (c) {
-    customers_(s, "tag:'via-" + c + "'").forEach(function (b) {
-      if (b.id !== person.id && b.tags.indexOf('preordered') >= 0) seen[String(b.email || b.id).toLowerCase()] = true;
-    });
-  });
-  return Object.keys(seen).length;
+  var mine = String(person.email || '').toLowerCase();
+  return buyers_(s).filter(function (b) {
+    return b.id !== person.id && !(mine && String(b.email || '').toLowerCase() === mine) && codes.indexOf(via_(b, rows)) >= 0;
+  }).length;
+}
+
+// Everyone with a live preorder. Looked up once per run.
+var BUYERS_ = null;
+function buyers_(s) { return BUYERS_ || (BUYERS_ = customers_(s, 'tag:preordered')); }
+
+// Whose link brought this buyer ('' if nobody's).
+function via_(buyer, rows) {
+  var tag = buyer.tags.filter(function (t) { return /^via-/.test(t); })[0];
+  if (tag) return tag.slice(4);
+  var row = rows.filter(function (r) { return r[COL.by - 1] && samePerson_(r, buyer); })[0];
+  return row ? row[COL.by - 1] : '';
 }
 
 function byCode_(s, code) {
@@ -216,10 +210,10 @@ function customers_(s, query) {
 function countPreorders() {
   var s = shopifySettings_();
   if (!s) return;
-  var rows = sheetRows_(), codes = {}, done = {}, buyers = customers_(s, 'tag:preordered');
-  buyers.forEach(function (b) {
-    var via = '';
-    b.tags.forEach(function (t) { if (/^via-/.test(t)) { via = t.slice(4); codes[via] = true; } });
+  var rows = sheetRows_(), codes = {}, done = {};
+  buyers_(s).forEach(function (b) {
+    var via = via_(b, rows);
+    if (via) codes[via] = true;
     if (b.discount && b.discount.value === EARNED_25) return;
     var own = b.tags.filter(function (t) { return /^ref-/.test(t); })[0], from = via && byCode_(s, via);
     try { setFields_(s, b.id, { discount_25_for_life: EARNED_25, referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: from ? name_(from) + ' (' + via + ')' : '' }); }
@@ -244,56 +238,8 @@ function samePerson_(row, customer) {
          !!(digits && digits === String(customer.phone || '').replace(/\D/g, '').slice(-10));
 }
 
-function confirm_(t) {
-  if (!/^[a-f0-9]{32}$/.test(t)) return { ok: false, status: 'unknown' };
-  var sheet, rows, i, by, buddies = 0, refRow = -1;
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    sheet = sheet_();
-    if (sheet.getLastRow() < 2) return { ok: false, status: 'unknown' };
-    rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
-    for (i = 0; i < rows.length; i++) if (rows[i][COL.token - 1] === t) break;
-    if (i === rows.length) return { ok: false, status: 'unknown' };
-    if (rows[i][COL.confirmed - 1] instanceof Date) return { ok: true, status: 'already' };
-    sheet.getRange(i + 2, COL.confirmed).setValue(new Date());
-    rows[i][COL.confirmed - 1] = new Date();
-    by = rows[i][COL.by - 1];
-    rows.forEach(function (r, k) { if (refRow < 0 && hasCode_(r, by)) refRow = k; });
-    var mine = refRow >= 0 ? codes_(rows[refRow]) : [by];
-    rows.forEach(function (r) { if (mine.indexOf(r[COL.by - 1]) >= 0 && r[COL.confirmed - 1] instanceof Date) buddies++; });
-    if (refRow >= 0) sheet.getRange(refRow + 2, COL.buddies).setValue(buddies);
-  } finally {
-    lock.releaseLock();
-  }
-  var s = shopifySettings_();
-  if (s && by) {
-    try { var p = byCode_(s, by); if (p) reward_(s, p, countBuddies_(s, p, rows), true); }
-    catch (err) { tell_('Referral not saved in Shopify', 'Code ' + by + ': ' + String((err && err.message) || err).slice(0, 200) + '\n\nTo fix it, open the script and run setupReferrals.'); }
-  }
-  return { ok: true, status: 'confirmed' };
-}
-
 function tell_(subject, body) {
   try { MailApp.sendEmail({ to: 'hello@drinkteel.com', name: 'teel. wait list', subject: subject, body: body }); } catch (err) {}
-}
-
-var CONFIRM_HTML = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light only\"><meta name=\"supported-color-schemes\" content=\"light\"><title>Confirm your email for teel.<\/title>\n<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');body{margin:0;padding:0}a{color:#1F6384}<\/style><\/head>\n<body style=\"margin:0;padding:0;background:#F3EBD3\"><div style=\"display:none;max-height:0;overflow:hidden\">One tap and you count.{% for i in (1..60) %}&nbsp;&zwnj;{% endfor %}<\/div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#F3EBD3\"><tr><td align=\"center\"><table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:600px\">\n<tr><td align=\"center\" bgcolor=\"#173A4C\" style=\"background:#173A4C;padding:12px 16px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><p style=\"margin:0;font-size:13px;line-height:1.4;font-weight:800;letter-spacing:.06em;color:#F2D43D\">BATCH #1 PREORDERS OPEN SOON<\/p><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background:#FFFFFF;padding:24px 20px 8px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><a href=\"https://drinkteel.com/\"><img src=\"https://drinkteel.com/assets/email/logo.png\" alt=\"teel.\" width=\"150\" height=\"66\" style=\"display:block;width:100%;max-width:150px;height:auto;border:0;\"><\/a><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background:#FFFFFF;padding:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><img src=\"https://drinkteel.com/assets/email/h-confirm.png\" alt=\"One tap, and you count.\" width=\"600\" style=\"display:block;width:100%;max-width:600px;height:auto;border:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;line-height:1.2;font-weight:bold;color:#1F6384;text-align:center\"><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background:#FFFFFF;padding:6px 40px 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><p style=\"margin:0;font-size:17px;line-height:1.55;font-weight:600;color:#36464F\">WHO. Confirm your email so it counts.<\/p><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#FFFFFF\" style=\"background:#FFFFFF;padding:20px 40px 34px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><a href=\"LINK\" style=\"display:block;max-width:380px;margin:0 auto;background:#F2D43D;color:#173A4C;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.2;font-weight:800;text-decoration:none;text-align:center;padding:17px 20px;border-radius:999px;border:2px solid #173A4C;border-right-width:5px;border-bottom-width:6px\">Confirm my email<\/a><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#1F6384\" style=\"background:#1F6384;padding:16px 12px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><p style=\"margin:0;font-size:15px;line-height:1.5;font-weight:800;letter-spacing:.03em;color:#FFFFFF\"><span style=\"color:#F2D43D\">8G FIBER<\/span> &nbsp;|&nbsp; 5G CANE SUGAR &nbsp;|&nbsp; <span style=\"color:#F2D43D\">MADE FOR MEN<\/span><\/p><\/td><\/tr>\n<tr><td align=\"center\" bgcolor=\"#173A4C\" style=\"background:#173A4C;padding:26px 40px 30px;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif\"><a href=\"https://drinkteel.com/\"><img src=\"https://drinkteel.com/assets/email/logo-foot.png\" alt=\"teel.\" width=\"150\" height=\"66\" style=\"display:block;width:100%;max-width:150px;height:auto;border:0;margin:10px auto 8px\"><\/a><p style=\"margin:0 0 16px;font-size:15px;font-weight:700\"><a href=\"https://instagram.com/drinkteel\" style=\"color:#F2D43D;text-decoration:none\">Instagram<\/a> <span style=\"color:#F3EBD3\">&nbsp;&middot;&nbsp;<\/span> <a href=\"https://www.tiktok.com/@drinkteel\" style=\"color:#F2D43D;text-decoration:none\">TikTok<\/a><\/p><p style=\"margin:0 0 14px;font-size:12px;line-height:1.6;font-weight:500;color:#F3EBD3;margin:0\">Teel Nutrition LLC<br>260 1st Ave S, Ste 200 #120, St. Petersburg, FL 33701<br>Didn't sign up? Ignore this email.<\/p><\/td><\/tr>\n<\/table><\/td><\/tr><\/table><\/body><\/html>";   // written by emails/build.py
-
-function sendConfirm_(email, first, refFirst, t) {
-  var link = SITE + '?confirm=' + t;
-  var who = refFirst ? esc_(refFirst) + ' invited you to' : 'You joined';
-  var html = CONFIRM_HTML.split('WHO').join(who + ' the teel. list').split('"LINK"').join('"' + link + '"');
-  MailApp.sendEmail({
-    to: email, name: 'teel.', replyTo: 'hello@drinkteel.com',
-    subject: 'Confirm your email for teel.',
-    body: 'Confirm your email for the teel. wait list: ' + link,
-    htmlBody: html
-  });
-}
-
-function esc_(v) {
-  return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
 }
 
 // Run this once from the editor after adding the Shopify script properties.
@@ -598,10 +544,7 @@ function merge_(a, b) {
     a[COL.phone - 1] = b[COL.phone - 1]; a[6] = 'Yes'; a[7] = b[7];
   }
   a[COL.code - 1] = codes_(a).concat(codes_(b)).filter(function (c, i, all) { return all.indexOf(c) === i; }).join(', ');
-  if (!a[COL.by - 1] && b[COL.by - 1] && b[COL.token - 1]) {
-    [COL.by, COL.token, COL.confirmed].forEach(function (c) { a[c - 1] = b[c - 1]; });
-  }
-  if (b[COL.buddies - 1]) a[COL.buddies - 1] = Math.max(Number(a[COL.buddies - 1]) || 0, Number(b[COL.buddies - 1]) || 0);
+  if (!a[COL.by - 1]) a[COL.by - 1] = b[COL.by - 1];           // whoever sent him first keeps the credit
 }
 
 // Writes one cell for a person. Looks the row up again each time, because rows move when a duplicate is deleted.

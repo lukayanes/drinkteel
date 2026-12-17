@@ -1430,7 +1430,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     });
   }
   /* referrals: each signup gets a code (drinkteel.com/?ref=CODE); a visitor's ?ref= is kept and sent
-     with their signup. Buddies confirm their email from the script's email (drinkteel.com/?confirm=TOKEN). */
+     with their signup and their order. Only preorders count. */
   var REF_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789', REF_RE=/^[A-HJ-NP-Z2-9]{6}$/, myLink='', storyFile=null;
   function keep(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function kept(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
@@ -1439,14 +1439,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   function toast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.hidden=false;
     clearTimeout(toast.t); toast.t=setTimeout(function(){ t.hidden=true; },6000); }
   (function(){
-    var q=new URLSearchParams(location.search), r=(q.get('ref')||'').toUpperCase(), c=q.get('confirm')||'', url=((window.TEEL_WAITLIST||{}).url||'').trim();
+    var q=new URLSearchParams(location.search), r=(q.get('ref')||'').toUpperCase();
     if(REF_RE.test(r)) keep('teel_ref',r);
-    if(/^[a-f0-9]{32}$/.test(c) && url){
-      fetch(url+'?confirm='+c).then(function(res){ return res.json(); }).then(function(d){
-        toast(d && d.ok ? "You're confirmed. Thanks for joining teel." : "That confirm link didn't work. Email hello@drinkteel.com and we'll sort it out.");
-      }).catch(function(){ toast("We couldn't confirm that just now. Try the link again in a minute."); });
-    }
-    if(q.has('confirm') && history.replaceState){ q.delete('confirm'); var rest=q.toString(); history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash); }
   })();
   function copyText(text){
     if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -1485,7 +1479,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     makeStory().then(function(f){ storyFile=f; }).catch(function(){});
     setProgress(0);
   }
-  /* confirmed buddies so far: counts toward 5 first, then 15 */
+  /* buddies who preordered so far: counts toward 5 first, then 15 */
   function setProgress(n){
     var goal=n<5?5:15;
     document.querySelectorAll('.js-prog').forEach(function(el){ el.textContent=n+' / '+goal+' buddies'; });
@@ -1562,7 +1556,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var phoneOk = pv.charAt(0)==='+' ? (pd.length>=8 && pd.length<=15) : (pd.length===10 || (pd.length===11 && pd.charAt(0)==='1'));
       if(pd && !phoneOk) return fail("That phone number doesn't look right.",phone);
       var texts=!!(pd && smsBox && smsBox.checked);
-      /* until preorders open, links shared from the free wait list still earn credit for buddies who sign up */
+      /* remember whose link they came through: it counts once they preorder */
       var myCode=open?'':newCode(), by=open?'':kept('teel_ref'); if(!REF_RE.test(by)) by='';
       function done(){
         btn.disabled=false; btn.textContent=label;

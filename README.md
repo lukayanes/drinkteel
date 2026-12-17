@@ -246,7 +246,7 @@ Shopify emails are the `.liquid` files in google-sheet/emails/, saved in Shopify
 When opening, after setupReferrals makes the segments: one Flow per buddy email. Trigger: Customer joined segment (the matching
 "Referral" one). Action: Send marketing email > Your templates. Subjects: "You're in the drawing.", "You're one buddy away.",
 "You earned a free pouch.", "One. More. Buddy.", "Welcome, Founding Member."
-Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/. `build.py` writes the confirm email into Code.gs.
+Pictures come from `art.html` (run `art.sh`) and load from drinkteel.com/assets/email/.
 
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 

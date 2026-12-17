@@ -264,6 +264,17 @@ passwords (Shopify retired them for new stores in Feb 2026). The page shows orde
 - Sign-in only works on drinkteel.com, not on localhost.
 - "Your first month" on the home page is a calendar that starts from today's date.
 
+## Founding testers (Dec 17 2026)
+
+71 people from the "ADDRESS RECEIVED" tab of the "TEEL Founding Testers" sheet each have a $0 order (#1001-#1071) and a customer
+record, all tagged `founding-tester` (filter Orders or Customers by that tag). No emails on them: talk to them on Instagram.
+- Product "Founding tester pouch": $0, 122 g, on no sales channel, stock not tracked, so it never counts toward the 1,000.
+- Made by Testers.gs in the Apps Script project (functions testersCheck and testersRun; testersRun skips anyone already done).
+  A copy is in google-sheet/Testers.gs locally but git-ignored, because it holds home addresses.
+- The "teel wait list" app now also has products, orders and draft orders access (app version 3, approved Dec 17).
+- When building the "Preorder placed" Flow, skip orders tagged founding-tester (no 25% or buddy credit for them),
+  and decide whether they should get the first-month emails.
+
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 
 Needs these in Shopify before going live:

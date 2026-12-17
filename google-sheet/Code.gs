@@ -140,9 +140,19 @@ function doPost(e) {
 // drinkteel.com/?confirm=TOKEN calls this with the token from the confirm email.
 // Opening the Web app URL with nothing after it shows a short "connected" message.
 function doGet(e) {
+  var joined = clip_((e && e.parameter && e.parameter.joined) || '', 6).toUpperCase();   // the account page
+  if (joined) return json_(joined_(joined));
   var t = clip_((e && e.parameter && e.parameter.confirm) || '', 64);
   if (!t) return ContentService.createTextOutput('teel. wait list is connected.');
   return json_(confirm_(t));
+}
+
+// How many people joined the list through this person's links. The number only, never names or emails.
+function joined_(code) {
+  if (!CODE_RE.test(code)) return { ok: false };
+  var sheet = sheet_(), rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues() : [];
+  var own = rows.filter(function (r) { return hasCode_(r, code); })[0], codes = own ? codes_(own) : [code];
+  return { ok: true, joined: rows.filter(function (r) { return r !== own && codes.indexOf(String(r[COL.by - 1] || '')) >= 0; }).length };
 }
 
 function confirm_(t) {

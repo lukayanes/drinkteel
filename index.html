@@ -125,12 +125,14 @@ section,#reserve{scroll-margin-top:88px}
    under the button. The first frame is the poster, and reduced-motion visitors only see that. */
 .hero{--wall:#1f3f5a;padding:0;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#173A4C 0%,var(--wall) 46%,var(--wall) 100%);color:#fff}
 .hero-row{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:clamp(8px,2vw,28px);min-height:clamp(480px,62vh,560px)}
-.hero-media{position:relative;align-self:stretch;margin-top:58px}
-.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.hero-media::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:
-  linear-gradient(180deg,var(--wall) 3px,rgba(31,63,90,0) 14%),
-  linear-gradient(90deg,var(--wall) 4px,rgba(31,63,90,.88) 8%,rgba(31,63,90,.5) 17%,rgba(31,63,90,.12) 26%,rgba(31,63,90,0) 33%,rgba(31,63,90,0) 86%,rgba(31,63,90,.5) 94%,var(--wall) calc(100% - 4px))}
-.hero-inner{display:flex;flex-direction:column;align-items:flex-start;padding:92px 0 34px}
+.hero-media{position:relative;align-self:stretch}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,8%)}
+/* a blurred copy of the scene carries the wall and counter on past both sides of the clip (400px of it on
+   each side of the clip's 652), then fades into the navy, so the clip has no visible edge */
+.hero-scene{position:absolute;top:0;bottom:0;left:calc(-100% * 400 / 652);right:calc(-100% * 400 / 652)}
+.hero-scene{clip-path:inset(0 2px);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 1%,rgba(0,0,0,0.016) 6.4%,rgba(0,0,0,0.104) 11.8%,rgba(0,0,0,0.275) 17.1%,rgba(0,0,0,0.5) 22.5%,rgba(0,0,0,0.725) 27.9%,rgba(0,0,0,0.896) 33.2%,rgba(0,0,0,0.984) 38.6%,rgba(0,0,0,1) 44%,rgba(0,0,0,1) 70%,rgba(0,0,0,0.984) 73.6%,rgba(0,0,0,0.896) 77.2%,rgba(0,0,0,0.725) 80.9%,rgba(0,0,0,0.5) 84.5%,rgba(0,0,0,0.275) 88.1%,rgba(0,0,0,0.104) 91.8%,rgba(0,0,0,0.016) 95.4%,rgba(0,0,0,0) 99%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 1%,rgba(0,0,0,0.016) 6.4%,rgba(0,0,0,0.104) 11.8%,rgba(0,0,0,0.275) 17.1%,rgba(0,0,0,0.5) 22.5%,rgba(0,0,0,0.725) 27.9%,rgba(0,0,0,0.896) 33.2%,rgba(0,0,0,0.984) 38.6%,rgba(0,0,0,1) 44%,rgba(0,0,0,1) 70%,rgba(0,0,0,0.984) 73.6%,rgba(0,0,0,0.896) 77.2%,rgba(0,0,0,0.725) 80.9%,rgba(0,0,0,0.5) 84.5%,rgba(0,0,0,0.275) 88.1%,rgba(0,0,0,0.104) 91.8%,rgba(0,0,0,0.016) 95.4%,rgba(0,0,0,0) 99%)}
+.hero-clip{position:absolute;inset:0;clip-path:inset(0 2px);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 6%,rgba(0,0,0,0.259) 12%,rgba(0,0,0,0.5) 18%,rgba(0,0,0,0.741) 24%,rgba(0,0,0,0.926) 30%,rgba(0,0,0,1) 36%,rgba(0,0,0,1) 86%,rgba(0,0,0,0.926) 88.3%,rgba(0,0,0,0.741) 90.7%,rgba(0,0,0,0.5) 93%,rgba(0,0,0,0.259) 95.3%,rgba(0,0,0,0.074) 97.7%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 6%,rgba(0,0,0,0.259) 12%,rgba(0,0,0,0.5) 18%,rgba(0,0,0,0.741) 24%,rgba(0,0,0,0.926) 30%,rgba(0,0,0,1) 36%,rgba(0,0,0,1) 86%,rgba(0,0,0,0.926) 88.3%,rgba(0,0,0,0.741) 90.7%,rgba(0,0,0,0.5) 93%,rgba(0,0,0,0.259) 95.3%,rgba(0,0,0,0.074) 97.7%,rgba(0,0,0,0) 100%)}
+.hero-inner{display:flex;flex-direction:column;align-items:flex-start;padding:92px 0 34px;position:relative;z-index:1}
 .hero h1{color:#fff;font-size:clamp(2.5rem,4.9vw,4.2rem);line-height:1.04;letter-spacing:-.01em;max-width:none;text-shadow:0 2px 24px rgba(13,33,45,.3)}
 .hero-cta{display:flex;margin-top:26px}
 /* the 25%-off offer: one wording everywhere, never implying that joining alone earns it */
@@ -150,8 +152,9 @@ section,#reserve{scroll-margin-top:88px}
   .hero-row{display:block;min-height:0}
   .hero-inner{align-items:center;text-align:center;padding:88px 0 0;position:relative;z-index:1}
   .hero-inner{padding-top:84px}
-  .hero-media::after{background:linear-gradient(180deg,var(--wall) 3px,rgba(31,63,90,0) 14%)}
-  .hero-media{margin:4px calc(50% - 50vw) 0;aspect-ratio:1/.98}
+  .hero-media{--y:56%;margin:-34px calc(50% - 50vw) 0;aspect-ratio:1/1.04}
+  .hero-scene{display:none}
+  .hero-clip{clip-path:inset(2px 0 0);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 4%,rgba(0,0,0,0.259) 8%,rgba(0,0,0,0.5) 12%,rgba(0,0,0,0.741) 16%,rgba(0,0,0,0.926) 20%,rgba(0,0,0,1) 24%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 4%,rgba(0,0,0,0.259) 8%,rgba(0,0,0,0.5) 12%,rgba(0,0,0,0.741) 16%,rgba(0,0,0,0.926) 20%,rgba(0,0,0,1) 24%)}
 }
 
 /* benefits strip: runs right to left where organised.co runs its press logos.
@@ -714,8 +717,11 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>25% off for life</strong>.</span></p>
     </div>
     <div class="hero-media" aria-hidden="true">
-      <img src="assets/video/hero-poster-4.jpg" alt="" width="652" height="720" fetchpriority="high">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster-4.jpg" tabindex="-1"><source src="assets/video/hero-4.mp4" type="video/mp4"></video>
+      <div class="hero-scene"><img src="assets/video/hero-scene-5.jpg" alt="" width="726" height="395"></div>
+      <div class="hero-clip">
+        <img src="assets/video/hero-poster-5.jpg" alt="" width="652" height="790" fetchpriority="high">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster-5.jpg" tabindex="-1"><source src="assets/video/hero-5.mp4" type="video/mp4"></video>
+      </div>
     </div>
     </div>
   </section>

@@ -145,19 +145,24 @@ section,#reserve{scroll-margin-top:88px}
 @keyframes offer-draw{to{stroke-dashoffset:0}}
 .offer-sm{margin-top:24px;font-size:1.02rem;font-weight:500;line-height:1.4}
 .offer-sm b{font-weight:500}
-/* order section and cart: a paper ticket, because there are only 1,000 */
-.ticket{margin:20px 0 24px;transform:rotate(-1.4deg);filter:drop-shadow(0 5px 9px rgba(13,33,45,.2))}
-.tk-in{position:relative;display:grid;grid-template-columns:1fr 116px;background:var(--lemon);color:var(--deep-2);
-  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) 0 0/51% 15px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) 100% 0/51% 15px repeat-y;
-  mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) 0 0/51% 15px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) 100% 0/51% 15px repeat-y}
-.tk-main{padding:17px 12px 18px 26px;color:inherit}
+/* order section and cart: a paper ticket in two pieces, because there are only 1,000.
+   In the order section the stub tears off along the holes as you scroll (--t goes 0 to 1, set by the script). */
+.ticket{--t:0;margin:20px 0 26px;transform:rotate(-1.2deg);filter:drop-shadow(0 5px 9px rgba(13,33,45,.2))}
+.tk-in{display:grid;grid-template-columns:112px 1fr;color:var(--deep-2)}
+.tk-in>p{background:var(--lemon);color:inherit;will-change:transform}
+.tk-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px 10px 18px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.1;
+  transform-origin:100% 0;transform:translate(calc(var(--t)*-7px),calc(var(--t)*5px)) rotate(calc(var(--t)*9deg));
+  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) 0 0/51% 15px repeat-y,radial-gradient(circle 2.6px at 100% 50%,#0000 94%,#000) 100% 0/51% 9px repeat-y;
+  mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) 0 0/51% 15px repeat-y,radial-gradient(circle 2.6px at 100% 50%,#0000 94%,#000) 100% 0/51% 9px repeat-y}
+.tk-stub b{margin:3px 0 4px;font:400 1.75rem/1 var(--serif)}
+.tk-main{padding:17px 22px 18px 24px;transform-origin:0 0;transform:translate(calc(var(--t)*5px),calc(var(--t)*-2px)) rotate(calc(var(--t)*-.6deg));
+  -webkit-mask:radial-gradient(circle 2.6px at 0 50%,#0000 94%,#000) 0 0/51% 9px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) 100% 0/51% 15px repeat-y;
+  mask:radial-gradient(circle 2.6px at 0 50%,#0000 94%,#000) 0 0/51% 9px repeat-y,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) 100% 0/51% 15px repeat-y}
 .tk-main b{display:block;font:400 clamp(1.6rem,2.5vw,2.05rem)/1.05 var(--serif);letter-spacing:-.01em}
 .tk-main span{display:block;margin-top:6px;font-size:.9rem;font-weight:600}
-.tk-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px 10px 8px;border-left:2px dashed rgba(23,58,76,.5);text-align:center;color:inherit;font-size:.78rem;font-weight:700;line-height:1.1}
-.tk-stub b{margin:3px 0 4px;font:400 1.75rem/1 var(--serif)}
 .tk-cart{margin:0 0 16px}
 @media(max-width:760px){.offer-sm b{display:block}}
-@media(max-width:560px){.offer{margin-top:24px}.tk-in{grid-template-columns:1fr 92px}.tk-main{padding:15px 8px 16px 20px}.tk-main b{font-size:min(1.6rem,6.6vw)}.tk-stub b{font-size:1.5rem}}
+@media(max-width:560px){.offer{margin-top:24px}.tk-in{grid-template-columns:94px 1fr}.tk-main{padding:15px 14px 16px 18px}.tk-main b{font-size:min(1.6rem,6.6vw)}.tk-stub b{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){.offer-big path{animation:none;stroke-dashoffset:0}}
 @media(max-width:760px){
   .hero{background:linear-gradient(180deg,#173A4C 0%,var(--wall) 42%)}
@@ -202,8 +207,13 @@ section,#reserve{scroll-margin-top:88px}
 .fb-mini b{font-size:.92rem;font-weight:700;color:var(--ink)}
 .fb-mini span{display:block;font-size:.84rem;line-height:1.35}
 .fb-mini strong{font-weight:700;color:var(--ink)}
-.fb-mini .fb-track{display:block;height:7px;margin:6px 0;background:rgba(31,99,132,.16)}
-.fb-mini .fb-track i{background:var(--teal)}
+.fb-mini #fbMiniWho{display:inline;font-size:inherit}
+.fb-mini .fb-track{display:flex;height:7px;margin:6px 0;background:rgba(31,99,132,.16)}
+.fb-mini .fb-track i{flex:0 0 auto;background:var(--teal)}
+/* their own pouches, in lemon. Drawn a little bigger than scale so it can be seen. */
+.fb-mini .fb-track .fb-yours{width:calc(5px + var(--q,1)*2px);background:var(--lemon);box-shadow:inset 0 0 0 1.5px var(--deep-2);transition:width .25s ease}
+.fb-mini.fb-full .fb-yours{display:none}
+.fb-mini b{font-variant-numeric:tabular-nums}
 /* once all 1,000 are claimed, the 25% lines come down by themselves */
 
 .founders-full .js-offer{display:none!important}
@@ -838,7 +848,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
         <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
-        <div class="ticket js-offer"><div class="tk-in"><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p></div></div>
+        <div class="ticket js-offer"><div class="tk-in"><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p></div></div>
 
         <div class="reserve" id="reserve">
           <p class="res-label res-flavor">Flavor</p>
@@ -870,7 +880,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
                   <g clip-path="url(#fbClipS)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
                   <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
                 </svg>
-                <span><b id="fbMiniNum">1,000 founders pouches</b><i class="fb-track" aria-hidden="true"><i></i></i><span id="fbMiniTxt">Each one locks in <strong>25% off for life</strong>.</span></span>
+                <span><b id="fbMiniNum">999 pouches left</b><i class="fb-track" aria-hidden="true"><i></i><i class="fb-yours"></i></i><span id="fbMiniTxt"><span id="fbMiniWho">Your pouch locks in</span> <strong>25% off for life</strong>.</span></span>
               </a>
             </div>
           </div>
@@ -1212,7 +1222,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
     <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
-    <div class="ticket js-offer tk-cart"><div class="tk-in"><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p></div></div>
+    <div class="ticket js-offer tk-cart"><div class="tk-in"><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p></div></div>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -1288,6 +1298,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     priceNow.textContent=bbPrice.textContent=money(pickQty*PRICE);
     priceWas.textContent=money(pickQty*REGULAR);
     priceSave.textContent='Save '+money(pickQty*(REGULAR-PRICE));
+    document.dispatchEvent(new Event('teel:qty'));
     pricePer.textContent=pickQty*SERVINGS+' servings \u00b7 $'+(PRICE/SERVINGS).toFixed(2)+' / serving';
   }
   step && step.addEventListener('click',function(e){ var b=e.target.closest('[data-step]'); if(b) pick(pickQty+(+b.dataset.step)); });
@@ -1369,18 +1380,41 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
   /* founders list: how many of the first 1,000 pouches are claimed. Only ever shows the real number from Shopify;
      before preorders open (or if Shopify can't be reached) it shows the goal and an empty logo instead. */
+  /* the ticket in the order section tears as it moves up the screen, and goes back together on the way down */
+  (function(){
+    var tk=document.querySelector('.product .ticket'), busy=false;
+    if(!tk||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+    function tear(){
+      busy=false;
+      var h=window.innerHeight, p=(h*.72-tk.getBoundingClientRect().top)/(h*.34);
+      p=Math.max(0,Math.min(1,p)); tk.style.setProperty('--t',(p*p*(3-2*p)).toFixed(3));
+    }
+    function ask(){ if(!busy){ busy=true; requestAnimationFrame(tear); } }
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); ask();
+  })();
   (function(){
     var box=document.getElementById('founders-list'), goal=(window.TEEL_PREORDER||{}).founders||1000;
     if(!box) return;
     var num=document.getElementById('fbNum'), txt=document.getElementById('fbTxt'), seen=false, share=0;
     var mini=document.getElementById('fbMini');
+    var claimed=0, full=false;
+    /* order box: what's left of the 1,000 after the pouches picked with the +/- (real count minus their order) */
+    function yours(){
+      if(full) return;
+      var q=+document.getElementById('qtyNow').textContent||1, left=Math.max(0,goal-claimed-q), f=function(x){ return x.toLocaleString('en-US'); };
+      document.getElementById('fbMiniNum').textContent=f(left)+(left===1?' pouch left':' pouches left');
+      document.getElementById('fbMiniWho').textContent=q===1?'Your pouch locks in':'Your '+q+' pouches lock in';
+      mini.style.setProperty('--q',q);
+    }
+    document.addEventListener('teel:qty',yours); yours();
     function draw(){ mini.style.setProperty('--p',share); if(seen) box.style.setProperty('--p',share); }
     function show(n){
-      n=Math.max(0,Math.min(goal,n)); share=n/goal;
+      n=Math.max(0,Math.min(goal,n)); share=n/goal; claimed=n;
       num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' pouches claimed';
       document.getElementById('fbPct').textContent=(n&&share<.01?'<1':Math.floor(share*100))+'%';
-      document.getElementById('fbMiniNum').textContent=num.textContent+' '+txt.textContent;
+      yours();
       if(n>=goal){
+        full=true; document.getElementById('fbMiniNum').textContent='All '+goal.toLocaleString('en-US')+' pouches claimed';
         box.classList.add('fb-full'); mini.classList.add('fb-full'); document.getElementById('fbMiniTxt').textContent='Logo finished.'; document.body.classList.add('founders-full');
         document.getElementById('fbTitle').textContent='Logo finished.';
         document.getElementById('fbSub').textContent='The founders list is full. You can still preorder Batch #1.';

@@ -182,7 +182,7 @@ Google Sheet **"teel. wait list signups"** through a small Apps Script web app.
   Who has access: Anyone, then copy the Web app URL (ends in `/exec`).
 - Put that URL in `assets/config.js` → `window.TEEL_WAITLIST.url`. While it's blank, the forms
   still show the confirmation but nothing is saved.
-- After a signup, a "You're in" window opens over the page (with the 20% reminder and the
+- After a signup, a "You're in" window opens over the page (with the 25% reminder and the
   Instagram + TikTok links: following along is the best way to keep getting updates), and both
   signup spots turn into a "You're in" card with the same links.
 - The window also shows an Instagram post through Instagram's own embed, loaded only after someone
@@ -222,7 +222,7 @@ add the legal business name and mailing address, and decide on governing law, be
 
 Needs these in Shopify before going live:
 1. Flow "Preorder placed". Trigger: Order paid. Action: Add customer tags:
-   `preordered, 20-off-earned, {% for a in order.customAttributes %}{% if a.key == "Referral code" %}ref-{{ a.value }},{% endif %}{% if a.key == "Referred by" %}via-{{ a.value }},{% endif %}{% endfor %}`
+   `preordered, 25-off-earned, {% for a in order.customAttributes %}{% if a.key == "Referral code" %}ref-{{ a.value }},{% endif %}{% if a.key == "Referred by" %}via-{{ a.value }},{% endif %}{% endfor %}`
 2. Flow "Preorder canceled". Trigger: Order canceled. Action: Remove customer tags: the same list without ref-.
 3. Order confirmation email: add the buyer's link, drinkteel.com/?my=CODE, from the "Referral code" order attribute.
 

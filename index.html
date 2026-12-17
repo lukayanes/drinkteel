@@ -12,16 +12,16 @@
 <meta property="og:title" content="teel. Preorders open soon">
 <meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber, a probiotic and 5g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders open soon.">
 <meta property="og:url" content="https://drinkteel.com/">
-<meta property="og:image" content="https://drinkteel.com/assets/social-share-4.jpg">
-<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-4.jpg">
+<meta property="og:image" content="https://drinkteel.com/assets/social-share-5.jpg">
+<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-5.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
-<meta property="og:image:alt" content="A teel. Lemon Ginger pouch with lemons, ginger and a glass of teel. The gut health drink for men. Preorders open soon.">
+<meta property="og:image:alt" content="A teel. Lemon Ginger pouch next to a splashing glass of teel., with lemons and ginger. The gut health drink for men. Preorders open soon.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="teel. Preorders open soon">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
-<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-4.jpg">
+<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-5.jpg">
 <meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Batch #1 preorders at $30, $56 and $81 for 1, 2 and 3 pouches through Shopify checkout, with referral rewards at 1, 5 and 15 buddies who preorder."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,19 +120,20 @@ section,#reserve{scroll-margin-top:88px}
 }
 @media(max-width:620px){.nav-right .btn{display:none}}
 
-/* hero: full-bleed looping video behind one line of type and one button. Shorter than a full
-   screen on purpose, so the product shows above the fold. The poster frame sits underneath as a
-   background, and reduced-motion visitors only ever see the still. */
-.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,52vh,440px);padding:84px 0 34px;
-  background:var(--deep-2) url("assets/video/hero-poster-3.jpg") center/cover no-repeat;text-align:center;color:#fff}
-.hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero-scrim{position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(ellipse 62% 58% at 50% 52%,rgba(13,33,45,.5) 0%,rgba(13,33,45,0) 100%),
-  linear-gradient(180deg,rgba(13,33,45,.40) 0%,rgba(13,33,45,.34) 55%,rgba(13,33,45,.55) 100%)}
-.hero-inner{display:flex;flex-direction:column;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.5rem,4.6vw,3.9rem);line-height:1.04;letter-spacing:-.01em;max-width:none;text-shadow:0 2px 24px rgba(13,33,45,.3)}
-.hero-cta{display:flex;justify-content:center;margin-top:24px}
-/* the 20%-off offer: one wording everywhere, never implying that joining alone earns it */
+/* hero: the looping video sits beside the headline, and its navy wall fades into the background.
+   The clip is close to square, so it is never stretched across a wide screen. On phones it goes
+   under the button. The first frame is the poster, and reduced-motion visitors only see that. */
+.hero{--wall:#1f3f5a;padding:0;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#173A4C 0%,var(--wall) 46%,var(--wall) 100%);color:#fff}
+.hero-row{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:clamp(8px,2vw,28px);min-height:clamp(480px,62vh,560px)}
+.hero-media{position:relative;align-self:stretch;margin-top:58px}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero-media::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:
+  linear-gradient(180deg,var(--wall) 3px,rgba(31,63,90,0) 14%),
+  linear-gradient(90deg,var(--wall) 4px,rgba(31,63,90,.88) 8%,rgba(31,63,90,.5) 17%,rgba(31,63,90,.12) 26%,rgba(31,63,90,0) 33%,rgba(31,63,90,0) 86%,rgba(31,63,90,.5) 94%,var(--wall) calc(100% - 4px))}
+.hero-inner{display:flex;flex-direction:column;align-items:flex-start;padding:92px 0 34px}
+.hero h1{color:#fff;font-size:clamp(2.5rem,4.9vw,4.2rem);line-height:1.04;letter-spacing:-.01em;max-width:none;text-shadow:0 2px 24px rgba(13,33,45,.3)}
+.hero-cta{display:flex;margin-top:26px}
+/* the 25%-off offer: one wording everywhere, never implying that joining alone earns it */
 .hero-note{margin-top:16px;display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:rgba(13,33,45,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   color:#fff;font-size:clamp(.95rem,1.25vw,1.06rem);font-weight:500;line-height:1.35;max-width:min(100%,860px);text-align:left}
 .hero-note svg{width:19px;height:19px;flex:0 0 auto;color:var(--lemon)}
@@ -144,8 +145,14 @@ section,#reserve{scroll-margin-top:88px}
 .perk svg{width:20px;height:20px;flex:0 0 auto;color:var(--teal);margin-top:1px}
 .perk b{font-weight:700}
 .perk strong{font-weight:800;color:var(--teal)}
-@media(max-width:700px){.hero{min-height:clamp(350px,48vh,410px);padding:80px 0 30px;background-image:url("assets/video/hero-poster-mobile-3.jpg")}}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+@media(max-width:760px){
+  .hero{background:linear-gradient(180deg,#173A4C 0%,var(--wall) 42%)}
+  .hero-row{display:block;min-height:0}
+  .hero-inner{align-items:center;text-align:center;padding:88px 0 0;position:relative;z-index:1}
+  .hero-inner{padding-top:84px}
+  .hero-media::after{background:linear-gradient(180deg,var(--wall) 3px,rgba(31,63,90,0) 14%)}
+  .hero-media{margin:4px calc(50% - 50vw) 0;aspect-ratio:1/.98}
+}
 
 /* benefits strip: runs right to left where organised.co runs its press logos.
    Two identical lists; the track slides by exactly one so the loop is seamless. */
@@ -268,15 +275,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .wl-form-dark .wl-err{color:#FFD9CC}
 .product .wl-form .btn-block{margin-top:0}
 
-.pi-acc{margin-top:28px;border-top:1px solid var(--line-2)}
-.pi-acc details{border-bottom:1px solid var(--line-2)}
-.pi-acc summary{padding:16px 0;font-size:.98rem}
-.pi-acc summary b{font-weight:600}
-.pi-acc summary em{font-style:normal;font-weight:400;font-size:.86rem;color:var(--muted);margin-left:10px}
-.pi-acc summary .ic{width:22px;height:22px;border:none;background:none}
-.pi-acc details[open] summary .ic{background:none}
-.pi-acc details[open] summary .ic::before{background:var(--teal)}
-.pi-acc .ans{padding:0 0 18px;font-size:.92rem}
 .facts{list-style:none;margin:0;padding:0}
 .facts li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
 .facts li:first-child{border-top:none}
@@ -295,7 +293,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
   #qtyRow .radio{display:none}
   .pill-tag{right:50%;transform:translateX(50%)}
   .g-grid{grid-template-columns:1fr}
-  .pi-acc summary em{display:block;margin:2px 0 0}
   .facts li{grid-template-columns:1fr;gap:0}
   .plan{padding:14px}
   .plan-body{margin-left:0}
@@ -608,17 +605,14 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
    and the two step-by-step rows (how to take it, first month) become swipeable card rows. */
 @media(max-width:560px){
   .nav{transition:background-color .25s ease,box-shadow .25s ease}
-  .nav-shell:not(.solid):not(.menu-open) .nav{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .nav-shell:not(.solid):not(.menu-open) .menu-btn span{background:#fff}
   section{padding:56px 0}
   .product{padding:24px 0 56px}
   /* buy box: the spec tables live in "What's in the scoop"; one flavor needs no picker;
-     the dark tiles already say Free / 20% off, so the card drops its badge */
+     the dark tiles already say Free / 25% off, so the card drops its badge */
   .g-grid,.res-flavor,.pill-flavor{display:none}
   .prod-desc{margin:14px 0 18px}
   .wl-card .plan-body{margin:14px 0 0;padding-top:14px}
   .wl-perks span{font-size:.74rem}
-  .pi-acc{margin-top:32px}
   /* bottom bar: logo + button only */
   .buybar-in{padding:10px 16px}
   .buybar .bb-logo{display:block;height:24px}
@@ -711,17 +705,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <main>
   <!-- HERO -->
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-      <source src="assets/video/hero-3.mp4" type="video/mp4" media="(min-width: 701px)">
-      <source src="assets/video/hero-mobile-3.mp4" type="video/mp4">
-    </video>
-    <div class="hero-scrim"></div>
-    <div class="wrap hero-inner">
+    <div class="wrap hero-row">
+    <div class="hero-inner">
       <h1 class="reveal d1">The gut health drink for men<span class="dot">.</span></h1>
       <div class="hero-cta reveal d2">
         <a href="#updates" class="btn btn-lemon" data-open-href="#reserve"><span data-open="Preorder Batch #1">Join the preorder list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>20% off for life</strong>.</span></p>
+      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>25% off for life</strong>.</span></p>
+    </div>
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/video/hero-poster-4.jpg" alt="" width="652" height="720" fetchpriority="high">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster-4.jpg" tabindex="-1"><source src="assets/video/hero-4.mp4" type="video/mp4"></video>
+    </div>
     </div>
   </section>
 
@@ -729,13 +724,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="marquee" role="region" aria-label="What teel. does">
     <div class="mq-track">
       <ul class="mq-list">
-        <li>Preorders lock in 20% off for life</li>
+        <li>Preorders lock in 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
         <li>Just 5g cane sugar</li>
         <li>Real lemon and ginger</li>
-        <li>Preorders lock in 20% off for life</li>
+        <li>Preorders lock in 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
@@ -743,13 +738,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <li>Real lemon and ginger</li>
       </ul>
       <ul class="mq-list" aria-hidden="true">
-        <li>Preorders lock in 20% off for life</li>
+        <li>Preorders lock in 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
         <li>Just 5g cane sugar</li>
         <li>Real lemon and ginger</li>
-        <li>Preorders lock in 20% off for life</li>
+        <li>Preorders lock in 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
@@ -764,7 +759,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     <div class="wrap prod-grid">
       <div class="gallery">
         <div class="g-main">
-          <img src="assets/photos/pouch-splash.jpg" alt="A teel. Lemon Ginger pouch next to a splashing glass of the drink, with a scoop of powder, sliced lemons and fresh ginger" width="1200" height="1313" fetchpriority="high">
+          <img src="assets/photos/pouch-hand.jpg" alt="A hand picking up a teel. Lemon Ginger pouch from a kitchen counter, with lemons, ginger and a scoop of powder" width="1200" height="1313" fetchpriority="high">
           <span class="g-chip">30 servings &middot; net wt. 18 oz (510g)</span>
         </div>
         <div class="g-grid">
@@ -797,7 +792,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
         <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
-        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Founders price: $30 a pouch.</b> Plus <strong>20% off for life</strong> after.</span></span>
+        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Founders price: $30 a pouch.</b> Plus <strong>25% off for life</strong> after.</span></span>
 
         <div class="reserve" id="reserve">
           <p class="res-label res-flavor">Flavor</p>
@@ -838,21 +833,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
           <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
-        </div>
-
-        <div class="pi-acc">
-          <details>
-            <summary><b>What's in it</b><span class="ic"></span></summary>
-            <div class="ans">8g of prebiotic fiber (guar gum, acacia, XOS), <em>Bacillus coagulans</em> MTCC 5856 and 5g of cane sugar. 30 scoops, 18 oz.</div>
-          </details>
-          <details>
-            <summary><b>How to take it</b><span class="ic"></span></summary>
-            <div class="ans">One scoop in 14 oz of cold water. Shake, wait a minute, pour over ice. New to fiber? Start with half.</div>
-          </details>
-          <details>
-            <summary><b>How the preorder works</b><span class="ic"></span></summary>
-            <div class="ans">You pay when you order and your pouches ship <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. If we run late, we'll email you and you can cancel for a full refund.</div>
-          </details>
         </div>
       </div>
     </div>
@@ -1048,8 +1028,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <div class="ans">You pay when you order and Batch #1 ships <span class="js-ships">early next year</span>. If we run late, we'll email you and you can cancel for a full refund.</div>
         </details>
         <details>
-          <summary>What does 20% off for life mean?<span class="ic"></span></summary>
-          <div class="ans">Preorder from Batch #1 and every order after it is 20% off the regular price. Use the same email.</div>
+          <summary>What does 25% off for life mean?<span class="ic"></span></summary>
+          <div class="ans">Preorder from Batch #1 and every order after it is 25% off the regular price. Use the same email.</div>
         </details>
       </div>
     </div>
@@ -1142,7 +1122,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
     <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
-    <p class="perk perk-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Locks in <strong>20% off for life</strong> after this order.</span></p>
+    <p class="perk perk-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Locks in <strong>25% off for life</strong> after this order.</span></p>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -1165,7 +1145,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
       <h2 id="jmTitle">You're in.</h2>
       <p class="jm-line" id="jmLine">You're on the preorder list. We'll tell you when Batch #1 opens.</p>
-      <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Preorders lock in <strong>20% off for life</strong>.</span></p>
+      <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Preorders lock in <strong>25% off for life</strong>.</span></p>
     </div>
     <div class="ref jm-ref">
       <p class="ref-h">Bring your buddies. Earn your rewards.</p>
@@ -1336,18 +1316,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       a.addEventListener('click',function(){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');shell && shell.classList.remove('menu-open');});
     });
   }
-  /* phones: the nav is see-through over the video and turns solid once it would leave it */
-  (function(){
-    var shell=document.querySelector('.nav-shell'), heroEl=document.querySelector('.hero'), nav=document.querySelector('.nav');
-    if(!shell||!heroEl||!nav) return;
-    function update(){
-      var navBottom=nav.getBoundingClientRect().bottom, heroBottom=heroEl.getBoundingClientRect().bottom;
-      shell.classList.toggle('solid', heroBottom < navBottom + 8);
-    }
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    update();
-  })();
 
   /* updates signup (bottom of the page): first and last name, plus an email or phone number. Goes to the
      Google Sheet + Shopify script; then a "you're in" window opens and the form turns into a card. */

@@ -4,7 +4,7 @@
  * The signup forms on drinkteel.com send each signup here. This script:
  *   1. adds it as a new row in the first tab of the sheet it's attached to
  *      ("teel. wait list signups"), and then
- *   2. adds the person to Shopify as a customer (first/last name, email, phone) tagged "wait-list" and "20-off-eligible",
+ *   2. adds the person to Shopify as a customer (first/last name, email, phone) tagged "wait-list" and "25-off-eligible",
  *      with their Instagram handle (if given) in the customer note and an "instagram" tag,
  *      with email marketing consent, and text marketing consent if they checked the box.
  *      If they're already a Shopify customer, it adds the tags to that customer instead.
@@ -15,8 +15,8 @@
  * Referrals (1 buddy = entered in the giveaway, 5 = free pouch, 15 = Founding Member; see TIERS below):
  *   A buddy counts when he PREORDERS through someone's link. Checkout saves two notes on each order:
  *   "Referral code" (the buyer's own) and "Referred by". The Shopify Flow "Preorder placed" turns them into
- *   customer tags: preordered, 20-off-earned, ref-CODE (their own link) and via-CODE (whose link they used).
- *   "Preorder canceled" takes preordered, 20-off-earned and via-CODE off again.
+ *   customer tags: preordered, 25-off-earned, ref-CODE (their own link) and via-CODE (whose link they used).
+ *   "Preorder canceled" takes preordered, 25-off-earned and via-CODE off again.
  *   countPreorders runs every 15 minutes, counts each person's buddies (one per customer, never themselves)
  *   and updates their Shopify tags (referrer, referrals-N, the tag of every tier reached) and Referral fields.
  *   hello@drinkteel.com gets an email when someone reaches 5 or 15.
@@ -60,12 +60,12 @@ var TIERS = [
 var SITE = 'https://drinkteel.com/';
 var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 var SHOPIFY_API_VERSION = '2026-04';
-// The 20% for life offer and the referral rewards are separate things, and are kept apart in Shopify:
-//   20-off-eligible            everyone who signed up for updates. They get 20% off for life if they preorder.
-//   20-off-earned              preordered from Batch #1 (added by the Shopify Flow "Preorder placed").
+// The 25% for life offer and the referral rewards are separate things, and are kept apart in Shopify:
+//   25-off-eligible            everyone who signed up for updates. They get 25% off for life if they preorder.
+//   25-off-earned              preordered from Batch #1 (added by the Shopify Flow "Preorder placed").
 //   referral-1/-5/-15-...      earned by bringing buddies who preorder (TIERS above).
-var SHOPIFY_TAGS = ['wait-list', '20-off-eligible'];
-var OLD_TAGS = { 'founding-list': '20-off-eligible', 'free-pouch': 'referral-5-free-pouch' };   // setupReferrals swaps these
+var SHOPIFY_TAGS = ['wait-list', '25-off-eligible'];
+var OLD_TAGS = { 'founding-list': '25-off-eligible', 'free-pouch': 'referral-5-free-pouch' };   // setupReferrals swaps these
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -203,7 +203,7 @@ function customers_(s, query) {
   var out = [], after = null;
   do {
     var page = gql_(s, 'query($q: String!, $after: String) { customers(first: 250, query: $q, after: $after) { ' +
-      'nodes { id firstName lastName email phone tags discount: metafield(namespace: "custom", key: "discount_20_for_life") { value } } pageInfo { hasNextPage endCursor } } }',
+      'nodes { id firstName lastName email phone tags discount: metafield(namespace: "custom", key: "discount_25_for_life") { value } } pageInfo { hasNextPage endCursor } } }',
       { q: query, after: after }).customers;
     out = out.concat(page.nodes);
     after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
@@ -219,9 +219,9 @@ function countPreorders() {
   buyers.forEach(function (b) {
     var via = '';
     b.tags.forEach(function (t) { if (/^via-/.test(t)) { via = t.slice(4); codes[via] = true; } });
-    if (b.discount && b.discount.value === EARNED_20) return;
+    if (b.discount && b.discount.value === EARNED_25) return;
     var own = b.tags.filter(function (t) { return /^ref-/.test(t); })[0], from = via && byCode_(s, via);
-    try { setFields_(s, b.id, { discount_20_for_life: EARNED_20, referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: from ? name_(from) + ' (' + via + ')' : '' }); }
+    try { setFields_(s, b.id, { discount_25_for_life: EARNED_25, referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: from ? name_(from) + ' (' + via + ')' : '' }); }
     catch (err) { Logger.log(name_(b) + ': ' + err.message); }
   });
   var people = customers_(s, 'tag:referrer');           // includes anyone whose buddies have since canceled
@@ -398,19 +398,19 @@ function reward_(s, person, n, tell) {
 
 // The fields shown on each customer's page in Shopify.
 var FIELDS = [
-  { key: 'discount_20_for_life', name: '20% off for life', type: 'single_line_text_field' },
+  { key: 'discount_25_for_life', name: '25% off for life', type: 'single_line_text_field' },
   { key: 'referral_buddies', name: 'Referral: buddies', type: 'number_integer' },
   { key: 'referral_reward', name: 'Referral: reward earned', type: 'single_line_text_field' },
   { key: 'referral_link', name: 'Referral: their link', type: 'url' },
   { key: 'referred_by', name: 'Referral: referred by', type: 'single_line_text_field' }
 ];
-var ELIGIBLE_20 = 'Eligible: earns it by preordering';
-var EARNED_20 = 'Earned: preordered from Batch #1';
+var ELIGIBLE_25 = 'Eligible: earns it by preordering';
+var EARNED_25 = 'Earned: preordered from Batch #1';
 
 // Customer segments, one per group. "was" = the segment's name before, so it's renamed instead of duplicated.
 var SEGMENTS = [
-  { name: '20% for life: eligible, not earned yet', query: "customer_tags CONTAINS '20-off-eligible' AND customer_tags NOT CONTAINS '20-off-earned'" },
-  { name: '20% for life: earned (preordered Batch #1)', query: "customer_tags CONTAINS '20-off-earned'" },
+  { name: '25% for life: eligible, not earned yet', query: "customer_tags CONTAINS '25-off-eligible' AND customer_tags NOT CONTAINS '25-off-earned'" },
+  { name: '25% for life: earned (preordered Batch #1)', query: "customer_tags CONTAINS '25-off-earned'" },
   { name: 'Referral reward: 1 buddy, giveaway entry', query: "customer_tags CONTAINS 'referral-1-giveaway'" },
   { name: 'Referral reward: 5 buddies, free pouch', query: "customer_tags CONTAINS 'referral-5-free-pouch'", was: 'Free pouch earned (5 referrals)' },
   { name: 'Referral reward: 15 buddies, Founding Member', query: "customer_tags CONTAINS 'referral-15-founding-member'" }
@@ -437,7 +437,7 @@ function setFields_(s, id, values) {
 
 // At signup, a problem with these fields shouldn't make the whole signup look failed: just note it.
 function trySetFields_(s, id, code, referredBy) {
-  try { setFields_(s, id, { referral_link: code ? SITE + '?ref=' + code : '', referred_by: referredBy, discount_20_for_life: ELIGIBLE_20 }); return ''; }
+  try { setFields_(s, id, { referral_link: code ? SITE + '?ref=' + code : '', referred_by: referredBy, discount_25_for_life: ELIGIBLE_25 }); return ''; }
   catch (err) { return ' (referral fields: ' + String(err.message || err).slice(0, 120) + ')'; }
 }
 
@@ -474,7 +474,7 @@ function setupReferrals() {
       }
       var row = rows.filter(function (r) { return r[COL.by - 1] && samePerson_(r, c); })[0], own = c.tags.filter(function (t) { return /^ref-/.test(t); })[0];
       setFields_(s, c.id, { referral_link: own ? SITE + '?ref=' + own.slice(4) : '', referred_by: row ? names[row[COL.by - 1]] : '',
-        discount_20_for_life: c.tags.indexOf('20-off-earned') >= 0 ? EARNED_20 : ELIGIBLE_20 });
+        discount_25_for_life: c.tags.indexOf('25-off-earned') >= 0 ? EARNED_25 : ELIGIBLE_25 });
       reward_(s, c, countBuddies_(s, c, rows), false);
       ok++;
     } catch (err) { Logger.log(name_(c) + ': ' + err.message); }

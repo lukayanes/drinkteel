@@ -221,7 +221,7 @@ add the legal business name and mailing address, and decide on governing law, be
 ## Founders list (first 1,000 pouches get 25% off for life)
 
 The teel. logo after the order section is the progress bar (`#founders-list`). It shows 1,000 minus the pouch's stock in
-Shopify, so the number is always real. Try it locally with `?claimed=420`. At 1,000 the dot lights up and every 25% line
+Shopify, so the number is always real. The order box has a small copy (#fbMini) fed by the same count. Try it locally with `?claimed=420`. At 1,000 the dot lights up and every 25% line
 on the page (class `js-offer`) hides by itself. When opening:
 1. Shopify > Headless > storefront > Storefront API permissions: turn on `unauthenticated_read_product_inventory`.
 2. Set the "1 pouch" stock to exactly 1,000, with "Sell when out of stock" on so orders keep working after 1,000.

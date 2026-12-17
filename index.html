@@ -165,7 +165,7 @@ section,#reserve{scroll-margin-top:88px}
 .fb-ink{color:var(--cream);fill:var(--cream)}
 .fb-dot{fill:var(--lemon);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .4s 1.5s,transform .6s 1.5s cubic-bezier(.3,1.6,.5,1)}
 .fb-full .fb-dot{opacity:1;transform:none}
-#fbFill{transform-origin:111px 0;transform:scaleX(var(--p,0));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.fb-fill{transform-origin:111px 0;transform:scaleX(var(--p,0));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .fb-track{height:10px;margin-top:12px;border-radius:99px;background:rgba(243,235,211,.18);overflow:hidden}
 .fb-track i{display:block;height:100%;border-radius:99px;background:var(--lemon);width:calc(var(--p,0)*100%);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
 .fb-pct{margin-top:6px;font-size:.86rem;font-weight:600;line-height:1.2;color:#E5D9BD}
@@ -181,7 +181,16 @@ section,#reserve{scroll-margin-top:88px}
 @media(max-width:960px){.fb-row{grid-template-columns:200px 1fr}.fb-go{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 /* phones: the button is already in the bar at the bottom of the screen */
 @media(max-width:700px){.founders-bar{padding:22px 0}.fb-row{grid-template-columns:118px 1fr;gap:14px 18px}.fb-go .btn{display:none}.fb-track{height:8px;margin-top:8px}.fb-pct,.fb-kick{font-size:.78rem}.fb-copy h2{font-size:1.25rem;line-height:1.15}.fb-sub{font-size:.84rem;line-height:1.4}.fb-count{max-width:none;font-size:.86rem}.fb-count b{font-size:1.5rem}}
-@media(prefers-reduced-motion:reduce){#fbFill,.fb-dot,.fb-track i{transition:none}}
+@media(prefers-reduced-motion:reduce){.fb-fill,.fb-dot,.fb-track i{transition:none}}
+/* small copy in the order box */
+.fb-mini{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.fb-mini svg{display:block;width:100%;height:auto;overflow:visible}
+.fb-mini .fb-ghost{color:var(--teal);fill:var(--teal);opacity:.2;filter:none}
+.fb-mini .fb-ink{color:var(--teal);fill:var(--teal)}
+.fb-mini b{font-size:.92rem;font-weight:700;color:var(--ink)}
+.fb-mini span{display:block;font-size:.84rem;line-height:1.35}
+.fb-mini .fb-track{display:block;height:7px;margin:6px 0;background:rgba(31,99,132,.16)}
+.fb-mini .fb-track i{background:var(--teal)}
 /* once all 1,000 are claimed, the 25% lines come down by themselves */
 
 .founders-full .js-offer{display:none!important}
@@ -515,14 +524,25 @@ details .ans{padding:0 0 22px;max-width:66ch}
 .wl-done .ref{text-align:center}.wl-done .ref .ref-link{font-size:.84rem;padding:.65em .6em}
 body:not(.pre-open) .cart-btn{display:none}
 @media(max-width:560px){body:not(.pre-open) .buybar .bb-price{display:none}body:not(.pre-open) .buybar .btn-lemon{flex:1 1 auto}} /* room for the longer button */
-/* buddy rewards inside the Batch #1 preorder box (light version of .ref) */
-.plan-ref{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.pr-h{text-wrap:balance;font-size:.95rem;font-weight:700;color:var(--ink)}
-.pr-sub{margin-top:4px;font-size:.84rem;line-height:1.45;color:var(--text)}
-.plan-ref .ref-tiers{margin-top:12px}
-.plan-ref .ref-tiers li{background:var(--deep-2)}
-.pr-fine{margin-top:10px;font-size:.74rem;line-height:1.45;color:var(--muted)}
-.pr-fine a{color:inherit;text-decoration:underline}
+/* buddy rewards: their own lemon band, between our story and the questions */
+.buddies{background:var(--lemon)}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 40px;flex-wrap:wrap}
+.bd-head h2{color:var(--deep-2)}
+.bd-head p{max-width:42ch;font-size:1rem;line-height:1.5;color:var(--deep-2)}
+.bd-tiers{list-style:none;margin:clamp(22px,2.6vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bd-tiers li{display:flex;gap:18px;align-items:center;padding:22px 24px;border-radius:var(--r);background:var(--card)}
+.bd-tiers li>b small{display:block;margin-top:6px;font-family:var(--body);font-size:.78rem;font-weight:700;line-height:1}
+.bd-tiers li>b{flex:0 0 58px;font-family:var(--serif);font-weight:400;font-size:3.1rem;line-height:1;text-align:center;color:var(--teal)}
+.bd-tiers h3{font-size:1.2rem}
+.bd-tiers p{margin-top:4px;font-size:.92rem;line-height:1.4}
+.bd-foot{display:flex;align-items:center;gap:16px 28px;margin-top:22px}
+.bd-foot .btn{flex:0 0 auto;background:var(--deep-2);color:#fff}
+.bd-foot .btn:hover{background:var(--teal)}
+.bd-foot p{max-width:78ch;font-size:.78rem;line-height:1.5;color:var(--deep-2)}
+.bd-foot a:not(.btn){color:inherit;text-decoration:underline}
+.buddies .ref-mine,.buddies .ref-mine button{color:var(--deep-2)}
+@media(max-width:900px){.bd-tiers{grid-template-columns:1fr;gap:10px}.bd-tiers li{padding:16px 20px}.bd-tiers li>b{font-size:2.6rem}}
+@media(max-width:620px){.bd-foot{flex-direction:column;align-items:stretch}.bd-foot p{text-align:center}}
 .ref .ref-h{margin:0 auto;max-width:34ch;font-size:1rem;font-weight:700;line-height:1.4;color:var(--cream);text-wrap:balance}
 .ref .ref-link{margin:12px auto 0;max-width:none;padding:.6em 1em;border-radius:999px;background:rgba(243,235,211,.1);border:1px dashed rgba(243,235,211,.35);
   font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--lemon);word-break:break-all}
@@ -831,22 +851,21 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             </div>
             <div class="plan-body">
               <p class="price-per" id="pricePer">30 servings &middot; $0.87 / serving</p>
-              <div class="plan-ref">
-                <p class="pr-h">Bring your buddies. Earn your rewards.</p>
-                <p class="pr-sub" data-open="When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:">Join the preorder list to get your own link. Every buddy who preorders through it counts toward:</p>
-                <ul class="ref-tiers">
-                  <li><span><b>1 buddy:</b> You're entered to win free teel. for a year</span></li>
-                  <li><span><b>5 buddies:</b> A free pouch with your Batch #1 order</span></li>
-                  <li><span><b>15 buddies:</b> You become a Founding Member: teel. shaker, hat and a vote on our next flavor</span></li>
-                </ul>
-                <p class="pr-fine">Buddies must use their own email. Canceled orders don't count. Rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
-              </div>
+              <!-- small copy of the founders list logo below; filled by the same count -->
+              <a class="fb-mini" id="fbMini" href="#founders-list">
+                <svg viewBox="111 60 3979 1610" aria-hidden="true">
+                  <defs><clipPath id="fbClipS"><rect class="fb-fill" x="111" y="0" width="3384" height="1751"/></clipPath></defs>
+                  <use href="#wm" width="4165.94" height="1751" class="fb-ghost"/>
+                  <g clip-path="url(#fbClipS)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
+                  <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
+                </svg>
+                <span><b id="fbMiniNum">1,000 founders pouches</b><i class="fb-track" aria-hidden="true"><i></i></i><span id="fbMiniTxt">Each one fills in the logo.</span></span>
+              </a>
             </div>
           </div>
 
           <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Join the preorder list</button>
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
-          <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
         </div>
       </div>
@@ -859,7 +878,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="fb-art">
         <div class="fb-logo" id="fbLogo" role="img" aria-label="The teel. logo, filling in as pouches are claimed">
         <svg viewBox="111 60 3979 1610" aria-hidden="true">
-          <defs><clipPath id="fbClip"><rect id="fbFill" x="111" y="0" width="3384" height="1751"/></clipPath></defs>
+          <defs><clipPath id="fbClip"><rect class="fb-fill" x="111" y="0" width="3384" height="1751"/></clipPath></defs>
           <use href="#wm" width="4165.94" height="1751" class="fb-ghost"/>
           <g clip-path="url(#fbClip)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
           <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
@@ -1026,6 +1045,26 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     </div>
   </section>
 
+  <!-- BUDDY REWARDS: the only place they're explained on the page (also shown in the "you're in" window) -->
+  <section class="buddies" id="buddies">
+    <div class="wrap">
+      <div class="bd-head">
+        <h2 class="sec-title">Bring your buddies.</h2>
+        <p data-open="Preorder and get your own link. Every buddy who preorders through it counts.">Join the list and get your own link. Every buddy who preorders through it counts.</p>
+      </div>
+      <ol class="bd-tiers">
+        <li><b>1<small>buddy</small></b><div><h3>A shot at a free year</h3><p>You're entered to win teel. for a year.</p></div></li>
+        <li><b>5<small>buddies</small></b><div><h3>A free pouch</h3><p>It ships with your Batch #1 order.</p></div></li>
+        <li><b>15<small>buddies</small></b><div><h3>Founding Member</h3><p>teel. shaker, hat and a vote on our next flavor.</p></div></li>
+      </ol>
+      <div class="bd-foot">
+        <a href="#updates" class="btn btn-lemon" data-open="Preorder" data-open-href="#reserve">Get your link</a>
+        <p>Buddies must use their own email. Canceled orders don't count. Rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. <a href="rules.html" target="_blank" rel="noopener">Official rules</a></p>
+      </div>
+      <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap faq-wrap">
@@ -1123,6 +1162,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <a href="#routine">How to take it</a>
         <a href="#first-month">Your first month</a>
         <a href="#founders">Our story</a>
+        <a href="#buddies">Buddy rewards</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col" style="display:flex;flex-direction:column">
@@ -1322,13 +1362,16 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     var box=document.getElementById('founders-list'), goal=(window.TEEL_PREORDER||{}).founders||1000;
     if(!box) return;
     var num=document.getElementById('fbNum'), txt=document.getElementById('fbTxt'), seen=false, share=0;
-    function draw(){ if(seen) box.style.setProperty('--p',share); }
+    var mini=document.getElementById('fbMini');
+    function draw(){ mini.style.setProperty('--p',share); if(seen) box.style.setProperty('--p',share); }
     function show(n){
       n=Math.max(0,Math.min(goal,n)); share=n/goal;
       num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' pouches claimed';
-      document.getElementById('fbPct').textContent=(n&&share<.01?'<1':Math.floor(share*100))+'%';
+      var pct=(n&&share<.01?'<1':Math.floor(share*100))+'%';
+      document.getElementById('fbPct').textContent=pct;
+      document.getElementById('fbMiniNum').textContent=num.textContent+' '+txt.textContent; document.getElementById('fbMiniTxt').textContent=pct+' filled';
       if(n>=goal){
-        box.classList.add('fb-full'); document.body.classList.add('founders-full');
+        box.classList.add('fb-full'); mini.classList.add('fb-full'); document.getElementById('fbMiniTxt').textContent='Logo finished.'; document.body.classList.add('founders-full');
         document.getElementById('fbTitle').textContent='Logo finished.';
         document.getElementById('fbSub').textContent='The founders list is full. You can still preorder Batch #1.';
       }

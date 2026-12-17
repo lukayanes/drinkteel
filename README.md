@@ -234,6 +234,12 @@ Shopify emails are the `.liquid` files in google-sheet/emails/, saved in Shopify
 - `welcome.liquid`: live in the Flow "teel. Welcome email (new design)". The old one, "New Workflow", is off.
 - `buddies.liquid`: one design for all five; line 4 sets the number (1, 4, 5, 14, 15). Templates "teel. 1 buddy" and so on.
 - `batch-1-open.liquid`: the drop. Says pouches ship "early next year": update it before sending to the wait-list segment.
+- `first-month.liquid`: five emails after a customer's first order is delivered, one design; the `assign n` line picks the day
+  (0, 4, 8, 18, 27 days after delivery). DRAFT until approved. Flow: trigger "Fulfillment event created" > condition
+  fulfillmentEvent status = DELIVERED and it's the customer's first order > email, Wait, email... Subjects: "It's here. Start
+  with half.", "A little gassy? That's normal.", "Week two. Time for the full scoop.", "Week three. Don't quit now.",
+  "One month in. How do you feel?" Claims stay to regularity and feeding good bacteria. Don't add bloating, IBS, skin or brain
+  fog claims without a lawyer, and don't quote the probiotic study unless teel.'s dose matches it (2 billion spores a day).
 When opening, after setupReferrals makes the segments: one Flow per buddy email. Trigger: Customer joined segment (the matching
 "Referral" one). Action: Send marketing email > Your templates. Subjects: "You're in the drawing.", "You're one buddy away.",
 "You earned a free pouch.", "One. More. Buddy.", "Welcome, Founding Member."

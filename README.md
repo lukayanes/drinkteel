@@ -259,7 +259,7 @@ passwords (Shopify retired them for new stores in Feb 2026). The page shows orde
 - Preview with made-up data on localhost: account.html?demo=orders, ?demo=new or ?demo=nolink.
 - `login_hint_mode: submit` in account.js skips Shopify's page with the Shop app button. Shopify can't remove that button while Shop Pay is on.
 - Sign-in only works on drinkteel.com, not on localhost.
-- "Your first month" on the home page is a calendar that starts from today's date. Once Batch #1 ships, drop "Batch #1 ships..." from its intro.
+- "Your first month" on the home page is a calendar that starts from today's date.
 
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 

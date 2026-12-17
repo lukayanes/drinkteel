@@ -378,7 +378,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
   .plan-body{margin-left:0}
 }
 
-/* why men: copy on the left, a glass showing the fiber gap on the right, three reasons below */
+/* why men: copy on the left, a glass showing the fiber gap on the right */
 .why{}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .why-copy > p{margin-top:16px;font-size:1.02rem;max-width:48ch}
@@ -410,11 +410,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 @keyframes gl-in{from{opacity:0}to{opacity:1}}
 @keyframes gl-wave{to{transform:translateX(60px)}}
 .why-src{margin-top:24px;font-size:.8rem;color:var(--muted)}
-.why-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,5vw,64px)}
-.why-points > div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 24px 26px}
-.why-points h3{font-size:1.35rem;margin-bottom:8px}
-.why-points p{font-size:.94rem}
-@media(max-width:900px){.why-grid{grid-template-columns:1fr}.why-points{grid-template-columns:1fr}}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.glass p{font-size:.86rem}.glass p b{font-size:1.75rem;margin-bottom:2px}}
 @media(max-width:365px){.glass{margin:0 -8px}.glass p{font-size:.72rem;line-height:1.3}.glass p b{font-size:1.4rem;margin-bottom:1px}}
 
@@ -776,10 +772,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   .tile-big{gap:18px}
   .tile-big .big{font-size:4rem}
   .tile-photo{min-height:210px}
-  /* why men: rows with hairlines instead of three boxed cards */
-  .why-points{gap:0;margin-top:36px;border-top:1px solid var(--line)}
-  .why-points > div{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
-  .why-points h3{font-size:1.15rem;margin-bottom:2px}
   /* how to take it: swipe sideways instead of stacking */
   .ritual{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;
     margin-left:-24px;margin-right:-24px;padding:0 24px 8px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1107,11 +1099,6 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           </div>
           <p class="why-src">Sources: National Academies, Dietary Reference Intakes; USDA, What We Eat in America.</p>
         </div>
-      </div>
-      <div class="why-points">
-        <div><h3>Fits how you already eat</h3><p>No meal changes. Just one scoop.</p></div>
-        <div><h3>Easy to stick with</h3><p>No pills, no greens powder. Tastes like lemonade.</p></div>
-        <div><h3>The stuff guys don't bring up</h3><p>Bloating, irregularity, feeling heavy. Most of us skip the basics.</p></div>
       </div>
     </div>
   </section>

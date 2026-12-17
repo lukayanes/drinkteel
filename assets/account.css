@@ -1,8 +1,8 @@
 /* teel. account page (account.html). Type, colors and header come from legal.css. */
 [hidden]{display:none!important}
 html{background:var(--deep-2)} /* so a tall screen ends in the footer's color */
-.ac-head .ac-out{text-decoration:none;padding:8px 0;border:0;background:none;font:600 .88rem var(--body);color:var(--teal);cursor:pointer}
-.ac-head .ac-out:hover{text-decoration:underline;text-underline-offset:6px}
+.ac-head .ac-out{text-decoration:none;padding:8px 14px;margin-right:-14px;border:0;border-radius:99px;transition:background .15s ease;background:none;font:600 .88rem var(--body);color:var(--teal);cursor:pointer}
+@media(hover:hover){.ac-head .ac-out:hover{background:#E5D9BD}}
 .ac{max-width:1040px;padding-top:clamp(32px,5vw,56px);padding-bottom:88px;min-height:72vh}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:1em 1.8em;border:0;border-radius:999px;background:var(--lemon);color:var(--teal);font:800 .84rem/1.2 var(--body);letter-spacing:.045em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn:hover{background:#EACB2B}

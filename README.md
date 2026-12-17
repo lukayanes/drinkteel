@@ -264,6 +264,14 @@ passwords (Shopify retired them for new stores in Feb 2026). The page shows orde
 - Sign-in only works on drinkteel.com, not on localhost.
 - "Your first month" on the home page is a calendar that starts from today's date.
 
+## Shipping
+
+- Labels ship from the store's one location, "9431 Sun Isle Dr NE", Saint Petersburg FL 33702 (Settings > Locations). Change it there.
+- Packing slip: shopify/packing-slip.liquid, pasted into Settings > Shipping and delivery > Documents > Packing Slip. Shopify blocks
+  outside images and fonts on slips, so the logo is inline SVG and the fonts are Georgia / Helvetica. Tester orders (the
+  founding-tester tag, or a "Founding tester" item) say "You're a founding tester."
+- Shipping labels themselves can't be branded (carrier format). Shopify needs a last name to buy a label.
+
 ## Founding testers (Dec 17 2026)
 
 71 people from the "ADDRESS RECEIVED" tab of the "TEEL Founding Testers" sheet each have a $0 order (#1001-#1071) and a customer

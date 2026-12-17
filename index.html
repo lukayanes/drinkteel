@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. Preorders open soon">
 <meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share-5.jpg">
-<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Batch #1 preorders at $30, $56 and $81 for 1, 2 and 3 pouches through Shopify checkout, with referral rewards at 1, 5 and 15 buddies who preorder."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Batch #1 preorders at $25.99 a pouch."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -157,6 +157,30 @@ section,#reserve{scroll-margin-top:88px}
   .hero-clip{clip-path:inset(2px 0 0);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 4%,rgba(0,0,0,0.259) 8%,rgba(0,0,0,0.5) 12%,rgba(0,0,0,0.741) 16%,rgba(0,0,0,0.926) 20%,rgba(0,0,0,1) 24%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.074) 4%,rgba(0,0,0,0.259) 8%,rgba(0,0,0,0.5) 12%,rgba(0,0,0,0.741) 16%,rgba(0,0,0,0.926) 20%,rgba(0,0,0,1) 24%)}
 }
 
+/* founders list: the logo is the progress bar. JS sets the fill from the real pouch count (assets/shopify.js). */
+.founders-bar{background:var(--deep-2);color:#fff;padding:clamp(44px,5vw,68px) 0 clamp(40px,4.6vw,60px)}
+.fb-logo{max-width:1000px;margin:0 auto}
+.fb-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.fb-ghost{color:#fff;fill:#fff;opacity:.13;filter:grayscale(1) brightness(3)}
+.fb-ink{color:var(--cream);fill:var(--cream)}
+.fb-dot{fill:var(--lemon);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .4s 1.5s,transform .6s 1.5s cubic-bezier(.3,1.6,.5,1)}
+.fb-full .fb-dot{opacity:1;transform:none}
+#fbFill{transform-origin:111px 0;transform:scaleX(var(--p,0));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.fb-scale{position:relative;max-width:1000px;height:1.4em;margin:clamp(10px,1.4vw,18px) auto 0;font-size:.86rem;font-weight:600;color:rgba(243,235,211,.62)}
+.fb-scale i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.fb-scale i:first-child{transform:none}
+.fb-copy{max-width:1000px;margin:clamp(22px,3vw,36px) auto 0;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,56px);align-items:end}
+.fb-kick{font-weight:700;color:var(--lemon)}
+.fb-copy h2{color:#fff;font-size:clamp(2rem,3.5vw,2.9rem);margin:6px 0 10px}
+.fb-sub{max-width:40ch;color:#E5D9BD}
+.fb-sub strong{color:var(--lemon)}
+.fb-count{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-weight:600;line-height:1.35}
+.fb-count b{font:400 clamp(3rem,5vw,4.2rem)/1 var(--serif);color:var(--lemon);font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:760px){.fb-copy{grid-template-columns:1fr}.fb-copy .btn{display:flex;justify-content:center}.fb-scale{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){#fbFill,.fb-dot{transition:none}}
+/* once all 1,000 are claimed, the 25% lines come down by themselves */
+.founders-full .js-offer{display:none!important}
+
 /* benefits strip: runs right to left where organised.co runs its press logos.
    Two identical lists; the track slides by exactly one so the loop is seamless. */
 .marquee{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
@@ -206,6 +230,10 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 @media(max-width:520px){.pi-chip{border-radius:14px;padding:10px 14px;font-size:.88rem}}
 
 .res-label{font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:10px}
+.qty-step{display:inline-flex;align-items:center;border:1px solid var(--ink);box-shadow:inset 0 0 0 1px var(--ink);border-radius:999px;background:var(--card);margin-bottom:12px}
+.qty-step button{width:52px;height:48px;border:0;background:none;color:var(--teal);font-size:1.5rem;line-height:1;cursor:pointer;border-radius:999px}
+.qty-step button:disabled{color:var(--line-2);cursor:default}
+.qty-step output{min-width:34px;text-align:center;font-family:var(--serif);font-size:1.35rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .pill{position:relative;display:inline-flex;align-items:center;gap:9px;padding:.66em 1.1em;border:1px solid var(--line-2);border-radius:999px;background:var(--card);
   font-family:var(--body);font-weight:500;font-size:.92rem;color:var(--ink);cursor:pointer;transition:border-color .15s ease}
@@ -215,7 +243,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .radio{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;flex:0 0 auto}
 .pill.sel,.plan.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sel > .radio,.sel .plan-top > .radio{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
-.pill-tag{position:absolute;top:-9px;right:10px;background:var(--teal);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.02em;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .res-help{font-size:.84rem;color:var(--muted);margin:0 0 22px}
 .plan{border:1px solid var(--line-2);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:10px}
 .plan.disabled{opacity:.55}
@@ -291,10 +318,6 @@ section{padding:clamp(48px,5.5vw,72px) 0}
   .g-grid{order:3;margin-top:32px}
 }
 @media(max-width:520px){
-  #qtyRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  #qtyRow .pill{justify-content:center;padding:.7em .4em;font-size:.88rem}
-  #qtyRow .radio{display:none}
-  .pill-tag{right:50%;transform:translateX(50%)}
   .g-grid{grid-template-columns:1fr}
   .facts li{grid-template-columns:1fr;gap:0}
   .plan{padding:14px}
@@ -714,7 +737,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="hero-cta reveal d2">
         <a href="#updates" class="btn btn-lemon" data-open-href="#reserve"><span data-open="Preorder Batch #1">Join the preorder list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$30 a pouch.">Preorders open soon.</b> <span data-open="Preorders lock">They lock</span> in <strong>25% off for life</strong>.</span></p>
+      <p class="hero-note reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b data-open="$25.99 a pouch.">Preorders open soon.</b> <span class="js-offer">First 1,000 pouches lock in <strong>25% off for life</strong>.</span></span></p>
     </div>
     <div class="hero-media" aria-hidden="true">
       <div class="hero-scene"><img src="assets/video/hero-scene-5.jpg" alt="" width="726" height="395"></div>
@@ -730,13 +753,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="marquee" role="region" aria-label="What teel. does">
     <div class="mq-track">
       <ul class="mq-list">
-        <li>Preorders lock in 25% off for life</li>
+        <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
         <li>Just 5g cane sugar</li>
         <li>Real lemon and ginger</li>
-        <li>Preorders lock in 25% off for life</li>
+        <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
@@ -744,13 +767,13 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <li>Real lemon and ginger</li>
       </ul>
       <ul class="mq-list" aria-hidden="true">
-        <li>Preorders lock in 25% off for life</li>
+        <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
         <li>Just 5g cane sugar</li>
         <li>Real lemon and ginger</li>
-        <li>Preorders lock in 25% off for life</li>
+        <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
         <li>Spore-based probiotic</li>
         <li>Made for men</li>
@@ -798,7 +821,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
         <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
-        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Founders price: $30 a pouch.</b> Plus <strong>25% off for life</strong> after.</span></span>
+        <span class="pi-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Founders price: $25.99 a pouch.</b> <span class="js-offer">First 1,000 lock in <strong>25% off for life</strong>.</span></span></span>
 
         <div class="reserve" id="reserve">
           <p class="res-label res-flavor">Flavor</p>
@@ -807,10 +830,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           </div>
 
           <p class="res-label" style="margin-top:20px">How many pouches?</p>
-          <div class="pill-row" id="qtyRow">
-            <button type="button" class="pill" data-qty="1" data-price="30" data-was="45"><i class="radio"></i>1 pouch</button>
-            <button type="button" class="pill sel" data-qty="2" data-price="56" data-was="90"><i class="radio"></i>2 pouches</button>
-            <button type="button" class="pill" data-qty="3" data-price="81" data-was="135"><span class="pill-tag">Best value</span><i class="radio"></i>3 pouches</button>
+          <div class="qty-step" id="qtyStep">
+            <button type="button" data-step="-1" aria-label="One less pouch">&minus;</button>
+            <output id="qtyNow" aria-live="polite">1</output>
+            <button type="button" data-step="1" aria-label="One more pouch">+</button>
           </div>
           <p class="res-help">Each pouch is 30 servings, about a month.</p>
 
@@ -818,10 +841,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <div class="plan-top">
               <i class="radio"></i>
               <div class="plan-name"><b>Batch #1 preorder</b><span>Founders price</span></div>
-              <div class="plan-price"><span class="price-was" id="priceWas">$90</span><span class="price-now" id="priceNow">$56</span><br><span class="price-save" id="priceSave">Save $34</span></div>
+              <div class="plan-price"><span class="price-was" id="priceWas">$45</span><span class="price-now" id="priceNow">$25.99</span><br><span class="price-save" id="priceSave">Save $19.01</span></div>
             </div>
             <div class="plan-body">
-              <p class="price-per" id="pricePer">60 servings &middot; $0.93 / serving</p>
+              <p class="price-per" id="pricePer">30 servings &middot; $0.87 / serving</p>
               <div class="plan-ref">
                 <p class="pr-h">Bring your buddies. Earn your rewards.</p>
                 <p class="pr-sub">When you preorder, we'll email you your own link. Every buddy who preorders through it counts toward:</p>
@@ -839,6 +862,32 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
           <p class="ref-mine js-mine" hidden>Already preordered? <button type="button" class="js-mine-btn">See your rewards</button></p>
 
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS LIST: the logo fills in as the first 1,000 pouches are claimed; the dot lights up last -->
+  <section class="founders-bar" id="founders-list" aria-labelledby="fbTitle">
+    <div class="wrap">
+      <div class="fb-logo" id="fbLogo" role="img" aria-label="The teel. logo, filling in as pouches are claimed">
+        <svg viewBox="111 60 3979 1610" aria-hidden="true">
+          <defs><clipPath id="fbClip"><rect id="fbFill" x="111" y="0" width="3384" height="1751"/></clipPath></defs>
+          <use href="#wm" width="4165.94" height="1751" class="fb-ghost"/>
+          <g clip-path="url(#fbClip)"><use href="#wm" width="4165.94" height="1751" class="fb-ink"/></g>
+          <circle class="fb-dot" cx="3894.335" cy="1461.296" r="190"/>
+        </svg>
+      </div>
+      <div class="fb-scale" aria-hidden="true"><i style="left:0">0</i><i style="left:21.3%">250</i><i style="left:42.5%">500</i><i style="left:63.8%">750</i><i style="left:95.1%">1,000</i></div>
+      <div class="fb-copy">
+        <div>
+          <p class="fb-kick">The founders list</p>
+          <h2 id="fbTitle">Help us finish the logo.</h2>
+          <p class="fb-sub" id="fbSub">The first 1,000 pouches lock in <strong>25% off for life</strong>. Once they're claimed, that deal is done.</p>
+        </div>
+        <div>
+          <p class="fb-count"><b id="fbNum">1,000</b><span id="fbTxt">pouches up for grabs. Preorders open soon.</span></p>
+          <a href="#updates" class="btn btn-lemon" data-open="Claim yours" data-open-href="#reserve">Join the preorder list</a>
         </div>
       </div>
     </div>
@@ -926,7 +975,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <p class="sec-intro center">Thirty seconds, start to finish.</p>
       <ol class="ritual">
         <li>
-          <figure><img src="assets/photos/ritual-scoop.jpg" alt="A level scoop of teel. powder going into a glass of cold water, with the pouch beside it" width="544" height="544" loading="lazy"></figure>
+          <figure><img src="assets/photos/step-scoop.jpg" alt="A scoop of teel. powder pouring into a glass of cold water, next to a teel. pouch, lemons and ginger" width="1000" height="1000" loading="lazy"></figure>
           <h3>Scoop</h3>
           <p>One level scoop in 14 oz of cold water.</p>
         </li>
@@ -1035,7 +1084,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </details>
         <details>
           <summary>What does 25% off for life mean?<span class="ic"></span></summary>
-          <div class="ans">Preorder from Batch #1 and every order after it is 25% off the regular price. Use the same email.</div>
+          <div class="ans">Claim one of the first 1,000 pouches and every order after it is 25% off the regular price. Use the same email. Once all 1,000 are claimed, the offer ends.</div>
         </details>
       </div>
     </div>
@@ -1128,7 +1177,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
     <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
-    <p class="perk perk-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Locks in <strong>25% off for life</strong> after this order.</span></p>
+    <p class="perk perk-cart js-offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>First 1,000 pouches lock in <strong>25% off for life</strong>.</span></p>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
   </div>
 </aside>
@@ -1138,7 +1187,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">early next year</span></div>
-    <span class="bb-price" id="bbPrice">$56</span>
+    <span class="bb-price" id="bbPrice">$25.99</span>
     <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Join the preorder list</button>
   </div>
 </div>
@@ -1151,7 +1200,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-8.7"/></svg></span>
       <h2 id="jmTitle">You're in.</h2>
       <p class="jm-line" id="jmLine">You're on the preorder list. We'll tell you when Batch #1 opens.</p>
-      <p class="jm-perk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Preorders lock in <strong>25% off for life</strong>.</span></p>
+      <p class="jm-perk js-offer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>First 1,000 pouches lock in <strong>25% off for life</strong>.</span></p>
     </div>
     <div class="ref jm-ref">
       <p class="ref-h">Bring your buddies. Earn your rewards.</p>
@@ -1178,8 +1227,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261216"></script>
-<script src="assets/shopify.js?v=20261216"></script>
+<script src="assets/config.js?v=20261217"></script>
+<script src="assets/shopify.js?v=20261217"></script>
 <script>
 (function(){
   /* hero video: never animate for reduced-motion visitors */
@@ -1189,63 +1238,50 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   if(/[?&]founders\b/.test(location.search)){var fs=document.getElementById('founders');if(fs)fs.hidden=false;}
 })();
 (function(){
-  var currentPack='2';
-  /* pricing: must match the Shopify variant prices (founders pricing; regular is $45 a pouch) */
-  var PACK={'1':30,'2':56,'3':81}, REGULAR=45, SERVINGS=30;
+  /* one pouch, one price: must match the Shopify price. Regular is $45 a pouch. */
+  var PRICE=25.99, REGULAR=45, SERVINGS=30, pickQty=1;
+  function money(n){ return '$'+n.toFixed(2).replace(/\.00$/,''); }
   /* quantity + price */
-  var row=document.getElementById('qtyRow');
+  var step=document.getElementById('qtyStep'), qtyNow=document.getElementById('qtyNow');
   var priceNow=document.getElementById('priceNow'),priceWas=document.getElementById('priceWas'),
       priceSave=document.getElementById('priceSave'),pricePer=document.getElementById('pricePer'),
-      bbPrice=document.getElementById('bbPrice'),bbTxt=document.querySelector('.bb-txt');
-  function select(opt){
-    row.querySelectorAll('.pill').forEach(function(o){o.classList.remove('sel')});
-    opt.classList.add('sel');
-    var qty=+opt.dataset.qty, price=+opt.dataset.price, was=+opt.dataset.was, serv=qty*SERVINGS;
-    priceNow.textContent='$'+price;
-    priceWas.textContent='$'+was;
-    priceSave.textContent='Save $'+(was-price);
-    priceWas.style.display=priceSave.style.display=(was>price)?'':'none';
-    pricePer.textContent=serv+' servings · $'+(price/serv).toFixed(2)+' / serving';
-    bbPrice.textContent='$'+price;
+      bbPrice=document.getElementById('bbPrice');
+  function pick(n){
+    pickQty=Math.max(1,Math.min(12,n));
+    qtyNow.textContent=pickQty;
+    step.firstElementChild.disabled=pickQty===1; step.lastElementChild.disabled=pickQty===12;
+    priceNow.textContent=bbPrice.textContent=money(pickQty*PRICE);
+    priceWas.textContent=money(pickQty*REGULAR);
+    priceSave.textContent='Save '+money(pickQty*(REGULAR-PRICE));
+    pricePer.textContent=pickQty*SERVINGS+' servings \u00b7 $'+(PRICE/SERVINGS).toFixed(2)+' / serving';
   }
-  row && row.querySelectorAll('.pill').forEach(function(o){
-    o.addEventListener('click',function(){select(o);currentPack=o.dataset.qty;});
-  });
+  step && step.addEventListener('click',function(e){ var b=e.target.closest('[data-step]'); if(b) pick(pickQty+(+b.dataset.step)); });
+  pick(1);
   /* ---------- on-site cart drawer ---------- */
   var cartQty=0; // total pouches in the pre-order
   var overlay=document.getElementById('cartOverlay'),drawer=document.getElementById('cartDrawer'),
       cBody=document.getElementById('cartBody'),cSub=document.getElementById('cartSubtotal'),
       cCount=document.getElementById('cartCount'),cFoot=document.getElementById('cartFoot');
   var pouchIcon='<img src="assets/pouch-front.png" alt="" width="36" height="43">';
-  /* Price ANY number of pouches with the best bundle tiers so the cart always
-     matches the pack picker: 1 = $30, 2 = $56, 3 = $81 (founders pricing), then repeat.
-     Packs as many 3-packs as possible, then a 2-pack or single for the remainder. */
-  function bestBreakdown(n){
-    var lines=[],price=0,threes=Math.floor(n/3),rem=n%3;
-    if(threes){lines.push({key:'3',quantity:threes});price+=threes*PACK['3'];}
-    if(rem===2){lines.push({key:'2',quantity:1});price+=PACK['2'];}
-    else if(rem===1){lines.push({key:'1',quantity:1});price+=PACK['1'];}
-    return {price:price,lines:lines};
-  }
-  function subtotal(){return bestBreakdown(cartQty).price;}
+  function subtotal(){return cartQty*PRICE;}
   function renderCart(){
     if(cartQty<=0){
-      cBody.innerHTML='<p class="cart-empty">Your preorder is empty.<br>Pick a pack to get started.</p>';
+      cBody.innerHTML='<p class="cart-empty">Your preorder is empty.<br>Add a pouch to get started.</p>';
       if(cFoot) cFoot.style.display='none';
     }else{
       if(cFoot) cFoot.style.display='';
-      var price=bestBreakdown(cartQty).price, serv=cartQty*SERVINGS, save=(cartQty*REGULAR)-price;
+      var price=subtotal(), serv=cartQty*SERVINGS, save=(cartQty*REGULAR)-price;
       cBody.innerHTML='<div class="cart-line"><span class="cl-thumb">'+pouchIcon+'</span>'
         +'<div class="cl-main"><div class="cl-title">'+cartQty+' pouch'+(cartQty>1?'es':'')+'</div>'
-        +'<div class="cl-sub">'+serv+' servings'+(save>0?' &middot; you save $'+save:'')+'</div>'
+        +'<div class="cl-sub">'+serv+' servings'+(save>0?' &middot; you save '+money(save):'')+'</div>'
         +'<div class="cl-controls"><span class="cl-step">'
         +'<button type="button" data-act="dec" aria-label="Decrease quantity">&minus;</button>'
         +'<span>'+cartQty+'</span>'
         +'<button type="button" data-act="inc" aria-label="Increase quantity">+</button></span>'
         +'<button type="button" class="cl-remove" data-rm="1">Remove</button></div></div>'
-        +'<span class="cl-price">$'+price+'</span></div>';
+        +'<span class="cl-price">'+money(price)+'</span></div>';
     }
-    if(cSub) cSub.textContent='$'+subtotal();
+    if(cSub) cSub.textContent=money(subtotal());
     if(cCount){cCount.textContent=cartQty;cCount.classList.toggle('on',cartQty>0);}
   }
   function openCart(){overlay&&overlay.classList.add('on');drawer&&drawer.classList.add('on');drawer&&drawer.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');}
@@ -1273,7 +1309,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     document.querySelectorAll('[data-open-href]').forEach(function(el){ el.setAttribute('href',el.getAttribute('data-open-href')); });
   }
   function preorder(){
-    if(open) return addToCart(currentPack);
+    if(open) return addToCart(pickQty);
     document.getElementById('updates').scrollIntoView({behavior:'smooth',block:'start'});
   }
   ['reserveBtn','bbBtn'].forEach(function(id){ var b=document.getElementById(id); b&&b.addEventListener('click',preorder); });
@@ -1283,7 +1319,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
   var cco=document.getElementById('cartCheckout');
   cco && cco.addEventListener('click',function(){
-    var items=bestBreakdown(cartQty).lines;
+    var items=cartQty>0?[{key:'1',quantity:cartQty}]:[];
     if(!open||!items.length)return;
     if(window.TeelShop&&TeelShop.checkoutLines){
       /* the order carries the buyer's own referral code and whose link they came from (Shopify Flow tags them from it) */
@@ -1295,6 +1331,31 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
     else{location.hash='#updates';}
   });
   renderCart();
+
+  /* founders list: how many of the first 1,000 pouches are claimed. Only ever shows the real number from Shopify;
+     before preorders open (or if Shopify can't be reached) it shows the goal and an empty logo instead. */
+  (function(){
+    var box=document.getElementById('founders-list'), goal=(window.TEEL_PREORDER||{}).founders||1000;
+    if(!box) return;
+    var num=document.getElementById('fbNum'), txt=document.getElementById('fbTxt'), seen=false, share=0;
+    function draw(){ if(seen) box.style.setProperty('--p',share); }
+    function show(n){
+      n=Math.max(0,Math.min(goal,n)); share=n/goal;
+      num.textContent=n.toLocaleString('en-US'); txt.textContent='of '+goal.toLocaleString('en-US')+' pouches claimed';
+      if(n>=goal){
+        box.classList.add('fb-full'); document.body.classList.add('founders-full');
+        document.getElementById('fbTitle').textContent='Logo finished. Founders list full.';
+        document.getElementById('fbSub').textContent='All 1,000 founders pouches are claimed. You can still preorder Batch #1.';
+      }
+      draw();
+    }
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ seen=true; io.disconnect(); draw(); } },{threshold:.35}); io.observe(document.getElementById('fbLogo')); } else seen=true;
+    var test=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&(location.search.match(/[?&]claimed=(\d+)/)||[])[1];   /* try it locally: ?claimed=420 */
+    if(test) return show(+test);
+    if(!open) return;
+    txt.textContent='pouches on the founders list. Claim yours.';
+    if(window.TeelShop&&TeelShop.stock) TeelShop.stock().then(function(left){ if(typeof left==='number') show(goal-left); }).catch(function(){});
+  })();
 
   /* sticky buy bar: shows once you're past the video, but never while the buy box's own
      Pre-order button is on screen (the product now sits right under the hero) */

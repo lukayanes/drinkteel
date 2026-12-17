@@ -14,20 +14,14 @@ window.TEEL_SHOPIFY = {
   // Storefront API access token (Headless channel, public access token)
   storefrontToken: "c728298b213758ef98d3067f00f938d9",
 
-  // ProductVariant ID for each pack size
+  // ProductVariant ID for the pouch (sold one at a time; people pick how many)
   variants: {
-    "1": "gid://shopify/ProductVariant/46367174787095",   // 1 pouch
-    "2": "gid://shopify/ProductVariant/46367174819863",   // 2 pouches
-    "3": "gid://shopify/ProductVariant/46367174852631"    // 3 pouches
+    "1": "gid://shopify/ProductVariant/46367174787095"
   },
 
   // OPTIONAL — Selling Plan ID per pack for a pre-order / deposit plan.
   // Blank = charge the full pre-order amount at checkout.
-  sellingPlans: {
-    "1": "",
-    "2": "",
-    "3": ""
-  },
+  sellingPlans: { "1": "" },
 
   apiVersion: "2026-04"
 };
@@ -37,8 +31,8 @@ window.TEEL_SHOPIFY = {
    ------------------------------------------------------------
    open: false = nobody can order from the site; the buttons go to
    the "Join the preorder list" signup. Before setting it to
-   true, also turn "Sell when out of stock" back on for all three
-   packs in Shopify, and do the README's Preorders list.
+   true, also set the pouch's stock to 1,000 and turn "Sell when out of
+   stock" back on in Shopify, and do the README's Preorders list.
 
    ships: when Batch #1 ships, worded to follow "Ships". Shown
    everywhere on the page and at checkout. Use a real date the
@@ -47,7 +41,8 @@ window.TEEL_SHOPIFY = {
    ============================================================ */
 window.TEEL_PREORDER = {
   open: false,
-  ships: "early next year"
+  ships: "early next year",
+  founders: 1000   // how many pouches the founders bar counts to
 };
 
 /* ============================================================

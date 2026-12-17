@@ -214,9 +214,27 @@ add the legal business name and mailing address, and decide on governing law, be
   for all three packs in Shopify (0 in stock). Turn both on to open.
 - The page's HTML is worded for "closed"; data-open attributes hold the wording used when open. When opening, also
   update the share title/picture, the first Preorders line in terms.html, the "Join the preorder list" links on the legal pages, and the start date in rules.html.
-- Pack prices are in index.html (PACK and the #qtyRow buttons) and must match Shopify: $30, $56, $81.
+- Price: PRICE in index.html ($25.99 a pouch, sold one at a time) must match the "1 pouch" price in Shopify, terms.html and emails/build.py.
 - Ship date: TEEL_PREORDER.ships in assets/config.js (whole page + checkout line), and the Preorders section of terms.html.
 - Checkout saves "Referral code" (buyer's own) and "Referred by" on each order.
+
+## Founders list (first 1,000 pouches get 25% off for life)
+
+The teel. logo after the order section is the progress bar (`#founders-list`). It shows 1,000 minus the pouch's stock in
+Shopify, so the number is always real. Try it locally with `?claimed=420`. At 1,000 the dot lights up and every 25% line
+on the page (class `js-offer`) hides by itself. When opening:
+1. Shopify > Headless > storefront > Storefront API permissions: turn on `unauthenticated_read_product_inventory`.
+2. Set the "1 pouch" stock to exactly 1,000, with "Sell when out of stock" on so orders keep working after 1,000.
+3. Flow "Preorder placed": only add the `25-off-earned` tag if the pouch's stock was above 0 before the order.
+4. Restock canceled orders, so canceled pouches go back on the list.
+
+## Emails
+
+All designed in google-sheet/emails/ (`art.sh` draws the pictures, `build.py` writes the emails). Pictures load from
+drinkteel.com/assets/email/, so publish the site before using them. In Shopify: Messaging > Code your own > paste the file.
+- `welcome.liquid`: in the live welcome Flow.
+- `buddies-01/04/05/14/15.liquid`: one Flow each when opening. Trigger: customer joined the matching "Referral" segment.
+- `batch-1-open.liquid`: the drop. Replace SHIP_DATE, then send to the wait-list segment.
 
 ## Referrals (buddies who preorder: 1 = giveaway entry, 5 = free pouch, 15 = Founding Member)
 

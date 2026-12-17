@@ -39,11 +39,6 @@ def steps(n, bg):
                 f'<span style="font-size:15px;line-height:1.45;font-weight:500;color:{b}">{label}</span></td>'
                 f'<td width="92" align="right" style="padding:16px 18px 16px 0;{F};font-size:15px;font-weight:800;white-space:nowrap;color:{c if got else NAVY}">{"Earned" if got else f"{left} to go"}</td></tr></table>')
     return row(out, bg, '6px 32px 8px')
-def prices(bg):
-    tds = ''.join(f'<td width="33%" align="center" valign="top" style="padding:0 5px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CARD};border-radius:16px"><tr><td align="center" style="padding:18px 4px;{F}">'
-                  f'<span style="font-size:14px;font-weight:700;color:{INK}">{a}</span><br><b style="font-size:30px;line-height:1.3;font-weight:800;color:{TEAL}">{b}</b><br><span style="font-size:13px;font-weight:600;color:{INK}">{c}</span></td></tr></table></td>'
-                  for a, b, c in [('1 pouch', '$30', '1 month'), ('2 pouches', '$56', '2 months'), ('3 pouches', '$81', '3 months')])
-    return row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{tds}</tr></table>', bg, '6px 27px 8px')
 FACTS = row(f'<p style="margin:0;font-size:15px;line-height:1.5;font-weight:800;letter-spacing:.03em;color:#FFFFFF"><span style="color:{LEMON}">8G FIBER</span> &nbsp;|&nbsp; 5G CANE SUGAR &nbsp;|&nbsp; <span style="color:{LEMON}">MADE FOR MEN</span></p>', TEAL, '16px 12px')
 def foot(stop, claims=False, fine=''):
     small = f'margin:0 0 14px;font-size:12px;line-height:1.6;font-weight:500;color:{CREAM}'
@@ -100,10 +95,10 @@ buddy('b15', 15, 'Welcome, Founding Member.', 'Shaker, hat and a vote on our nex
 
 # 3. The drop: sent by hand when preorders open.
 EMAILS['batch-1-open'] = ("Batch #1 is open.", 'First 1,000 pouches get 25% off for life.', page('Batch #1 is open.', 'First 1,000 pouches get 25% off for life.', 'FIRST 1,000 POUCHES: 25% OFF FOR LIFE',
-    wide('h-launch.png', "It's here. Batch #1 is open.") + text('$30 a pouch. The first 1,000 pouches lock in 25% off every order after.', pad='6px 48px 0', weight=600) +
+    wide('h-launch.png', "It's here. Batch #1 is open.") + text('$25.99 a pouch. The first 1,000 pouches lock in 25% off for life.', pad='6px 48px 0', weight=600) +
     button('Preorder Batch #1', SITE + '#reserve') + wide('p-launch.jpg', 'A teel. Lemon Ginger pouch next to a splashing glass of teel.') +
     text(f'Hey {FIRST}. You were early, so you\'re hearing this first. Order today and your pouches ship SHIP_DATE.', pad='20px 48px 14px') +
-    wide('w-lemon.png') + wide('s-price.png', 'Pick your pouches.', LEMON) + prices(LEMON) + button('Get mine', SITE + '#reserve', LEMON, '14px 40px 18px', '#FFFFFF') +
+    wide('w-lemon.png') + wide('s-inside.png', "What's in a scoop.", LEMON) + cards(SCOOP, LEMON) + button('Claim yours', SITE + '#reserve', LEMON, '14px 40px 18px', '#FFFFFF') +
     wide('w-lemon-teal.png', '', LEMON) + wide('s-bring.png', 'Bring your buddies.', TEAL) +
     cards([(None, '1 buddy', "You're entered to win free teel. for a year."), (None, '5 buddies', 'A free pouch with your Batch #1 order.'), (None, '15 buddies', 'Founding Member: teel. shaker, hat and a vote on our next flavor.')], TEAL) +
     text('You get your own link when you order.', TEAL, CREAM, 15, '4px 40px 26px', 600) + foot(SHOP_STOP, True, RULES)))

@@ -56,8 +56,17 @@
   }
 
   window.TeelShop = {
+    // Pouches left in stock. The founders bar shows 1,000 minus this. Needs "unauthenticated_read_product_inventory"
+    // turned on for the Headless storefront, and stock set to 1,000 when preorders open (see README).
+    stock: async function () {
+      var res = await fetch(endpoint(), { method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": cfg.storefrontToken },
+        body: JSON.stringify({ query: "query($id:ID!){node(id:$id){... on ProductVariant{quantityAvailable}}}", variables: { id: cfg.variants["1"] } }) });
+      var v = ((await res.json()).data || {}).node;
+      return v && typeof v.quantityAvailable === "number" ? v.quantityAvailable : null;
+    },
     // Called by the cart drawer with the full set of lines:
-    //   [{ key: "1"|"2"|"3", quantity: n }, ...]
+    //   [{ key: "1", quantity: n }]
     checkoutLines: function (items, info) {
       if ((window.TEEL_PREORDER || {}).open !== true) { window.location.hash = "#updates"; return; }
       items = (items || []).filter(function (it) { return it && it.quantity > 0; });

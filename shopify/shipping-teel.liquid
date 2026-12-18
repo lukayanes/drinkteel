@@ -1,0 +1,31 @@
+{% comment %} teel. block for Shopify > Settings > Notifications > Shipping confirmation, Out for delivery and Delivered.
+   Paste right after <p>{{ email_body }}</p> in each. Set teel_stage on the first line: "shipped", "out" or "delivered".
+   Keep these templates as they are until Batch #1 ships (February 2027). {% endcomment %}
+            {% assign teel_stage = "shipped" %}
+            {% if teel_stage == "delivered" %}
+            <table style="width:100%;margin-top:22px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:16px 18px;border:2px solid #1F6384;border-radius:10px;text-align:center">
+                <p style="margin:0;font-family:Georgia,serif;font-size:24px;line-height:1.2;color:#1F6384">Start with half a scoop.</p>
+                <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#36464F">Half a scoop in 14 oz of cold water for the first week, then a full scoop. Drink an extra glass of water a day.</p>
+              </td></tr>
+            </table>
+            {% else %}
+            <table style="width:100%;margin-top:22px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:16px 18px;border:2px solid #1F6384;border-radius:10px;text-align:center">
+                <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F6384">{% if teel_stage == "out" %}Arriving today{% else %}On the way{% endif %}</p>
+                <p style="margin:4px 0 0;font-family:Georgia,serif;font-size:24px;line-height:1.2;color:#1F6384">Batch #1 is headed to you.</p>
+                <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#36464F">When it lands, start with half a scoop a day for the first week.</p>
+              </td></tr>
+            </table>
+            {% endif %}
+            <table style="width:100%;margin-top:12px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:16px 18px;border-radius:10px;background:#F2D43D;color:#173A4C">
+                <p style="margin:0 0 8px;font-family:Georgia,serif;font-size:21px;line-height:1.25">What to expect</p>
+                <p style="margin:0 0 6px;font-size:14px;line-height:1.5"><b>Week 1.</b> Half a scoop. A little gas is normal while your gut gets used to more fiber.</p>
+                <p style="margin:0 0 6px;font-size:14px;line-height:1.5"><b>Week 2.</b> Full scoop. All 8g of fiber.</p>
+                <p style="margin:0;font-size:14px;line-height:1.5"><b>Weeks 3 and 4.</b> Same time every day. This is when regularity tends to show up.</p>
+              </td></tr>
+            </table>
+            {% if teel_stage == "delivered" %}
+            <p style="margin:14px 0 0;font-size:14px;line-height:1.5;color:#36464F">Can't find your package? Reply to this email and we'll sort it out.</p>
+            {% endif %}

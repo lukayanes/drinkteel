@@ -3,3 +3,4 @@
 *.zip
 google-sheet/Testers.gs
 docs/
+__pycache__/

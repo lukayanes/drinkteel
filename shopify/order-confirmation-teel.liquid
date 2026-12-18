@@ -1,0 +1,27 @@
+{% comment %} Pasted into Shopify > Settings > Notifications > Order confirmation, right after <p>{{ email_body }}</p>.
+   The email title there was changed to "You're in for Batch #1." {% endcomment %}
+{% comment %} teel. preorder block: ship date, 25% for life, buddy link. Source: shopify/order-confirmation-teel.liquid {% endcomment %}
+            {% assign teel_code = attributes['Referral code'] %}
+            <table style="width:100%;margin-top:22px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:16px 18px;border:2px solid #1F6384;border-radius:10px;text-align:center">
+                <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F6384">Batch #1 ships</p>
+                <p style="margin:4px 0 0;font-family:Georgia,serif;font-size:26px;line-height:1.2;color:#1F6384">February 2027</p>
+                <p style="margin:8px 0 0;font-size:14px;color:#36464F">We'll email you the day your pouches ship. Nothing else to pay.</p>
+              </td></tr>
+            </table>
+            <table style="width:100%;margin-top:12px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:16px 18px;border-radius:10px;background:#F2D43D;color:#173A4C">
+                <p style="margin:0;font-family:Georgia,serif;font-size:21px;line-height:1.25">25% off for life</p>
+                <p style="margin:6px 0 0;font-size:14px;line-height:1.5">If your pouches are among the first 1,000 preordered, every teel. order after this one is 25% off.</p>
+              </td></tr>
+            </table>
+            {% if teel_code != blank %}
+            <table style="width:100%;margin-top:12px;border-collapse:separate;border-spacing:0">
+              <tr><td style="padding:18px;border-radius:10px;background:#173A4C;color:#F3EBD3">
+                <p style="margin:0;font-family:Georgia,serif;font-size:21px;line-height:1.25;color:#F3EBD3">Bring your buddies.</p>
+                <p style="margin:6px 0 10px;font-size:14px;line-height:1.5;color:#F3EBD3">Every buddy who preorders through your link counts. 1 buddy: entered to win teel. for a year. 5: a free pouch. 15: Founding Member.</p>
+                <p style="margin:0;padding:10px;border:1px dashed #F2D43D;border-radius:999px;text-align:center;font-size:15px;font-weight:700"><a href="https://drinkteel.com/?ref={{ teel_code }}" style="color:#F2D43D;text-decoration:none">drinkteel.com/?ref={{ teel_code }}</a></p>
+                <p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#F3EBD3">See your buddies any time at <a href="https://drinkteel.com/account.html" style="color:#F3EBD3">drinkteel.com/account.html</a>. US only. <a href="https://drinkteel.com/rules.html" style="color:#F3EBD3">Official rules</a></p>
+              </td></tr>
+            </table>
+            {% endif %}

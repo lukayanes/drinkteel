@@ -253,7 +253,7 @@ def welcome():
                     ('c-enjoy', 'Tastes like lemonade', 'Real lemon and ginger. Not chalky, not gritty, not a supplement.'),
                     ('c-stir', 'Starts gentle', 'Half a scoop the first week while your gut gets used to more fiber.')]),
           w(WHITE, CREAM), pic(title('t-w-price', 'The founders price', CREAM, TEAL, dot=LEMON), CREAM),
-          stat_cards([('$25.99', 'a pouch today<br>(normally $45)'), ('$0.87', 'a scoop<br>30 scoops a pouch'), ('25%', 'off every order<br>after, for life')], CREAM),
+          stat_cards([('$25.99', 'intro price a pouch<br>($45 after preorders)'), ('$0.87', 'a scoop<br>30 scoops a pouch'), ('25%', 'off every order<br>after, for life')], CREAM),
           fine('25% off for life is for the first 1,000 pouches only. Then the offer ends.', CREAM, TEXT, '4px 44px 0'),
           btn('Claim a founders pouch', PRE, CREAM)]
     return page("You're in.", 'Batch #1 ships February 2027.', r + footer())
@@ -530,7 +530,7 @@ def r31():
     r += [sub('Your pouch runs out in a few days.'), btn('Get your next pouch', PRE), pic(gauge('d-gauge')),
           p(f'Hey {NAME}. The help lasts while you keep feeding your gut. When the fiber stops, so does the help. Don&rsquo;t lose the month you just put in.'),
           row(WHITE, '', '18px 0 0'), w(WHITE, LEMON), pic(title('t-r31-cost', 'What it costs', LEMON, NAVY, dot=TEAL), LEMON),
-          stat_cards([('$25.99', 'a pouch'), ('$0.87', 'a scoop'), ('25%', 'off for life if<br>you&rsquo;re a founder')], LEMON),
+          stat_cards([('$45', 'a pouch'), ('$1.50', 'a scoop'), ('25%', 'off for life if<br>you&rsquo;re a founder')], LEMON),
           fine('Founders: order with the same email you preordered with to get your 25% off.', LEMON, NAVY, '6px 44px 4px'),
           btn('Restock now', PRE, LEMON, WHITE, '16px 40px 26px'), w(LEMON, TEAL), pic(title('t-r31-gap', 'No days off', TEAL, WHITE, dot=LEMON), TEAL),
           pic(flow('d-r31-flow', [('tag', 'Order today', 'Takes a minute.'), ('truck', 'It ships', 'Shipping takes 4 to 5 days.'), ('check', 'No gap', 'You never miss a scoop.')]), TEAL),

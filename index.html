@@ -324,7 +324,7 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .plan-pic{display:none}
 .plan-price{margin-left:auto;text-align:right;line-height:1.15}
 .price-now{font-family:var(--serif);font-size:1.7rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.price-was{font-size:.95rem;color:var(--muted);text-decoration:line-through;margin-right:6px}
+.price-was{display:block;margin-top:5px;font-size:.74rem;font-weight:600;color:var(--muted)}
 .price-save{display:inline-block;margin-top:5px;background:var(--ink);color:#fff;font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px}
 .qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .qty-row p{font-size:.95rem;font-weight:600;line-height:1.3;color:var(--ink)}
@@ -771,7 +771,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   .wl-card .plan-name{align-self:end}
   .wl-card .plan-price{align-self:start;margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;text-align:left}
   .wl-card .plan-price br{display:none}
-  .wl-card .plan-price .price-was{margin:0}
+  .wl-card .plan-price .price-was{margin:0;flex-basis:100%}
   .prod-desc{margin:14px 0 18px}
   .wl-card .plan-body{margin:14px 0 0;padding-top:14px}
   .wl-perks span{font-size:.74rem}
@@ -957,8 +957,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             <div class="plan-top">
               <i class="radio"></i>
               <img class="plan-pic" src="assets/photos/pouch-mini-2.jpg" alt="A hand picking up a teel. Lemon Ginger pouch" width="384" height="432" loading="lazy">
-              <div class="plan-name"><b>Batch #1 preorder</b><span>Founders price</span></div>
-              <div class="plan-price"><span class="price-was" id="priceWas">$45</span><span class="price-now" id="priceNow">$25.99</span><br><span class="price-save" id="priceSave">Save $19.01</span></div>
+              <div class="plan-name"><b>Batch #1 preorder</b><span>Introductory price</span></div>
+              <div class="plan-price"><span class="price-now" id="priceNow">$25.99</span><br><span class="price-save">Intro price</span><span class="price-was">$45 a pouch after preorders</span></div>
             </div>
             <div class="plan-body">
               <div class="qty-row">
@@ -1359,21 +1359,18 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   if(/[?&]founders\b/.test(location.search)){var fs=document.getElementById('founders');if(fs)fs.hidden=false;}
 })();
 (function(){
-  /* one pouch, one price: must match the Shopify price. Regular is $45 a pouch. */
-  var PRICE=25.99, REGULAR=45, SERVINGS=30, pickQty=1;
+  /* one pouch, one price: must match the Shopify price. $25.99 is the introductory preorder price; $45 a pouch after preorders (see terms). */
+  var PRICE=25.99, SERVINGS=30, pickQty=1;
   function money(n){ return '$'+n.toFixed(2).replace(/\.00$/,''); }
   /* quantity + price */
   var step=document.getElementById('qtyStep'), qtyNow=document.getElementById('qtyNow');
-  var priceNow=document.getElementById('priceNow'),priceWas=document.getElementById('priceWas'),
-      priceSave=document.getElementById('priceSave'),pricePer=document.getElementById('pricePer'),
+  var priceNow=document.getElementById('priceNow'),pricePer=document.getElementById('pricePer'),
       bbPrice=document.getElementById('bbPrice');
   function pick(n){
     pickQty=Math.max(1,Math.min(12,n));
     qtyNow.textContent=pickQty;
     step.firstElementChild.disabled=pickQty===1; step.lastElementChild.disabled=pickQty===12;
     priceNow.textContent=bbPrice.textContent=money(pickQty*PRICE);
-    priceWas.textContent=money(pickQty*REGULAR);
-    priceSave.textContent='Save '+money(pickQty*(REGULAR-PRICE));
     document.dispatchEvent(new Event('teel:qty'));
     pricePer.textContent=pickQty*SERVINGS+' servings \u00b7 $'+(PRICE/SERVINGS).toFixed(2)+' / serving';
   }
@@ -1453,10 +1450,10 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       if(cFoot) cFoot.style.display='none';
     }else{
       if(cFoot) cFoot.style.display='';
-      var price=subtotal(), serv=cartQty*SERVINGS, save=(cartQty*REGULAR)-price;
+      var price=subtotal(), serv=cartQty*SERVINGS;
       cBody.innerHTML='<div class="cart-line"><span class="cl-thumb">'+pouchIcon+'</span>'
         +'<div class="cl-main"><div class="cl-title">'+cartQty+' pouch'+(cartQty>1?'es':'')+'</div>'
-        +'<div class="cl-sub">'+serv+' servings'+(save>0?' &middot; you save '+money(save):'')+'</div>'
+        +'<div class="cl-sub">'+serv+' servings &middot; intro price</div>'
         +'<div class="cl-controls"><span class="cl-step">'
         +'<button type="button" data-act="dec" aria-label="Decrease quantity">&minus;</button>'
         +'<span>'+cartQty+'</span>'

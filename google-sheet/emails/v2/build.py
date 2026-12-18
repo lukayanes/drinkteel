@@ -187,7 +187,7 @@ def textbubble(bg=WHITE, pad='6px 40px 8px'):
 
 
 def quickreplies(items, bg=WHITE, pad='10px 36px 18px'):
-    pills = ''.join(f'<a href="mailto:hello@drinkteel.com?subject={t.replace(" ", "%20")}" style="display:inline-block;margin:5px 4px;padding:12px 18px;'
+    pills = ''.join(f'<a href="mailto:hello@drinkteel.com?subject={t.replace("&rsquo;", "%27").replace(" ", "%20")}" style="display:inline-block;margin:5px 4px;padding:12px 18px;'
                     f'border:2px solid {NAVY};border-radius:99px;background:{c};color:{NAVY};font-size:15px;font-weight:800;text-decoration:none">{t}</a>'
                     for t, c in items)
     return row(bg, pills, pad)

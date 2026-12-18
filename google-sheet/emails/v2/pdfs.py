@@ -9,26 +9,26 @@ V2 = 'file://' + os.path.join(ROOT, 'assets', 'email', 'v2') + '/'
 
 # key, stage, when, subject, status, status note
 J = [
-    ('welcome', 'Signs up for the wait list', 'Right away', "You're in.", 'live', 'Live in Shopify with the old design. New design ready to load.'),
-    ('launch', 'Signs up for the wait list', 'One time, only when you OK it', 'Batch #1 is open.', 'hold', 'Built. Not sent. Needs your OK.'),
-    ('share', 'Preorders', '1 hour after the preorder', "You're in. Now bring a buddy.", 'built', 'Ready. Goes live with the "Preorder placed" Flow.'),
-    ('buddy-1', 'Buddy milestones', 'When buddy #1 preorders', "That's one buddy. You're entered.", 'built', 'Ready. Turns on with preorder counting.'),
-    ('buddy-4', 'Buddy milestones', 'When buddy #4 preorders', 'One buddy away from a free pouch.', 'built', 'Ready. Turns on with preorder counting.'),
-    ('buddy-5', 'Buddy milestones', 'When buddy #5 preorders', 'Free pouch. You earned it.', 'built', 'Ready. Turns on with preorder counting.'),
-    ('buddy-14', 'Buddy milestones', 'When buddy #14 preorders', 'One. More. Buddy.', 'built', 'Ready. Turns on with preorder counting.'),
-    ('buddy-15', 'Buddy milestones', 'When buddy #15 preorders', 'Welcome, Founding Member.', 'built', 'Ready. Turns on with preorder counting.'),
-    ('day-1', 'First month (after delivery)', 'Delivery day', "It's here. Start with half.", 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-3', 'First month (after delivery)', 'Day 3', 'Find your teel. time.', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-5', 'First month (after delivery)', 'Day 5', "A little gassy? That's normal.", 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-7', 'First month (after delivery)', 'Day 7', 'Did you take it today?', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-9', 'First month (after delivery)', 'Day 9', 'Week two. Full scoop.', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-11', 'First month (after delivery)', 'Day 11', "Ten days in. Let's recap.", 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-17-review', 'First month (after delivery)', 'Day 17', 'A quick favor from the 3 of us.', 'off', 'Ready. $5 code THANKYOU5 is live; review page waits on the script update.'),
-    ('day-19', 'First month (after delivery)', 'Day 19', "Week three. Don't quit now.", 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-28', 'First month (after delivery)', 'Day 28', 'One month in. How do you feel?', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-32', 'Reorder', 'Day 32', 'Almost out? Stay on it.', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-39', 'Reorder', 'Day 39', 'Ran out? Pick it back up.', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
-    ('day-51', 'Reorder', 'Day 51', 'Not for you? Tell us why.', 'off', 'Ready. Flow stays off until Batch #1 ships.'),
+    ('welcome', 'Signs up for the wait list', 'Right away', "You're in.", 'live', 'Live in Shopify with the new design.'),
+    ('launch', 'Signs up for the wait list', 'One time, only when you OK it', 'Batch #1 is open.', 'hold', 'Saved in Shopify as a draft campaign. Not sent. Needs your OK.'),
+    ('share', 'Preorders', '1 hour after the preorder', "You're in. Now bring a buddy.", 'built', 'Loaded in Flow "teel. Preorder placed". Off.'),
+    ('buddy-1', 'Buddy milestones', 'When buddy #1 preorders', "That's one buddy. You're entered.", 'built', 'Loaded in Flow "teel. Buddy milestones". Off.'),
+    ('buddy-4', 'Buddy milestones', 'When buddy #4 preorders', 'One buddy away from a free pouch.', 'built', 'Loaded in Flow "teel. Buddy milestones". Off.'),
+    ('buddy-5', 'Buddy milestones', 'When buddy #5 preorders', 'Free pouch. You earned it.', 'built', 'Loaded in Flow "teel. Buddy milestones". Off.'),
+    ('buddy-14', 'Buddy milestones', 'When buddy #14 preorders', 'One. More. Buddy.', 'built', 'Loaded in Flow "teel. Buddy milestones". Off.'),
+    ('buddy-15', 'Buddy milestones', 'When buddy #15 preorders', 'Welcome, Founding Member.', 'built', 'Loaded in Flow "teel. Buddy milestones". Off.'),
+    ('day-1', 'First month (after delivery)', 'Delivery day', "It's here. Start with half.", 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-3', 'First month (after delivery)', 'Day 3', 'Find your teel. time.', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-5', 'First month (after delivery)', 'Day 5', "A little gassy? That's normal.", 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-7', 'First month (after delivery)', 'Day 7', 'Did you take it today?', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-9', 'First month (after delivery)', 'Day 9', 'Week two. Full scoop.', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-11', 'First month (after delivery)', 'Day 11', "Ten days in. Let's recap.", 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-17-review', 'First month (after delivery)', 'Day 17', 'A quick favor from the 3 of us.', 'off', 'Loaded in Flow, off. $5 code THANKYOU5 is live; review page waits on the script update.'),
+    ('day-19', 'First month (after delivery)', 'Day 19', "Week three. Don't quit now.", 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-28', 'First month (after delivery)', 'Day 28', 'One month in. How do you feel?', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-32', 'Reorder', 'Day 32', 'Almost out? Stay on it.', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-39', 'Reorder', 'Day 39', 'Ran out? Pick it back up.', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
+    ('day-51', 'Reorder', 'Day 51', 'Not for you? Tell us why.', 'off', 'Loaded in Flow "First month + reorder v2". Off until Batch #1 ships.'),
 ]
 SHOPIFY = [
     ('Preorders', 'Right away', 'You\'re in for Batch #1. (order confirmation)', 'live', 'Live. Shopify receipt plus our ship date, 25% for life and buddy link.'),
@@ -36,7 +36,7 @@ SHOPIFY = [
     ('Shipping (February 2027)', 'Out for delivery', 'Out for delivery', 'built', 'teel. block written. Paste in before Batch #1 ships.'),
     ('Shipping (February 2027)', 'Delivered', 'Delivered', 'built', 'teel. block written. Paste in before Batch #1 ships.'),
 ]
-LAB = {'live': 'Live', 'built': 'Ready, not on', 'off': 'Ready, Flow off', 'hold': 'Needs your OK'}
+LAB = {'live': 'Live', 'built': 'Loaded, off', 'off': 'Loaded, off', 'hold': 'Draft, needs OK'}
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">'
 
 
@@ -116,7 +116,7 @@ def journey():
             '</style></head><body><div class="cover"><h1>Every email a teel. customer gets<i>.</i></h1>'
             '<p>From wait list signup to his second pouch, in order. Status as of December 18, 2026. Under each subject: the sections in that email.</p>'
             f'<div class="sum"><div><b>{n}</b><span>emails in the journey</span></div><div><b>{live}</b><span>live now</span></div>'
-            f'<div><b>{ready}</b><span>ready, waiting to turn on</span></div><div><b>{hold}</b><span>waiting on your OK</span></div></div></div>{cards}'
+            f'<div><b>{ready}</b><span>loaded in Shopify, turned off</span></div><div><b>{hold}</b><span>waiting on your OK</span></div></div></div>{cards}'
             '<div class="foot"><h3>Rules every email follows</h3><ul>'
             '<li>Only the Scoop, Stir and Enjoy photos from the site, plus the founders photo in founder-signed emails. No AI images.</li>'
             '<li>Facts and numbers come from the site and label: 8g fiber, 4g cane sugar, $25.99, $0.87 a scoop, the 38g vs. ~18g fiber gap (National Academies; USDA).</li>'

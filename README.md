@@ -271,6 +271,8 @@ passwords (Shopify retired them for new stores in Feb 2026). The page shows orde
   outside images and fonts on slips, so the logo is inline SVG and the fonts are Georgia / Helvetica. Tester orders (the
   founding-tester tag, or a "Founding tester" item) say "You're a founding tester."
 - Shipping labels themselves can't be branded (carrier format). Shopify needs a last name to buy a label.
+- Saved package "Bubble Mailer" is 10.5 x 8 x 1 in, 17 g. At 0.1 in, Shopify offered USPS First Class large-envelope labels
+  (no tracking, letter-size, can be refused for a lumpy pouch). At 1 in only package services show (Ground Advantage, UPS Ground Saver).
 
 ## Founding testers (Dec 17 2026)
 

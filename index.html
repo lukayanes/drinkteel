@@ -514,13 +514,23 @@ section{padding:clamp(48px,5.5vw,72px) 0}
 .f-story+.f-story{margin-top:14px}
 .f-story b{font-weight:700;color:var(--ink)}
 .f-sign{margin-top:16px;font-family:var(--serif);font-size:1.25rem;color:var(--teal)}
-.f-why{margin-top:clamp(32px,4.4vw,56px);background:var(--deep-2);color:#fff;border-radius:var(--r);padding:clamp(24px,3vw,36px)}
-.f-why h3{color:#fff;font-size:clamp(1.4rem,2.2vw,1.8rem)}
-.f-why ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,34px)}
-.f-why li{font-size:.95rem;line-height:1.45;color:#E5D9BD}
-.f-why b{display:block;margin-bottom:3px;font-size:1.05rem;font-weight:700;color:var(--lemon)}
+.f-why-wrap{margin:clamp(32px,4.4vw,56px) auto 0;max-width:600px;filter:drop-shadow(0 12px 18px rgba(23,58,76,.16)) drop-shadow(0 1px 1px rgba(23,58,76,.08))}
+/* a paper receipt: zigzag top and bottom, dotted leaders, one total */
+.f-why{--z:9px;background:#FFFDF6;color:var(--ink);padding:calc(26px + var(--z)) clamp(20px,3.4vw,38px) calc(28px + var(--z));transform:rotate(-.5deg);
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) 51% repeat-x}
+.f-why h3{margin:0;text-align:center;color:var(--ink);font-size:clamp(1.35rem,2.2vw,1.7rem)}
+.f-why ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed var(--line-2)}
+.f-why li{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:.95rem;line-height:1.4;color:var(--text)}
+.f-why b{flex:none;font-weight:700;color:var(--ink)}
+.f-why li i{flex:1 1 24px;min-width:24px;border-bottom:2px dotted var(--line-2);transform:translateY(-4px)}
+.f-why li span{flex:0 1 auto;max-width:62%;text-align:right}
+.f-why li.tot{margin-top:10px;padding-top:16px;border-top:2px dashed var(--line-2)}
+.f-why li.tot b{font-size:1.05rem}
+.f-why li.tot span{font:400 clamp(1.05rem,1.6vw,1.2rem)/1.3 var(--serif);color:var(--teal)}
+@media(max-width:560px){.f-why li{font-size:.88rem;gap:8px}.f-why li span{max-width:66%}.f-why li.tot span{max-width:none;font-size:1rem}}
 .f-note{margin-top:18px;font-size:.88rem;color:var(--muted);text-align:center}
-@media(max-width:900px){.founders-grid{grid-template-columns:1fr}.f-photo{aspect-ratio:1/1;max-width:560px}.f-why ul{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.founders-grid{grid-template-columns:1fr}.f-photo{aspect-ratio:1/1;max-width:560px}}
 
 /* faq: plain rows, square +/- buttons */
 .faq-wrap{max-width:920px}
@@ -1112,15 +1122,16 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <p class="f-sign">Luka, Aubrey and Brennen</p>
         </div>
       </div>
-      <div class="f-why">
+      <div class="f-why-wrap"><div class="f-why">
         <h3>Why most guys never fix it</h3>
         <ul>
-          <li><b>Access</b>Referrals, waitlists, time off work.</li>
-          <li><b>Price</b>Thousands before you get an answer.</li>
-          <li><b>Knowledge</b>Nobody explains how the gut works.</li>
-          <li><b>Silence</b>Nobody talks about it, so you figure it's just you.</li>
+          <li><b>Access</b><i></i><span>Referrals, waitlists, time off work</span></li>
+          <li><b>Price</b><i></i><span>Thousands before you get an answer</span></li>
+          <li><b>Knowledge</b><i></i><span>Nobody explains how the gut works</span></li>
+          <li><b>Silence</b><i></i><span>Nobody talks about it</span></li>
+          <li class="tot"><b>Total</b><i></i><span>You figure it's just you.</span></li>
         </ul>
-      </div>
+      </div></div>
       <p class="f-note">teel. isn't a cure and doesn't replace a doctor. It's the starting point we wish we'd had.</p>
     </div>
   </section>

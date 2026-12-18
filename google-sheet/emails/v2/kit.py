@@ -363,6 +363,16 @@ def logo(i='logo-v2', fg=TEAL, bg=WHITE, w=150):
     return i
 
 
+def pie(f, size=40):
+    """A dot filled f quarters with lemon, for the 'how it tends to feel' stages."""
+    i = f'pie-{f}'
+    if i not in ART:
+        ART[i] = dict(kind='png', alt='', html=(
+            f'<div class="it sm" id="{i}" style="width:{size}px;height:{size}px;border-radius:50%;border:3px solid {TEAL};'
+            f'background:conic-gradient({LEMON} {f*25}%,{CARD} 0)"></div>'))
+    return i
+
+
 # ---------------------------------------------------------------- photo crops (no Chrome needed)
 def circle_crop(name, src, box, size=150):
     """Round crop of a site photo for feature rows. box is (x0, y0, x1, y1) as fractions."""

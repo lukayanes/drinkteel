@@ -339,6 +339,26 @@ def buddy(n):
     return page(head.replace('<br>', ' '), s, r + footer(extra=rules), CODE)
 
 
+FEEL = [('Week 1', 'Getting used to it', 'Your gut is adjusting to more fiber. A little gas or rumbling is normal.'),
+        ('Weeks 2&ndash;4', 'Things start moving', 'Regularity tends to show up. Going around the same time most days.'),
+        ('Month 2', 'Easier, lighter', 'Easier trips. You feel lighter after you go, and stop thinking about it.'),
+        ('Month 3 and on', 'Your new normal', 'One scoop is just part of the day, and your gut keeps getting the fiber it was missing.')]
+
+
+def feel(bg, pad='6px 32px 6px'):
+    out = ''
+    for k, (when, t, x) in enumerate(FEEL, 1):
+        last = k == 4
+        hi = LEMON if bg == TEAL else TEAL
+        out += (f'<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px;border-radius:16px;background:{hi if last else CARD}"><tr>'
+                f'<td width="64" valign="top" style="padding:18px 0 14px 18px">{img(pie(k), True)}</td>'
+                f'<td align="left" style="padding:14px 20px 16px 6px;{F}font-size:15px;line-height:1.5;color:{(NAVY if hi == LEMON else CREAM) if last else TEXT}">'
+                f'<span style="display:block;font-size:13px;font-weight:700;color:{(NAVY if hi == LEMON else CREAM) if last else TEAL}">{when}</span>'
+                f'<b style="display:block;font-size:19px;line-height:1.3;font-weight:800;color:{(NAVY if hi == LEMON else WHITE) if last else NAVY};margin:2px 0 2px">{t}</b>{x}</td></tr></table>')
+    return [row(bg, out, pad), fine('Everyone&rsquo;s gut is different. This is what a daily fiber habit tends to do, not a promise.', bg,
+                                    CREAM if bg in (TEAL, NAVY) else TEXT, '2px 44px 24px')]
+
+
 def checklist_done(items, bg=WHITE, pad='6px 32px 22px'):
     c = chip('check', TEAL, WHITE, 34)
     r = ''.join(f'<tr><td width="54" valign="top" style="padding:14px 0 14px 18px;border-top:{"0" if k == 0 else "1px solid " + TILE}">{img(c, True)}</td>'
@@ -364,9 +384,7 @@ def m0():
           steps_row([('t-scoop', 'Scoop', 'Half a scoop this week.'), ('t-stir', 'Stir', 'Into 14 oz of cold water.'), ('t-enjoy', 'Enjoy', 'Same time every day.')]),
           row(WHITE, '', '0 0 22px'), w(WHITE, LEMON), pic(title('t-m0-month', 'Your first month', LEMON, NAVY, dot=TEAL), LEMON),
           pic(calendar('d-cal-1', 1, LEMON), LEMON), row(LEMON, '', '0 0 20px'),
-          w(LEMON, TEAL), pic(title('t-m0-expect', 'What to expect', TEAL, WHITE, dot=LEMON), TEAL),
-          numbered([('Week 1', 'Maybe nothing. Maybe a little gas. Both are normal.'), ('Week 2', 'Full scoop. All 8g of fiber.'),
-                    ('Weeks 3 and 4', 'This is when regularity tends to show up. Give it the whole month.')], TEAL),
+          w(LEMON, TEAL), pic(title('t-m0-feel', 'How it tends to feel', TEAL, WHITE, dot=LEMON), TEAL)] + feel(TEAL) + [
           w(TEAL, WHITE), pic(title('t-m0-tips', 'Three tips for week one', WHITE, TEAL, dot=LEMON)),
           cards([('drop', 'Drink more water', 'An extra glass or two a day. Fiber needs water to do its job.'),
                  ('clock', 'Pick a time', 'Same time every day. Breakfast and after the gym both work.'),
@@ -498,7 +516,8 @@ def m27():
           w(WHITE, TEAL), pic(bigstat('d-240', '240g', 'of prebiotic fiber this month.<br>Thirty scoops, one a day.'), TEAL),
           w(TEAL, WHITE), pic(title('t-m27-vs', 'Day 1 vs. today', WHITE, TEAL, dot=LEMON)),
           checklist(['Going regularly', 'Easier trips', 'Feeling lighter', 'Same time most days'], WHITE, ['Day 1', 'Today']),
-          w(WHITE, LEMON), pic(title('t-m27-next', "What's next", LEMON, NAVY, dot=TEAL), LEMON),
+          w(WHITE, TEAL), pic(title('t-m27-feel', 'Where it goes from here', TEAL, WHITE, dot=LEMON), TEAL)] + feel(TEAL) + [
+          w(TEAL, LEMON), pic(title('t-m27-next', "What's next", LEMON, NAVY, dot=TEAL), LEMON),
           cards([('restart', 'Keep it going', 'Your gut gets the benefit while you&rsquo;re feeding it. When the fiber stops, so does the help.'),
                  ('drop', 'Not feeling it?', 'Check your water and how many days you missed. Then hit reply.'),
                  ('x', 'Something still off?', 'teel. doesn&rsquo;t replace a doctor. Go get it checked.')], LEMON, WHITE),

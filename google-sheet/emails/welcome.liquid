@@ -7,21 +7,21 @@
 {% assign B = "display:block;max-width:380px;margin:0 auto;color:#173A4C;font-size:17px;font-weight:800;text-decoration:none;padding:17px 20px;border-radius:99px;border:2px solid #173A4C;border-right-width:5px;border-bottom-width:6px;background:" %}
 {% assign K = "margin:0 0 12px;border-radius:16px;background:" %}{% assign P = "margin:0;font-size:17px;line-height:1.55;color:#36464F;font-weight:" %}
 {% assign S = "margin:0 0 14px;font-size:12px;line-height:1.6;color:#F3EBD3" %}{% assign H = "display:block;font-size:19px;line-height:1.3;font-weight:800;color:" %}
-<div style="display:none;max-height:0;overflow:hidden">You get the first shot at Batch #1.{% for i in (1..60) %}&nbsp;&zwnj;{% endfor %}</div>
+<div style="display:none;max-height:0;overflow:hidden">Batch #1 ships February 2027.{% for i in (1..60) %}&nbsp;&zwnj;{% endfor %}</div>
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
-<tr><td align="center" style="{{N}}12px"><b style="font-size:13px;letter-spacing:.06em;color:#F2D43D">BATCH #1 PREORDERS OPEN SOON</b></td></tr>
+<tr><td align="center" style="{{N}}12px"><b style="font-size:13px;letter-spacing:.06em;color:#F2D43D">BATCH #1 PREORDERS ARE OPEN</b></td></tr>
 <tr><td align="center" style="{{W}}24px 0 8px"><div style="max-width:150px"><img width="150" style="{{I}}" src="{{U}}logo.png" alt="teel."></div></td></tr>
 <tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}h-welcome.png" alt="You're in. Way early, too."></td></tr>
-<tr><td align="center" style="{{W}}6px 40px 0"><p style="{{P}}600">The first 1,000 pouches get 25% off for life.<br>You'll hear before anyone else.</p></td></tr>
-<tr><td align="center" style="{{W}}20px 40px 24px"><a href="https://drinkteel.com/#inside" style="{{B}}#F2D43D">See what's in it</a></td></tr>
+<tr><td align="center" style="{{W}}6px 40px 0"><p style="{{P}}600">The first 1,000 pouches get 25% off for life.<br>Batch #1 ships February 2027.</p></td></tr>
+<tr><td align="center" style="{{W}}20px 40px 24px"><a href="https://drinkteel.com/#reserve" style="{{B}}#F2D43D">Preorder Batch #1</a></td></tr>
 <tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}p-welcome.jpg" alt="A teel. Lemon Ginger pouch next to a splashing glass of teel."></td></tr>
 <tr><td align="center" style="{{W}}20px 48px 14px"><p style="{{P}}500">Hey {{ customer.first_name | default: "there" }}. teel. is a gut health drink made for men. One lemon ginger scoop in cold water, once a day. That's the whole routine.</p></td></tr>
 <tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}w-lemon.png" alt=""></td></tr>
 <tr><td align="center" style="{{Y}}0"><img width="600" style="{{I}}" src="{{U}}s-inside.png" alt="What's in a scoop."></td></tr>
-{% assign cards = "fiber|8g of prebiotic fiber|Most men get about half the fiber they need. This closes a real chunk of the gap.;bug|Spore-based probiotic|Shelf-stable. No fridge, no pills.;lemon|Tastes like lemonade|Real lemon and ginger, 5g of cane sugar. No stevia." | split: ";" %}
+{% assign cards = "fiber|8g of prebiotic fiber|Most men get about half the fiber they need. This closes a real chunk of the gap.;sugar|Just 4g of cane sugar|Allulose and monk fruit do the rest. No stevia.;lemon|Tastes like lemonade|Real lemon and ginger in every scoop." | split: ";" %}
 <tr><td align="center" style="{{Y}}6px 32px 8px">{% for c in cards %}{% assign x = c | split: "|" %}<table width="100%" cellpadding="0" cellspacing="0" style="{{K}}#FBF6EA"><tr><td width="64" style="padding:16px 0 16px 18px"><div style="width:48px"><img width="48" style="{{I}}" src="{{U}}i-{{x[0]}}.png" alt=""></div></td><td align="left" style="padding:16px 20px;{{F}}font-size:15px;line-height:1.45;color:#36464F"><b style="{{H}}#1F6384">{{x[1]}}</b>{{x[2]}}</td></tr></table>{% endfor %}</td></tr>
 <tr><td align="center" style="{{Y}}12px 40px 30px"><a href="https://instagram.com/drinkteel" style="{{B}}#FFFFFF">Follow along on Instagram</a></td></tr>
-<tr><td align="center" style="{{T}}16px 12px"><b style="font-size:15px;letter-spacing:.03em;color:#F2D43D">8G FIBER <span style="color:#FFFFFF">&nbsp;|&nbsp; 5G CANE SUGAR &nbsp;|&nbsp;</span> MADE FOR MEN</b></td></tr>
+<tr><td align="center" style="{{T}}16px 12px"><b style="font-size:15px;letter-spacing:.03em;color:#F2D43D">8G FIBER <span style="color:#FFFFFF">&nbsp;|&nbsp; 4G CANE SUGAR &nbsp;|&nbsp;</span> MADE FOR MEN</b></td></tr>
 <tr><td align="center" style="{{N}}26px 40px 30px"><p style="{{S}}"><i>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease.</i></p>
 <div style="max-width:150px"><img width="150" style="{{I}}" src="{{U}}logo-foot.png" alt="teel."></div>
 <p style="font-size:15px;font-weight:700;color:#F3EBD3"><a href="https://instagram.com/drinkteel" style="color:#F2D43D;text-decoration:none">Instagram</a> &nbsp;&middot;&nbsp; <a href="https://www.tiktok.com/@drinkteel" style="color:#F2D43D;text-decoration:none">TikTok</a></p>

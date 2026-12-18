@@ -15,10 +15,10 @@
 <tr><td align="center" style="{{W}}6px 40px 0"><p style="{{P}}600">$25.99 a pouch. The first 1,000 pouches lock in 25% off for life.</p></td></tr>
 <tr><td align="center" style="{{W}}20px 40px 24px"><a href="https://drinkteel.com/#reserve" style="{{B}}#F2D43D">Preorder Batch #1</a></td></tr>
 <tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}p-launch.jpg" alt="A teel. Lemon Ginger pouch next to a splashing glass of teel."></td></tr>
-<tr><td align="center" style="{{W}}20px 48px 14px"><p style="{{P}}500">Hey {{ customer.first_name | default: "there" }}. You were early, so you're hearing this first. Order today and your pouches ship early next year.</p></td></tr>
+<tr><td align="center" style="{{W}}20px 48px 14px"><p style="{{P}}500">Hey {{ customer.first_name | default: "there" }}. You were early, so you're hearing this first. Order today and your pouches ship in February 2027.</p></td></tr>
 <tr><td align="center" style="{{W}}0"><img width="600" style="{{I}}" src="{{U}}w-lemon.png" alt=""></td></tr>
 <tr><td align="center" style="{{Y}}0"><img width="600" style="{{I}}" src="{{U}}s-inside.png" alt="What's in a scoop."></td></tr>
-{% assign cards = "fiber|8g of prebiotic fiber|Most men get about half the fiber they need. This closes a real chunk of the gap.;bug|Spore-based probiotic|Shelf-stable. No fridge, no pills.;lemon|Tastes like lemonade|Real lemon and ginger, 5g of cane sugar. No stevia." | split: ";" %}
+{% assign cards = "fiber|8g of prebiotic fiber|Most men get about half the fiber they need. This closes a real chunk of the gap.;sugar|Just 4g of cane sugar|Allulose and monk fruit do the rest. No stevia.;lemon|Tastes like lemonade|Real lemon and ginger in every scoop." | split: ";" %}
 <tr><td align="center" style="{{Y}}6px 32px 8px">{% for c in cards %}{% assign x = c | split: "|" %}<table width="100%" cellpadding="0" cellspacing="0" style="{{K}}#FBF6EA"><tr><td width="64" style="padding:16px 0 16px 18px"><div style="width:48px"><img width="48" style="{{I}}" src="{{U}}i-{{x[0]}}.png" alt=""></div></td><td align="left" style="padding:16px 20px;{{F}}font-size:15px;line-height:1.45;color:#36464F"><b style="{{H}}#1F6384">{{x[1]}}</b>{{x[2]}}</td></tr></table>{% endfor %}</td></tr>
 <tr><td align="center" style="{{Y}}14px 40px 18px"><a href="https://drinkteel.com/#reserve" style="{{B}}#FFFFFF">Claim yours</a></td></tr>
 <tr><td align="center" style="{{Y}}0"><img width="600" style="{{I}}" src="{{U}}w-lemon-teal.png" alt=""></td></tr>

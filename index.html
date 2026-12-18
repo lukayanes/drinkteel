@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.svg">
 <title>teel. Gut health drink for men, Lemon Ginger</title>
-<meta name="description" content="teel. is a gut health drink mix made for men: 8g of prebiotic fiber, a spore-based probiotic and 5g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders open soon.">
+<meta name="description" content="teel. is a gut health drink mix made for men: 8g of prebiotic fiber, real lemon and ginger, and just 4g of cane sugar in one scoop a day. Batch #1 preorders are open and ship in February 2027.">
 <!-- Open Graph / social share (link previews, iMessage, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="teel.">
-<meta property="og:title" content="teel. Preorders open soon">
-<meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber, a probiotic and 5g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders open soon.">
+<meta property="og:title" content="teel. Preorders are open. Ships February 2027">
+<meta property="og:description" content="Most men get about half the fiber they need. teel. is 8g of fiber and just 4g of cane sugar in one lemon ginger scoop a day. Batch #1 preorders are open and ship in February 2027.">
 <meta property="og:url" content="https://drinkteel.com/">
-<meta property="og:image" content="https://drinkteel.com/assets/social-share-5.jpg">
-<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-5.jpg">
+<meta property="og:image" content="https://drinkteel.com/assets/social-share-6.jpg">
+<meta property="og:image:secure_url" content="https://drinkteel.com/assets/social-share-6.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="945">
-<meta property="og:image:alt" content="A teel. Lemon Ginger pouch next to a splashing glass of teel., with lemons and ginger. The gut health drink for men. Preorders open soon.">
+<meta property="og:image:alt" content="A teel. Lemon Ginger pouch next to a splashing glass of teel., with lemons and ginger. The gut health drink for men. Preorders open now. Batch #1 ships February 2027.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="teel. Preorders open soon">
-<meta name="twitter:description" content="8g fiber, a probiotic and 5g cane sugar in one lemon ginger scoop a day. Made for men.">
-<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-5.jpg">
-<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from PHGG, acacia and XOS; Bacillus coagulans probiotic; 5g cane sugar). Batch #1 preorders at $25.99 a pouch."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="twitter:title" content="teel. Preorders are open. Ships February 2027">
+<meta name="twitter:description" content="8g of prebiotic fiber and just 4g of cane sugar in one lemon ginger scoop a day. Made for men.">
+<meta name="twitter:image" content="https://drinkteel.com/assets/social-share-6.jpg">
+<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from acacia, PHGG and XOS; 4g cane sugar plus allulose and monk fruit; 20g scoop, 30 per 600g pouch). Batch #1 preorders at $25.99 a pouch."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -673,6 +673,17 @@ html.jm-lock body{overflow:hidden} /* on body, not html: html overflow would bre
 @keyframes jm-ring{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
 @media(max-width:520px){.jm{padding:14px}.jm-perk{border-radius:14px;padding:10px 14px;font-size:.86rem}}
 
+/* "Batch #1 ships February 2027": a rubber stamp, slightly turned, in the hero and the order box */
+.stamp{display:inline-flex;flex-direction:column;align-items:center;margin:0;padding:7px 16px 8px;border:2.5px solid currentColor;border-radius:8px;
+  transform:rotate(-3deg);text-transform:uppercase;line-height:1.05;text-align:center;
+  -webkit-mask:radial-gradient(circle at 30% 40%,#000 62%,rgba(0,0,0,.82) 63%,#000 75%) ;}
+.stamp span{font-size:.66rem;font-weight:800;letter-spacing:.14em}
+.stamp b{font:400 1.28rem/1.1 var(--serif);letter-spacing:.01em;text-transform:none}
+.hero-stamp{margin-top:22px;color:var(--lemon)}
+.res-stamp{display:flex;width:fit-content;margin:4px auto 16px;color:var(--teal);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px currentColor}
+.hero-stamp{box-shadow:inset 0 0 0 3px #1f3f5a,inset 0 0 0 4.5px currentColor}
+@media(max-width:560px){.hero-stamp{margin-top:16px}.stamp b{font-size:1.12rem}}
+
 /* sticky buy bar */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(251,246,234,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
   transform:translateY(110%);transition:transform .3s ease}
@@ -822,7 +833,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 </svg>
 
 <div class="announce">
-  <b data-open="Batch #1 preorders are open">Batch #1 preorders open soon</b><span class="hide-sm"> <span class="sep">&middot;</span> Ships <span class="js-ships">early next year</span></span>
+  <b data-open="Preorders are open">Preorders open soon</b> <span class="sep">&middot;</span> Ships <span class="js-ships">in February 2027</span>
 </div>
 
 <div class="nav-shell">
@@ -861,6 +872,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <p class="offer-big js-offer">25% off for life<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C58 5 150 3 297 8"/><path d="M34 19C104 12 186 11 262 15"/></svg></p>
         <p class="offer-sm"><span class="js-offer">First 1,000 pouches only.</span> <b data-open="$25.99 a pouch.">Preorders open soon.</b></p>
       </div>
+      <p class="stamp hero-stamp reveal d3"><span>Batch #1 ships</span><b class="js-month">February 2027</b></p>
     </div>
     <div class="hero-media" aria-hidden="true">
       <div class="hero-scene"><img src="assets/video/hero-scene-5.jpg" alt="" width="726" height="395"></div>
@@ -878,29 +890,29 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <ul class="mq-list">
         <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
-        <li>Spore-based probiotic</li>
+        <li>Sweetened with monk fruit</li>
         <li>Made for men</li>
-        <li>Just 5g cane sugar</li>
+        <li>Just 4g cane sugar</li>
         <li>Real lemon and ginger</li>
         <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
-        <li>Spore-based probiotic</li>
+        <li>Sweetened with monk fruit</li>
         <li>Made for men</li>
-        <li>Just 5g cane sugar</li>
+        <li>Just 4g cane sugar</li>
         <li>Real lemon and ginger</li>
       </ul>
       <ul class="mq-list" aria-hidden="true">
         <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
-        <li>Spore-based probiotic</li>
+        <li>Sweetened with monk fruit</li>
         <li>Made for men</li>
-        <li>Just 5g cane sugar</li>
+        <li>Just 4g cane sugar</li>
         <li>Real lemon and ginger</li>
         <li class="js-offer">First 1,000 pouches: 25% off for life</li>
         <li>8g of prebiotic fiber</li>
-        <li>Spore-based probiotic</li>
+        <li>Sweetened with monk fruit</li>
         <li>Made for men</li>
-        <li>Just 5g cane sugar</li>
+        <li>Just 4g cane sugar</li>
         <li>Real lemon and ginger</li>
       </ul>
     </div>
@@ -912,30 +924,30 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       <div class="gallery">
         <div class="g-main">
           <img src="assets/photos/pouch-hand.jpg" alt="A hand picking up a teel. Lemon Ginger pouch from a kitchen counter, with lemons, ginger and a scoop of powder" width="1200" height="1313" fetchpriority="high">
-          <span class="g-chip">30 servings &middot; net wt. 18 oz (510g)</span>
+          <span class="g-chip">30 servings &middot; net wt. 21.2 oz (600g)</span>
         </div>
         <div class="g-grid">
           <div class="g-card g-facts">
             <h3>Per scoop</h3>
             <ul>
               <li>Prebiotic fiber<b>8g</b></li>
-              <li>Probiotic<b><em>B. coagulans</em></b></li>
-              <li>Cane sugar<b>5g</b></li>
+              <li>Cane sugar<b>4g</b></li>
+              <li>Scoop size<b>20g</b></li>
               <li>Scoops per pouch<b>30</b></li>
             </ul>
           </div>
           <div class="g-card">
             <h3>On the label</h3>
             <ul>
-              <li>Partially hydrolyzed guar gum</li>
-              <li>Cane sugar</li>
-              <li>Organic lemon juice powder</li>
               <li>Acacia fiber</li>
+              <li>Cane sugar</li>
+              <li>Allulose, monk fruit</li>
+              <li>Partially hydrolyzed guar gum</li>
+              <li>Lemon juice powder</li>
+              <li>Crystallized lemon</li>
               <li>XOS</li>
-              <li>Citric acid, ginger</li>
-              <li>Pink Himalayan salt</li>
-              <li><em>Bacillus coagulans</em></li>
-              <li>Lemon peel</li>
+              <li>Ginger, sea salt</li>
+              <li>Citric acid, lemon peel</li>
             </ul>
           </div>
         </div>
@@ -943,7 +955,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
       <div class="prod-info">
         <h2>Lemon Ginger</h2>
-        <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and a spore-based probiotic. Tastes like lemonade, not a supplement.</p>
+        <p class="prod-desc">A lemon ginger drink mix with 8g of prebiotic fiber and just 4g of cane sugar. Tastes like lemonade, not a supplement.</p>
         <div class="ticket js-offer"><div class="tk-in"><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p></div></div>
 
         <div class="reserve" id="reserve">
@@ -982,6 +994,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
             </div>
           </div>
 
+          <p class="stamp res-stamp"><span>Batch #1 ships</span><b class="js-month">February 2027</b></p>
           <button type="button" class="btn btn-lemon btn-block" id="reserveBtn" data-open="Preorder now">Join the preorder list</button>
           <img class="pay" src="assets/pay.svg" width="394" height="28" alt="Apple Pay, Google Pay, Shop Pay, PayPal, Visa, Mastercard, American Express and Discover" loading="lazy">
           <p class="res-trust" data-open="Secure checkout by Shopify">Not open yet. No payment today.</p>
@@ -1038,32 +1051,32 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         <article class="tile tile-big">
           <span class="big">8g<small>of prebiotic fiber</small></span>
           <div>
-            <span class="src">Guar gum &middot; acacia &middot; XOS</span>
+            <span class="src">Acacia &middot; guar gum &middot; XOS</span>
             <p>Three soluble fibers that feed the good bacteria in your gut and stay thin in water.</p>
           </div>
         </article>
         <article class="tile">
-          <h3>Spore-based probiotic</h3>
-          <p><em>Bacillus coagulans</em>. Shelf-stable, no fridge needed.</p>
+          <h3>One 20g scoop</h3>
+          <p>In 14 oz of cold water. 30 scoops a pouch.</p>
         </article>
         <article class="tile tile-photo">
           <img src="assets/photos/ing-lemon-ginger.jpg" alt="Half a lemon and fresh ginger root" width="420" height="420" loading="lazy">
           <h3>Lemon + ginger</h3>
-          <p>Real lemon and ginger, with a little citric acid.</p>
+          <p>Lemon juice, crystallized lemon, lemon peel and ground ginger.</p>
         </article>
         <article class="tile">
-          <h3>5g cane sugar</h3>
-          <p>About a teaspoon. No stevia, no sugar alcohols.</p>
+          <h3>4g cane sugar</h3>
+          <p>About a teaspoon. Allulose and monk fruit do the rest.</p>
         </article>
         <article class="tile">
-          <h3>Pink Himalayan salt</h3>
+          <h3>Sea salt</h3>
           <p>A pinch, so the lemon tastes like lemon.</p>
         </article>
       </div>
 
       <details class="ing-full">
         <summary>Full ingredient list<span class="ic"></span></summary>
-        <p><b>Ingredients:</b> Partially hydrolyzed guar gum, cane sugar, organic lemon juice powder, acacia fiber, xylooligosaccharides (XOS), citric acid, ginger, pink Himalayan salt, <em>Bacillus coagulans</em> MTCC 5856 (with microcrystalline cellulose, medium chain triglycerides), lemon peel.</p>
+        <p><b>Ingredients:</b> Acacia fiber, cane sugar, allulose, monk fruit extract, partially hydrolyzed guar gum, lemon juice powder, crystallized lemon, xylooligosaccharides (XOS), ginger, sea salt, citric acid, lemon peel.</p>
       </details>
     </div>
   </section>
@@ -1210,8 +1223,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
           <div class="ans">We built it around how men eat. Anyone can drink it.</div>
         </details>
         <details>
-          <summary>What kind of probiotic is it?<span class="ic"></span></summary>
-          <div class="ans"><em>Bacillus coagulans</em> MTCC 5856, a spore-forming strain. It's shelf-stable, so no fridge.</div>
+          <summary>What's it sweetened with?<span class="ic"></span></summary>
+          <div class="ans">4g of cane sugar, plus allulose and monk fruit. No stevia.</div>
         </details>
         <details>
           <summary>I'm new to fiber. Anything I should know?<span class="ic"></span></summary>
@@ -1231,7 +1244,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
         </details>
         <details>
           <summary>How does the preorder work?<span class="ic"></span></summary>
-          <div class="ans">You pay when you order and Batch #1 ships <span class="js-ships">early next year</span>. If we run late, we'll email you and you can cancel for a full refund.</div>
+          <div class="ans">You pay when you order and Batch #1 ships <span class="js-ships">in February 2027</span>. If we run late, we'll email you and you can cancel for a full refund.</div>
         </details>
         <details>
           <summary>What does 25% off for life mean?<span class="ic"></span></summary>
@@ -1333,7 +1346,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="cart-body" id="cartBody"></div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-sub"><span>Subtotal</span><b id="cartSubtotal">$0</b></div>
-    <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">early next year</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
+    <p class="cart-note">You pay today. Batch #1 ships <span class="js-ships">in February 2027</span>. Shipping and taxes are added at checkout. By ordering, you agree to our <a class="link" href="terms.html#orders" target="_blank" rel="noopener">Terms</a>.</p>
     <div class="ticket js-offer tk-cart"><div class="tk-in"><p class="tk-stub"><span>First</span><b>1,000</b><span>pouches</span></p><p class="tk-main"><b>25% off for life</b><span>Every order after this one.</span></p></div></div>
     <button type="button" class="btn btn-primary btn-block" id="cartCheckout">Checkout securely</button>
     <img class="pay" src="assets/pay.svg" width="394" height="28" alt="Apple Pay, Google Pay, Shop Pay, PayPal, Visa, Mastercard, American Express and Discover" loading="lazy">
@@ -1344,7 +1357,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 <div class="buybar" id="buybar">
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
-    <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">early next year</span></div>
+    <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">in February 2027</span></div>
     <span class="bb-price" id="bbPrice">$25.99</span>
     <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Join the preorder list</button>
   </div>
@@ -1385,8 +1398,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261217"></script>
-<script src="assets/shopify.js?v=20261217"></script>
+<script src="assets/config.js?v=20261218"></script>
+<script src="assets/shopify.js?v=20261218"></script>
 <script>
 (function(){
   /* hero video: never animate for reduced-motion visitors */
@@ -1528,6 +1541,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   /* ship date: one setting in assets/config.js (TEEL_PREORDER.ships), shown everywhere on the page */
   var ships=((window.TEEL_PREORDER||{}).ships||'').trim();
   if(ships) document.querySelectorAll('.js-ships').forEach(function(el){ el.textContent=ships; });
+  var month=((window.TEEL_PREORDER||{}).month||'').trim();
+  if(month) document.querySelectorAll('.js-month').forEach(function(el){ el.textContent=month; });
 
   var cco=document.getElementById('cartCheckout');
   cco && cco.addEventListener('click',function(){
@@ -1538,7 +1553,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var mine=kept('teel_mycode'), by=kept('teel_ref');
       if(!REF_RE.test(mine)){ mine=newCode(); keep('teel_mycode',mine); }
       if(!REF_RE.test(by)||by===mine) by='';
-      TeelShop.checkoutLines(items,{code:mine,by:by,ships:ships||'early next year'});
+      TeelShop.checkoutLines(items,{code:mine,by:by,ships:ships||'in February 2027'});
     }
     else{location.hash='#updates';}
   });
@@ -1718,7 +1733,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var ty=py+ph+115;
       x.textAlign='center'; x.fillStyle='#F3EBD3'; x.font='400 88px "Young Serif", Georgia, serif'; x.fillText(open?"I preordered teel.":"I'm on the teel. list.",540,ty);
       x.font='500 40px Montserrat, Arial, sans-serif'; x.fillStyle='rgba(243,235,211,.88)';
-      x.fillText('Gut health drink for men.',540,ty+70); x.fillText('Batch #1 ships '+(((window.TEEL_PREORDER||{}).ships||'').trim()||'early next year')+'.',540,ty+122);
+      x.fillText('Gut health drink for men.',540,ty+70); x.fillText('Batch #1 ships '+(((window.TEEL_PREORDER||{}).ships||'').trim()||'in February 2027')+'.',540,ty+122);
       x.fillStyle='#F2D43D'; var w=660,h=112,l=(1080-w)/2,t=ty+175; x.beginPath(); x.moveTo(l+h/2,t); x.arcTo(l+w,t,l+w,t+h,h/2); x.arcTo(l+w,t+h,l,t+h,h/2); x.arcTo(l,t+h,l,t,h/2); x.arcTo(l,t,l+w,t,h/2); x.fill();
       x.fillStyle='#1F6384'; x.font='800 40px Montserrat, Arial, sans-serif'; x.fillText(open?'PREORDER WITH MY LINK':'JOIN WITH MY LINK',540,t+h/2+14);
       x.fillStyle='rgba(243,235,211,.75)'; x.font='500 34px Montserrat, Arial, sans-serif'; x.fillText('drinkteel.com',540,1862);

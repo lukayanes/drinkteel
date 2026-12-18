@@ -35,13 +35,13 @@ window.TEEL_SHOPIFY = {
    stock" back on in Shopify, and do the README's Preorders list.
 
    ships: when Batch #1 ships, worded to follow "Ships". Shown
-   everywhere on the page and at checkout. Use a real date the
-   copacker has confirmed, e.g. "by April 15, 2027". Change it
-   in terms.html too.
+   everywhere on the page and at checkout. Change it in terms.html
+   too. Opened Dec 18 2026 with "in February 2027" (founders' call).
    ============================================================ */
 window.TEEL_PREORDER = {
-  open: false,
-  ships: "early next year",
+  open: true,
+  ships: "in February 2027",
+  month: "February 2027",   // the short form, on the Ships stamps
   founders: 1000   // how many pouches the founders bar counts to
 };
 

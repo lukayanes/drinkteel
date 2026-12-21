@@ -57,7 +57,7 @@ var COL = { email: 4, phone: 5, first: 2, code: 17, by: 18, token: 19, confirmed
 var TIERS = [
   { at: 1, tag: 'referral-1-giveaway', reward: '1 buddy: giveaway entry', until: new Date('2027-03-01T05:00:00Z') },
   { at: 5, tag: 'referral-5-free-pouch', reward: '5 buddies: free Batch #1 pouch', tell: true },
-  { at: 15, tag: 'referral-15-founding-member', reward: '15 buddies: Founding Member (shaker, hat, flavor vote)', tell: true }
+  { at: 15, tag: 'referral-15-founding-member', reward: '15 buddies: Founding Member (6 months of teel. free, flavor vote)', tell: true }
 ];
 var SITE = 'https://drinkteel.com/';
 var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;

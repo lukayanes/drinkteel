@@ -305,7 +305,7 @@ BUDDY = {
     15: ('Welcome, Founding<br>Member', '6 months of teel. free, plus a flavor vote.', '../founders.jpg', ('From the', '3 of us', 'thank you'),
          'Fifteen buddies. That&rsquo;s 6 months of teel. on us: 6 free pouches that ship with Batch #1. We&rsquo;ll also email you when it&rsquo;s time to vote on our next flavor.', 'See your rewards'),
 }
-PERKS = [('calendar', '6 months free', 'Six pouches of teel., on us.'), ('vote', 'A flavor vote', 'Help pick what comes after Lemon Ginger.')]
+PERKS = [('calendar', '6 months free', 'Six pouches, on us.'), ('vote', 'A flavor vote', 'Help pick what comes after Lemon Ginger.')]
 
 
 def buddy(n):

@@ -20,7 +20,7 @@ FDA = ('These statements have not been evaluated by the Food and Drug Administra
        'diagnose, treat, cure or prevent any disease.')
 
 # ---------------------------------------------------------------- HTML blocks
-def esc(s): return H.escape(s, quote=True)
+def esc(s): return H.escape(H.unescape(s), quote=True)
 
 
 def row(bg, inner, pad='0', align='center'):

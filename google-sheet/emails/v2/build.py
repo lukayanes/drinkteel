@@ -282,7 +282,7 @@ def share():
           pic(hero('p2-share', 'step-enjoy.jpg', POS, ('1 buddy', 'In', 'the drawing'), 'A splashing glass of teel. next to a teel. pouch.')),
           p(f'Hey {NAME}. Here&rsquo;s the easy win while you wait: send your link to the guys who&rsquo;d actually use this. Every buddy who preorders through it counts.'),
           row(WHITE, '', '18px 0 0'), w(WHITE, LEMON),
-          pic(title('t-s-get', 'What your buddies get you', LEMON, NAVY, dot=TEAL), LEMON), pic(ladder('d-ladder-2'), LEMON),
+          pic(title('t-s-get', 'What your buddies get you', LEMON, NAVY, dot=TEAL), LEMON), pic(ladder('d-ladder-3'), LEMON),
           w(LEMON, TEAL), pic(title('t-s-how', 'How it works', TEAL, WHITE, dot=LEMON), TEAL),
           pic(flow('d-s-flow', [('chat', 'Send your link', 'Text it to the group chat.'), ('people', 'A buddy preorders', 'With his own email.'),
                                ('gift', 'You earn', 'Rewards ship with Batch #1.')]), TEAL),
@@ -301,11 +301,11 @@ BUDDY = {
     5: ('Free pouch.<br>You earned it', 'It ships with your Batch #1 order.', 'step-enjoy.jpg', ('On us', 'Free', 'pouch'),
         'Five buddies. That&rsquo;s a free pouch, and there&rsquo;s nothing you need to do. It ships with your Batch #1 order.', 'See your rewards'),
     14: ('One. More.<br>Buddy', 'Founding Member is right there.', 'step-stir.jpg', ('Just', '1 to go', 'Founding Member'),
-         'Fourteen buddies. One more gets you 6 months of teel. free and a vote on our next flavor.', 'Get your link'),
-    15: ('Welcome, Founding<br>Member', '6 months of teel. free, plus a flavor vote.', '../founders.jpg', ('From the', '3 of us', 'thank you'),
-         'Fifteen buddies. That&rsquo;s 6 months of teel. on us: 6 free pouches that ship with Batch #1. We&rsquo;ll also email you when it&rsquo;s time to vote on our next flavor.', 'See your rewards'),
+         'Fourteen buddies. One more gets you 6 months of teel. free.', 'Get your link'),
+    15: ('Welcome, Founding<br>Member', '6 months of teel. free, on us.', '../founders.jpg', ('From the', '3 of us', 'thank you'),
+         'Fifteen buddies. That&rsquo;s 6 months of teel. on us: 6 free pouches that ship with Batch #1.', 'See your rewards'),
 }
-PERKS = [('calendar', '6 months free', 'Six pouches, on us.'), ('vote', 'A flavor vote', 'Help pick what comes after Lemon Ginger.')]
+PERKS = [('calendar', '6 months free', 'Six pouches, on us.')]
 
 
 def buddy(n):
@@ -326,13 +326,13 @@ def buddy(n):
         r += [linkbox(), row(TEAL, '', '0 0 22px'), w(TEAL, WHITE), row(WHITE, '', '20px 0 0'), textbubble(), row(WHITE, '', '0 0 22px')]
     elif n == 5:
         r += [w(LEMON, TEAL), pic(title('t-b5-next', 'Next stop: Founding Member', TEAL, WHITE, kicker='10 more buddies', kick_fg=LEMON, dot=LEMON), TEAL),
-              grid(PERKS + [('gift', 'Keep your pouch', 'You keep every reward you reach.'), ('people', '15 buddies', 'That&rsquo;s all it takes.')], TEAL), linkbox(), row(TEAL, '', '0 0 22px'), w(TEAL, WHITE)]
+              grid(PERKS + [('people', '15 buddies', 'That&rsquo;s all it takes.')], TEAL), linkbox(), row(TEAL, '', '0 0 22px'), w(TEAL, WHITE)]
     else:
         r += [w(LEMON, WHITE), pic(quote('q-b15', 'Fifteen guys are drinking teel. because of you. That&rsquo;s how this thing grows. Thank you. Seriously.',
                                          'Luka, Aubrey and Brennen', WHITE), WHITE),
               pic(title('t-b15-earned', "What you've earned", WHITE, TEAL, dot=LEMON)),
               checklist_done([('A shot at a free year of teel.', 'You&rsquo;re in the drawing.'), ('A free pouch', 'Ships with Batch #1.'),
-                              ('6 months of teel. free', '6 pouches. Ships with Batch #1.'), ('A vote on our next flavor', 'We&rsquo;ll email you.')])]
+                              ('6 months of teel. free', '6 pouches. Ships with Batch #1.')])]
     rules = ('Buddies must preorder with their own email. Canceled orders don&rsquo;t count. Rewards ship with Batch #1. US only. No purchase necessary to enter the drawing. '
              f'<a href="{SITE}rules.html" style="color:{CREAM}">Official rules</a><br><br>')
     return page(head.replace('<br>', ' '), s, r + footer(extra=rules), CODE)

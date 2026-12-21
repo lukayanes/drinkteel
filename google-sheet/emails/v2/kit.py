@@ -242,7 +242,7 @@ def buddyprog(i, n, bg=LEMON):
 
 
 def ladder(i, bg=LEMON):
-    steps = [(1, 'buddy', 'A shot at a free year of teel.', 120), (5, 'buddies', 'A free pouch with your Batch #1 order', 170), (15, 'buddies', '6&nbsp;months of teel. free and a vote on our next flavor', 220)]
+    steps = [(1, 'buddy', 'A shot at a free year of teel.', 120), (5, 'buddies', 'A free pouch with your Batch #1 order', 170), (15, 'buddies', '6&nbsp;months of teel. free', 220)]
     cols = ''
     for k, (n, unit, text, h) in enumerate(steps):
         x = 40 + k * 178
@@ -251,7 +251,7 @@ def ladder(i, bg=LEMON):
                  f'<div style="font:400 50px/1 \'Young Serif\';color:{[TEAL, TEAL, LEMON][k]}">{n}</div>'
                  f'<div style="font:800 12px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase;color:{[NAVY, NAVY, WHITE][k]};margin:6px 0 10px">{unit}</div>'
                  f'<div style="font:700 14px/1.35 Montserrat;color:{[TEXT, TEXT, WHITE][k]}">{text}</div></div>')
-    ART[i] = dict(kind='png', alt='Rewards: 1 buddy, a shot at a free year of teel. 5 buddies, a free pouch. 15 buddies, Founding Member: 6 months of teel. free and a flavor vote.', html=(
+    ART[i] = dict(kind='png', alt='Rewards: 1 buddy, a shot at a free year of teel. 5 buddies, a free pouch. 15 buddies, 6 months of teel. free.', html=(
         f'<div class="it" id="{i}" style="background:{bg};height:330px">{cols}</div>'))
     return i
 

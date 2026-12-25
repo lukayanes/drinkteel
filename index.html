@@ -87,6 +87,10 @@ img,svg{max-width:100%;display:block}
 .announce b{color:var(--cream);font-weight:600}
 .announce .sep{opacity:.4;margin:0 .6em}
 @media(max-width:560px){.announce .hide-sm{display:none}}
+.announce.sale{background:var(--lemon);color:var(--ink);font-weight:600}
+.announce.sale b{color:var(--ink);font-weight:800}
+.announce.sale .sep{opacity:.5}
+.sale-clock{font-variant-numeric:tabular-nums;font-weight:800}
 
 /* nav: a floating card over the top of the video. The shell has no height, so the hero starts
    right under the announcement bar and the card rides on top of it (offset with top, not margin,
@@ -1348,9 +1352,17 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261218"></script>
+<script src="assets/config.js?v=20261225"></script>
 <script src="assets/shopify.js?v=20261218"></script>
 <script>
+/* timed sale (assets/config.js -> TEEL_SALE): on until its end time, only while preorders are open */
+(function(){
+  var s=window.TEEL_SALE, open=(window.TEEL_PREORDER||{}).open===true;
+  window.TEEL_ON_SALE=!!(s&&open&&s.price&&Date.now()<Date.parse(s.ends));
+  if(!window.TEEL_ON_SALE) return;
+  var hero=document.querySelector('.offer-sm b[data-open]');
+  if(hero) hero.setAttribute('data-open','$'+s.price.toFixed(2)+' a pouch today.');
+})();
 (function(){
   /* hero video: never animate for reduced-motion visitors */
   var hv=document.querySelector('.hero-video');
@@ -1360,7 +1372,8 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 })();
 (function(){
   /* one pouch, one price: must match the Shopify price. $25.99 is the introductory preorder price; $45.99 a pouch after preorders (see terms). */
-  var PRICE=25.99, SERVINGS=30, pickQty=1;
+  var SALE=window.TEEL_ON_SALE?window.TEEL_SALE:null;
+  var PRICE=SALE?SALE.price:25.99, SERVINGS=30, pickQty=1;
   function money(n){ return '$'+n.toFixed(2).replace(/\.00$/,''); }
   /* quantity + price */
   var step=document.getElementById('qtyStep'), qtyNow=document.getElementById('qtyNow');
@@ -1453,7 +1466,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       var price=subtotal(), serv=cartQty*SERVINGS;
       cBody.innerHTML='<div class="cart-line"><span class="cl-thumb">'+pouchIcon+'</span>'
         +'<div class="cl-main"><div class="cl-title">'+cartQty+' pouch'+(cartQty>1?'es':'')+'</div>'
-        +'<div class="cl-sub">'+serv+' servings &middot; intro price</div>'
+        +'<div class="cl-sub">'+serv+' servings &middot; '+(SALE?SALE.tag+' price':'intro price')+'</div>'
         +'<div class="cl-controls"><span class="cl-step">'
         +'<button type="button" data-act="dec" aria-label="Decrease quantity">&minus;</button>'
         +'<span>'+cartQty+'</span>'
@@ -1804,6 +1817,35 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       });
     });
   });
+})();
+</script>
+<script>
+/* timed sale: announcement bar with a countdown, sale wording in the order box. When the clock runs out the
+   page reloads and shows the regular price again (Shopify's matching discount ends at the same time). */
+(function(){
+  if(!window.TEEL_ON_SALE) return;
+  var s=window.TEEL_SALE, end=Date.parse(s.ends), pr='$'+s.price.toFixed(2);
+  var bar=document.querySelector('.announce');
+  if(bar){
+    bar.classList.add('sale');
+    bar.innerHTML='<b>'+s.name+'</b><span class="sep">&middot;</span>'+pr+' a pouch<span class="sep">&middot;</span>'
+      +'<span class="hide-sm">Ends in </span><span class="sale-clock" id="saleClock"></span>';
+  }
+  var card=document.querySelector('.wl-card');
+  if(card){
+    var nm=card.querySelector('.plan-name span'), tag=card.querySelector('.price-save'), was=card.querySelector('.price-was');
+    if(nm) nm.textContent=s.name;
+    if(tag) tag.textContent=s.tag;
+    if(was) was.textContent='Normally $'+s.regular.toFixed(2)+'. Ends '+s.endsLabel+'.';
+  }
+  var clock=document.getElementById('saleClock');
+  function two(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var left=Math.max(0,Math.floor((end-Date.now())/1000));
+    if(clock) clock.textContent=two(Math.floor(left/3600))+':'+two(Math.floor(left%3600/60))+':'+two(left%60);
+    if(left<=0){ clearInterval(t); setTimeout(function(){ location.reload(); },1500); }
+  }
+  var t=setInterval(tick,1000); tick();
 })();
 </script>
 </body>

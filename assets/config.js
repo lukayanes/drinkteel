@@ -46,6 +46,24 @@ window.TEEL_PREORDER = {
 };
 
 /* ============================================================
+   teel. timed sale
+   ------------------------------------------------------------
+   While it runs (until `ends`, a UTC time) the site shows `price`
+   with a countdown, then goes back to the regular price by itself.
+   Shopify charges it through the automatic discount with the same
+   name and the same end time (Discounts > Christmas flash sale,
+   $10.00 off each pouch). Change both together. null = no sale.
+   ============================================================ */
+window.TEEL_SALE = {
+  name: "Christmas flash sale",
+  tag: "Christmas sale",
+  price: 15.99,
+  regular: 25.99,
+  ends: "2026-12-26T04:59:00Z",   // Dec 25, 11:59 PM Eastern
+  endsLabel: "tonight at midnight ET"
+};
+
+/* ============================================================
    teel. wait list -> Google Sheet ("teel. wait list signups")
    ------------------------------------------------------------
    Paste the Apps Script Web app URL here (it ends in /exec).

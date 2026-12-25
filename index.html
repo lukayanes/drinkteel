@@ -91,6 +91,17 @@ img,svg{max-width:100%;display:block}
 .announce.sale b{color:var(--ink);font-weight:800}
 .announce.sale .sep{opacity:.5}
 .sale-clock{font-variant-numeric:tabular-nums;font-weight:800}
+/* Christmas colors while TEEL_SALE.theme is "christmas" */
+.sale-xmas{--xmas-red:#C8102E;--xmas-green:#17733A}
+.sale-xmas .announce.sale{background:var(--xmas-red);color:#fff;border-bottom:3px solid var(--xmas-green)}
+.sale-xmas .announce.sale b{color:#fff}
+.sale-xmas .sale-clock{background:var(--xmas-green);color:#fff;border-radius:99px;padding:2px 9px;margin-left:2px}
+.sale-xmas .wl-card .price-now,.sale-xmas .buybar .bb-price{color:var(--xmas-red)}
+.sale-xmas .wl-card .price-save{background:var(--xmas-green);color:#fff}
+.sale-xmas .wl-card .plan-name span{color:var(--xmas-red);font-weight:700}
+.sale-xmas .plan.sel.wl-card{border-color:var(--xmas-green)}
+@media(max-width:560px){.announce.sale{font-size:.74rem;padding:8px 8px;white-space:nowrap;overflow:hidden}.announce.sale .sep{margin:0 .45em}.sale-xmas .sale-clock{padding:1px 7px}}
+.sale-xmas .offer-sm b{display:inline-block;background:var(--xmas-red);color:#fff;border-radius:99px;padding:3px 12px;margin-top:4px;box-shadow:0 0 0 2px var(--xmas-green)}
 
 /* nav: a floating card over the top of the video. The shell has no height, so the hero starts
    right under the announcement bar and the card rides on top of it (offset with top, not margin,
@@ -1352,7 +1363,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261225"></script>
+<script src="assets/config.js?v=20261225b"></script>
 <script src="assets/shopify.js?v=20261218"></script>
 <script>
 /* timed sale (assets/config.js -> TEEL_SALE): on until its end time, only while preorders are open */
@@ -1825,6 +1836,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 (function(){
   if(!window.TEEL_ON_SALE) return;
   var s=window.TEEL_SALE, end=Date.parse(s.ends), pr='$'+s.price.toFixed(2);
+  if(s.theme==='christmas') document.documentElement.classList.add('sale-xmas');
   var bar=document.querySelector('.announce');
   if(bar){
     bar.classList.add('sale');

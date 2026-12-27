@@ -58,7 +58,7 @@ window.TEEL_SALE = {
   name: "Christmas flash sale",
   tag: "Christmas sale",
   price: 15.99,
-  regular: 25.99,
+  regular: 29.99,
   ends: "2026-12-26T04:59:00Z",   // Dec 25, 11:59 PM Eastern
   endsLabel: "tonight at midnight ET",
   theme: "christmas"   // red + green while it runs

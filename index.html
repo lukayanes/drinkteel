@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="teel. Preorders are open. Ships February 2027">
 <meta name="twitter:description" content="8g of prebiotic fiber and just 4g of cane sugar in one lemon ginger scoop a day. Made for men.">
 <meta name="twitter:image" content="https://drinkteel.com/assets/social-share-6.jpg">
-<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from acacia, PHGG and XOS; 4g cane sugar plus allulose and monk fruit; 20g scoop, 30 per 600g pouch). Batch #1 preorders at $25.99 a pouch."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
+<meta name="claude:search" content="Single-product store page for teel., a lemon ginger gut health drink mix for men (8g fiber from acacia, PHGG and XOS; 4g cane sugar plus allulose and monk fruit; 20g scoop, 30 per 600g pouch). Batch #1 preorders at $29.99 a pouch."why men" fiber-gap section (38g target, ~18g average, 8g per scoop), a "what's in the scoop" section (fiber + probiotic feature cards, flavor/sugar/salt cards, a no-stevia strip, full label in a disclosure), how-to-take-it photos and steps, a founder story section (symptom tags, the doctor-cost story, pull quote, not-a-cure note), FAQ, launch list, sticky buy bar and cart drawer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -883,7 +883,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
       </div>
       <div class="offer reveal d3">
         <p class="offer-big js-offer">25% off for life<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C58 5 150 3 297 8"/><path d="M34 19C104 12 186 11 262 15"/></svg></p>
-        <p class="offer-sm"><span class="js-offer">First 1,000 pouches only.</span> <b data-open="$25.99 a pouch.">Preorders open soon.</b></p>
+        <p class="offer-sm"><span class="js-offer">First 1,000 pouches only.</span> <b data-open="$29.99 a pouch.">Preorders open soon.</b></p>
       </div>
       <p class="stamp hero-stamp reveal d3"><span>Batch #1 ships</span><b class="js-month">February 2027</b></p>
     </div>
@@ -973,7 +973,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
               <i class="radio"></i>
               <img class="plan-pic" src="assets/photos/pouch-mini-2.jpg" alt="A hand picking up a teel. Lemon Ginger pouch" width="384" height="432" loading="lazy">
               <div class="plan-name"><b>Batch #1 preorder</b><span>Introductory price</span></div>
-              <div class="plan-price"><span class="price-now" id="priceNow">$25.99</span><br><span class="price-save">Intro price</span><span class="price-was">$45.99 a pouch after preorders</span></div>
+              <div class="plan-price"><span class="price-now" id="priceNow">$29.99</span><br><span class="price-save">Intro price</span><span class="price-was">$45.99 a pouch after preorders</span></div>
             </div>
             <div class="plan-body">
               <div class="qty-row">
@@ -984,7 +984,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
                   <button type="button" data-step="1" aria-label="One more pouch">+</button>
                 </div>
               </div>
-              <p class="price-per" id="pricePer">30 servings &middot; $0.87 / serving</p>
+              <p class="price-per" id="pricePer">30 servings &middot; $1.00 / serving</p>
               <!-- small copy of the founders list logo below; filled by the same count -->
               <a class="fb-mini" id="fbMini" href="#founders-list">
                 <svg viewBox="111 60 3979 1610" aria-hidden="true">
@@ -1323,7 +1323,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   <div class="buybar-in">
     <svg class="bb-logo" viewBox="0 0 4165.94 1751"><use href="#wm"/></svg>
     <div class="bb-txt"><b>Lemon Ginger, Batch #1</b><br>Ships <span class="js-ships">in February 2027</span></div>
-    <span class="bb-price" id="bbPrice">$25.99</span>
+    <span class="bb-price" id="bbPrice">$29.99</span>
     <button type="button" class="btn btn-primary btn-lemon" id="bbBtn" data-open="Preorder">Join the preorder list</button>
   </div>
 </div>
@@ -1363,7 +1363,7 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261225b"></script>
+<script src="assets/config.js?v=20261227"></script>
 <script src="assets/shopify.js?v=20261218"></script>
 <script>
 /* timed sale (assets/config.js -> TEEL_SALE): on until its end time, only while preorders are open */
@@ -1382,9 +1382,9 @@ footer{background:var(--deep-2);color:rgba(243,235,211,.8);padding:clamp(52px,6v
   if(/[?&]founders\b/.test(location.search)){var fs=document.getElementById('founders');if(fs)fs.hidden=false;}
 })();
 (function(){
-  /* one pouch, one price: must match the Shopify price. $25.99 is the introductory preorder price; $45.99 a pouch after preorders (see terms). */
+  /* one pouch, one price: must match the Shopify price. $29.99 is the introductory preorder price; $45.99 a pouch after preorders (see terms). */
   var SALE=window.TEEL_ON_SALE?window.TEEL_SALE:null;
-  var PRICE=SALE?SALE.price:25.99, SERVINGS=30, pickQty=1;
+  var PRICE=SALE?SALE.price:29.99, SERVINGS=30, pickQty=1;
   function money(n){ return '$'+n.toFixed(2).replace(/\.00$/,''); }
   /* quantity + price */
   var step=document.getElementById('qtyStep'), qtyNow=document.getElementById('qtyNow');

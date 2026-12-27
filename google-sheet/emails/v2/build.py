@@ -253,7 +253,7 @@ def welcome():
                     ('c-enjoy', 'Tastes like lemonade', 'Real lemon and ginger. Not chalky, not gritty, not a supplement.'),
                     ('c-stir', 'Starts gentle', 'Half a scoop the first week while your gut gets used to more fiber.')]),
           w(WHITE, CREAM), pic(title('t-w-price', 'The founders price', CREAM, TEAL, dot=LEMON), CREAM),
-          stat_cards([('$25.99', 'intro price a pouch<br>($45.99 after preorders)'), ('$0.87', 'a scoop<br>30 scoops a pouch'), ('25%', 'off every order<br>after, for life')], CREAM),
+          stat_cards([('$29.99', 'intro price a pouch<br>($45.99 after preorders)'), ('$1.00', 'a scoop<br>30 scoops a pouch'), ('25%', 'off every order<br>after, for life')], CREAM),
           fine('25% off for life is for the first 1,000 pouches only. Then the offer ends.', CREAM, TEXT, '4px 44px 0'),
           btn('Claim a founders pouch', PRE, CREAM)]
     return page("You're in.", 'Batch #1 ships February 2027.', r + footer())
@@ -266,7 +266,7 @@ def launch():
           p(f'Hey {NAME}. You signed up early, so you&rsquo;re hearing it first. Preorders for Batch #1 are open right now, and the founders price won&rsquo;t come back.'),
           row(WHITE, '', '18px 0 0'), w(WHITE, TEAL),
           pic(title('t-l-how', 'How the preorder works', TEAL, WHITE, dot=LEMON), TEAL),
-          pic(flow('d-l-flow', [('tag', 'Order today', '$25.99 a pouch. Nothing else to pay later.'), ('calendar', 'We make it', 'Batch #1. Your pouch is held for you.'),
+          pic(flow('d-l-flow', [('tag', 'Order today', '$29.99 a pouch. Nothing else to pay later.'), ('calendar', 'We make it', 'Batch #1. Your pouch is held for you.'),
                                ('truck', 'It ships', 'February 2027. We email you the day it does.')]), TEAL),
           w(TEAL, WHITE), pic(title('t-l-get', "What you're getting", WHITE, TEAL, dot=LEMON)), pic(ring('d-ring')),
           panel('One scoop', [('Scoop', '20g in 14 oz of cold water'), ('Prebiotic fiber', '8g'), ('Cane sugar', '4g'), ('Also sweetened with', 'Allulose + monk fruit'),

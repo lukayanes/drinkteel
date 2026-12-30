@@ -202,6 +202,8 @@ def footer(offer='FIRST 1,000 POUCHES &nbsp;&middot;&nbsp; 25% OFF FOR LIFE', do
         row(NAVY, f'<p style="{S}">{extra}{d}<i>{FDA}</i></p>{img("logo-foot-v2", True)}'
                   f'<p style="margin:14px 0;font-size:15px;font-weight:700;color:{CREAM}"><a href="https://instagram.com/drinkteel" style="color:{LEMON};text-decoration:none">Instagram</a>'
                   f' &nbsp;&middot;&nbsp; <a href="https://www.tiktok.com/@drinkteel" style="color:{LEMON};text-decoration:none">TikTok</a></p>'
+                  f'<p style="{S}">Texts from teel. come from <a href="sms:+18889778419" style="color:{CREAM}">(888) 977-8419</a>.<br>'
+                  f'<a href="{SITE}teel.vcf" style="color:{LEMON};font-weight:700">Save teel. to your contacts</a></p>'
                   f'<p style="{S}">Teel Nutrition LLC<br>260 1st Ave S, Ste 200 #120, St. Petersburg, FL 33701<br>'
                   f'<a href="{{{{ unsubscribe_url }}}}" style="color:{CREAM}">Unsubscribe</a></p>', '28px 40px 30px'),
     ]
